@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>T03.01 Хоризонтална сигнализација – ознаке на коловозу</title>
+<style>
+  :root{color-scheme:light}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#070d1a;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
+  #feed{height:100vh;height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;max-width:480px;margin:0 auto;background:#0f1c33;scrollbar-width:none;overscroll-behavior:contain}
+  #feed::-webkit-scrollbar{display:none}
+  .scene{height:100vh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;position:relative;overflow:hidden;background:#0f1c33;color:#eef2ff}
+  .top{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 2px;gap:10px}
+  .num{font-size:13px;color:#9fb0d8;letter-spacing:.3px;white-space:nowrap}
+  .rp{appearance:none;border:1px solid #3b5384;background:#1b2f57;color:#eef2ff;font-size:15px;font-weight:600;padding:7px 12px;border-radius:999px;cursor:pointer;line-height:1}
+  .rp:active{background:#27427a}
+  h2{margin:4px 14px 0;font-size:22px;line-height:1.2;color:#ffffff;font-weight:750}
+  .stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:6px 8px}
+  .stage svg{width:100%;height:100%;display:block;overflow:hidden}
+  .cap{flex:0 0 auto;min-height:116px;margin:0 10px 8px;padding:12px 14px 16px;background:#16284a;border:1px solid #23407a;border-radius:16px;font-size:19px;line-height:1.36;color:#ffffff;position:relative}
+  .cap .t{transition:opacity .35s ease, transform .35s ease}
+  .cap .t.in{opacity:0;transform:translateY(6px)}
+  .cap .bar{position:absolute;left:14px;right:14px;bottom:7px;height:3px;border-radius:3px;background:#2a3f6b;overflow:hidden}
+  .cap .bar i{display:block;height:100%;width:0;background:#b9a7ff}
+  .next{flex:0 0 auto;text-align:center;font-size:13px;color:#9fb0d8;padding:0 0 calc(8px + env(safe-area-inset-bottom));opacity:0;transition:opacity .4s}
+  .scene.done .next{opacity:1;animation:bob 1.4s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-4px)}}
+  .scene.title-scene h1{margin:0;font-size:30px;line-height:1.15;color:#fff;font-weight:800}
+  .title-box{position:absolute;left:0;right:0;top:0;padding:28px 18px 0}
+  .title-box .code{display:inline-block;font-size:14px;font-weight:700;color:#0f1c33;background:#b9a7ff;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+  .title-box p{margin:8px 0 0;color:#c9d4f2;font-size:16px}
+  .qs{flex:1 1 auto;overflow-y:auto;padding:8px 16px 16px}
+  .qs ol{margin:6px 0 0;padding-left:24px}
+  .qs li{font-size:18px;line-height:1.4;margin:0 0 12px;color:#ffffff}
+  .qs .hint{font-size:15px;color:#c9d4f2;background:#16284a;border:1px solid #23407a;border-radius:12px;padding:10px 12px;margin:4px 0 8px}
+  @media (min-height:760px){ .cap{font-size:20px;min-height:124px} h2{font-size:24px} }
+  @media (max-height:620px){ .cap{font-size:17px;min-height:100px} h2{font-size:19px} }
+  @media (min-width:700px){ body{background:#070d1a} #feed{box-shadow:0 0 0 1px #1d2c4d} }
+</style>
+</head>
+<body>
+<div id="feed" tabindex="0"></div>
+<script>
+(function(){
+"use strict";
+const NS='http://www.w3.org/2000/svg';
+const C={bg:'#0f1c33',asph:'#454c58',asph2:'#3a404b',grass:'#21423a',white:'#f4f6fa',yellow:'#f2c230',lav:'#b9a7ff',cyan:'#5fd3e6',pink:'#ff6fae',blue:'#5aa0ff',orange:'#ff9a3c',green:'#4fd18b',ink:'#0f1c33',dim:'#9fb0d8',sky:'#16294a',night:'#0a1226'};
+function E(tag,at,par){const e=document.createElementNS(NS,tag);if(at)for(const k in at)e.setAttribute(k,at[k]);if(par)par.appendChild(e);return e;}
+function T(par,x,y,txt,at){const e=E('text',Object.assign({x:x,y:y,fill:C.white,'font-size':14,'font-family':'system-ui,Segoe UI,Roboto,Arial,sans-serif'},at||{}),par);e.textContent=txt;return e;}
+const clamp=x=>Math.max(0,Math.min(1,x));
+const pr=(t,a,b)=>clamp((t-a)/(b-a));
+const ez=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+const P=(t,a,b)=>ez(pr(t,a,b));
+const L=(a,b,p)=>a+(b-a)*p;
+const op=(e,v)=>e.setAttribute('opacity',v);
+const at=(e,k,v)=>e.setAttribute(k,v);
+const tr=(e,x,y,r,s)=>e.setAttribute('transform','translate('+x+','+y+')'+(r?' rotate('+r+')':'')+(s!=null?' scale('+s+')':''));
+function reveal(path,p){const l=path.__len||(path.__len=path.getTotalLength());path.setAttribute('stroke-dasharray',l+' '+l);path.setAttribute('stroke-dashoffset',l*(1-p));}
+function svg(){return E('svg',{viewBox:'0 0 360 440',preserveAspectRatio:'xMidYMid meet'});}
+function chip(par,x,y,txt,bg,fg,anchor){const g=E('g',{},par);const t=T(g,0,0,txt,{'font-size':13,'font-weight':800,fill:fg||C.ink,'text-anchor':'middle'});const w=txt.length*8.9+20;E('rect',{x:-w/2,y:-15,width:w,height:21,rx:10.5,fill:bg},g);g.appendChild(t);tr(g,x,y);return g;}
+/* ---------- реалистични детаљи: текстура, возила, ознаке ---------- */
+let UID=0;const uid=p=>p+(++UID);
+function defs(s){return s.__defs||(s.__defs=E('defs',{},s));}
+let NOISE=null;
+function noiseURL(){if(NOISE)return NOISE;const n=192,c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d');const d=g.createImageData(n,n);let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+  for(let i=0;i<d.data.length;i+=4){const v=rnd();const dark=v<.55;const l=dark?0:255;d.data[i]=d.data[i+1]=d.data[i+2]=l;d.data[i+3]=dark?rnd()*70:rnd()*40;}
+  g.putImageData(d,0,0);return NOISE=c.toDataURL();}
+function grain(s,par,x,y,w,h,sz,o){const id=uid('gr');const p=E('pattern',{id:id,patternUnits:'userSpaceOnUse',width:sz||64,height:sz||64},defs(s));E('image',{href:noiseURL(),width:sz||64,height:sz||64,preserveAspectRatio:'none'},p);return E('rect',{x:x,y:y,width:w,height:h,fill:'url(#'+id+')',opacity:o==null?1:o,'pointer-events':'none'},par);}
+function lgrad(s,stops,x2,y2){const id=uid('lg');const g=E('linearGradient',{id:id,x1:0,y1:0,x2:x2==null?1:x2,y2:y2||0},defs(s));stops.forEach(st=>E('stop',{offset:st[0],'stop-color':st[1],'stop-opacity':st[2]==null?1:st[2]},g));return 'url(#'+id+')';}
+const MW='#eceff2';           // боја ознаке (бела, благо истрошена)
+const MY='#f2c21a';           // жута привремена ознака
+const ASPH='#4b5058',GRASS='#3b5a37',SHOULDER='#7c7466';
+const CARCOL={blue:['#173f78','#3f7fd0'],red:['#7a1720','#d23a48'],silver:['#7f8791','#dfe3e8'],white:['#b9bec6','#f7f8fa'],green:['#1f5a3f','#3f9a6c']};
+/* аутомобил одозго: 1,8 m × 4,4 m; k = пиксела по метру (подразумевано 20) */
+function carTop(s,par,col,k){
+  const q=(k||20)/20;const g=E('g',{},par);const inner=E('g',{transform:'scale('+q+')'},g);const c=CARCOL[col];
+  const body=lgrad(s,[[0,c[0]],[.22,c[1]],[.5,c[1]],[.78,c[1]],[1,c[0]]]);
+  const glass=lgrad(s,[[0,'#0d1622'],[.5,'#2a3a50'],[1,'#0d1622']]);
+  E('rect',{x:-17,y:-42,width:38,height:90,rx:11,fill:'#000','fill-opacity':.32},inner);
+  E('path',{d:'M-16,-33 Q-16,-44 -6,-44 L6,-44 Q16,-44 16,-33 L17.5,32 Q17.5,44 6,44 L-6,44 Q-17.5,44 -17.5,32 Z',fill:body},inner);
+  E('path',{d:'M-10,-41 Q0,-43.5 10,-41',fill:'none',stroke:c[0],'stroke-width':1,'stroke-opacity':.7},inner);
+  E('path',{d:'M-7,-40 L-6,-22 M7,-40 L6,-22',fill:'none',stroke:c[0],'stroke-width':.8,'stroke-opacity':.6},inner);
+  E('path',{d:'M-14.5,-19 Q0,-24 14.5,-19 L12.5,-6 Q0,-8.5 -12.5,-6 Z',fill:glass},inner);
+  E('rect',{x:-12.5,y:-6,width:25,height:25,rx:3,fill:c[1]},inner);
+  E('rect',{x:-12.5,y:-6,width:25,height:25,rx:3,fill:'#fff','fill-opacity':.12},inner);
+  E('path',{d:'M-12.5,20 Q0,22.5 12.5,20 L14,31 Q0,34 -14,31 Z',fill:glass},inner);
+  E('path',{d:'M-16.5,-16 L-13.5,-6 L-13.5,20 L-16.2,29 Z M16.5,-16 L13.5,-6 L13.5,20 L16.2,29 Z',fill:glass,'fill-opacity':.85},inner);
+  E('ellipse',{cx:-18.8,cy:-15,rx:2.6,ry:1.8,fill:c[0]},inner);E('ellipse',{cx:18.8,cy:-15,rx:2.6,ry:1.8,fill:c[0]},inner);
+  E('path',{d:'M-14.8,-40 Q-12,-43.6 -7,-43.4 L-7.5,-40.6 Z M14.8,-40 Q12,-43.6 7,-43.4 L7.5,-40.6 Z',fill:'#fffbe0'},inner);
+  E('rect',{x:-16.5,y:40.5,width:7,height:2.6,rx:1,fill:'#c3121f'},inner);E('rect',{x:9.5,y:40.5,width:7,height:2.6,rx:1,fill:'#c3121f'},inner);
+  return g;}
+/* права стрелица по Правилнику (издужена): врх у (0,0), дужина L, k px/m */
+function arrowD(L,k){const hl=1.4*k,hw=.27*k,sw=.075*k;return 'M0,0 L'+hw+','+hl+' L'+sw+','+(hl-.05*k)+' L'+sw+','+L+' L'+(-sw)+','+L+' L'+(-sw)+','+(hl-.05*k)+' L'+(-hw)+','+hl+' Z';}
+/* стрелица право-десно (комбинована): дужина L */
+function arrowRD(L,k){const sw=.075*k;const hl=1.4*k,hw=.27*k;const b=1.9*k;
+  return arrowD(L,k)+' M'+sw+','+(b+.8*k)+' Q'+(.55*k)+','+(b+.2*k)+' '+(.62*k)+','+(b-.6*k)+' L'+(.36*k)+','+(b-.55*k)+' L'+(.8*k)+','+(b-1.7*k)+' L'+(1.0*k)+','+(b-.45*k)+' L'+(.77*k)+','+(b-.55*k)+' Q'+(.72*k)+','+(b+.45*k)+' '+sw+','+(b+1.25*k)+' Z';}
+function cone(par,x,y){const g=E('g',{},par);E('rect',{x:-6,y:-6,width:12,height:12,rx:2,fill:'#9a3f0f'},g);E('circle',{cx:0,cy:0,r:5,fill:'#ff7a1a'},g);E('circle',{cx:0,cy:0,r:3,fill:'#fff'},g);E('circle',{cx:0,cy:0,r:1.6,fill:'#ff7a1a'},g);tr(g,x,y);return g;}
+/* издужени натпис на коловозу (слова издужена у правцу вожње) */
+function roadText(par,x,y,txt,h,w,col){const g=E('g',{transform:'translate('+x+','+y+') scale(1,'+(h/12)+')'},par);const t=E('text',{x:0,y:0,'text-anchor':'middle','font-size':14,'font-weight':900,'font-family':'Arial Narrow,Arial,sans-serif',fill:col||MW,textLength:w,lengthAdjust:'spacingAndGlyphs'},g);t.textContent=txt;return g;}
+
+/* ---------- ванградски пут са раскрсницом, размера 20 px = 1 m ---------- */
+function approach(s){
+  const W=E('g',{},s);
+  E('rect',{x:-20,y:-1100,width:400,height:1600,fill:GRASS},W);grain(s,W,-20,-1100,400,1600,90,.9);
+  E('rect',{x:98,y:-760,width:164,height:1220,fill:SHOULDER},W);
+  E('rect',{x:-20,y:-912,width:400,height:164,fill:SHOULDER},W);
+  E('path',{d:'M110,460 L110,-725 Q110,-760 75,-760 L-20,-760 L-20,-900 L380,-900 L380,-760 L285,-760 Q250,-760 250,-725 L250,460 Z',fill:ASPH},W);
+  grain(s,W,-20,-900,400,1360,64,1);
+  const longi=E('g',{},W);
+  for(let y=440;y>-460;y-=180)E('rect',{x:178.8,y:y-60,width:2.4,height:60,fill:MW},longi);
+  E('rect',{x:178.8,y:-650,width:2.4,height:200,fill:MW},longi);
+  E('rect',{x:112,y:-725,width:3,height:1185,fill:MW},longi);E('rect',{x:245,y:-725,width:3,height:1185,fill:MW},longi);
+  const trans=E('g',{},W);
+  E('rect',{x:181.2,y:-650,width:63.8,height:10,fill:MW},trans);
+  for(let i=0;i<7;i++)E('rect',{x:116+i*20,y:-740,width:10,height:80,fill:MW},trans);
+  const other=E('g',{},W);
+  E('path',{d:arrowRD(100,20),fill:MW,transform:'translate(213,-615)'},other);
+  const txt=roadText(W,213,-128,'ШКОЛА',32,54);
+  const sign=E('g',{},W);E('ellipse',{cx:213,cy:-330,rx:24,ry:62,fill:'none',stroke:MW,'stroke-width':4.5},sign);roadText(sign,213,-311,'40',38,26);
+  grain(s,W,-20,-900,400,1360,48,.55);
+  return {W:W,longi:longi,trans:trans,other:other,txt:txt,sign:sign,cam:y=>tr(W,0,-y)};
+}
+
+/* ---------- перспектива (поглед возача), метрички модел ---------- */
+function perspective(s){
+  const H=150,F=183,Z0=4;
+  E('rect',{x:0,y:0,width:360,height:H,fill:lgrad(s,[[0,'#2b4a7a'],[1,'#8fb3d9']],0,1)},s);
+  E('path',{d:'M0,'+H+' L40,138 L90,145 L150,136 L210,144 L270,134 L320,142 L360,137 L360,'+H+' Z',fill:'#3d5f44'},s);
+  E('rect',{x:0,y:H,width:360,height:290,fill:GRASS},s);grain(s,s,0,H,360,290,90,.8);
+  const sx=(X,z)=>180+F*X/z,sy=z=>H+290*Z0/z;
+  E('polygon',{points:sx(-3.9,Z0)+','+sy(Z0)+' '+sx(3.9,Z0)+','+sy(Z0)+' 180.4,'+H+' 179.6,'+H,fill:SHOULDER},s);
+  E('polygon',{points:sx(-3.5,Z0)+','+sy(Z0)+' '+sx(3.5,Z0)+','+sy(Z0)+' 180.3,'+H+' 179.7,'+H,fill:ASPH},s);
+  const gr=grain(s,s,0,H,360,290,56,.9);
+  const edge=X=>E('polygon',{points:sx(X-.075,Z0)+','+sy(Z0)+' '+sx(X+.075,Z0)+','+sy(Z0)+' '+(180+(X>0?.25:-.25))+','+H,fill:MW},s);
+  edge(-3.32);edge(3.32);
+  const d=[];for(let i=0;i<9;i++)d.push(E('polygon',{fill:MW},s));
+  return function(off){
+    d.forEach((p,i)=>{const z=Z0-3+((i*15-off)%135+135)%135,z2=z+5;
+      if(z<=.8){at(p,'points','');return;}
+      const a=F*.06/z,b=F*.06/z2;at(p,'points',(180-a)+','+sy(z)+' '+(180+a)+','+sy(z)+' '+(180+b)+','+sy(z2)+' '+(180-b)+','+sy(z2));});
+  };
+}
+
+/* ================= СЦЕНЕ ================= */
+const S=[];
+
+/* 0 – насловна */
+S.push({title:'',kind:'title',dur:6000,loop:true,caps:[[0,'Превуци нагоре ↑ за следећу сцену. На рачунару: стрелица ↓.']],
+build(s){const dash=perspective(s);return t=>{dash(t/1000*14);};}});
+
+/* 1 – зашто */
+S.push({title:'Зашто су настале ознаке на коловозу?',dur:17500,caps:[
+ [0,'На путу без ознака возачи не виде где је средина коловоза.'],
+ [2900,'Са већим брзинама и више возила расте опасност од чеоног судара.'],
+ [6300,'Решење: линија која дели коловоз на два смера.'],
+ [9800,'Прва ознака на путевима била је централна линија; значила је и забрану претицања.'],
+ [13600,'Први елементи хоризонталне сигнализације примењени су у САД још 1900. године.']],
+build(s){
+  E('rect',{x:0,y:0,width:360,height:440,fill:GRASS},s);grain(s,s,0,0,360,440,90,.9);
+  E('rect',{x:98,y:0,width:164,height:440,fill:SHOULDER},s);E('rect',{x:110,y:0,width:140,height:440,fill:ASPH},s);grain(s,s,110,0,140,440,64,1);
+  const line=E('rect',{x:178.5,y:0,width:3,height:0,fill:MW},s);
+  const A=carTop(s,s,'blue'),B=carTop(s,s,'red');
+  const warn=E('g',{},s);E('circle',{cx:180,cy:226,r:22,fill:'#000','fill-opacity':.35,stroke:C.pink,'stroke-width':4},warn);T(warn,180,236,'!',{'font-size':28,'font-weight':900,fill:C.pink,'text-anchor':'middle'});
+  const badge=chip(s,52,40,'САД · 1900.',C.lav);
+  const lab=E('g',{},s);E('rect',{x:270,y:186,width:84,height:40,rx:8,fill:'#0f1c33','fill-opacity':.8},lab);T(lab,312,203,'централна',{'font-size':13,fill:C.white,'text-anchor':'middle','font-weight':700});T(lab,312,219,'линија',{'font-size':13,fill:C.white,'text-anchor':'middle','font-weight':700});E('line',{x1:270,y1:206,x2:184,y2:206,stroke:C.lav,'stroke-width':2},lab);
+  return t=>{
+    if(t<6300){const p=pr(t,0,4700);tr(A,L(205,186,P(t,1500,4700)),L(500,293,p),L(0,-3,P(t,1500,4700)));tr(B,L(155,174,P(t,1500,4700)),L(-60,159,p),L(180,177,P(t,1500,4700)));const f=1-pr(t,5600,6200);op(A,f);op(B,f);op(warn,(t>4700&&t<6200)?.55+.45*Math.sin(t/70):0);}
+    else{const p=pr(t,9800,17000);const v=t>9800?1:0;tr(A,215,L(500,-60,p),0);tr(B,145,L(-60,500,p),180);op(A,v);op(B,v);op(warn,0);}
+    at(line,'height',L(0,440,P(t,6400,8800)));
+    op(lab,pr(t,9800,10400));op(badge,pr(t,13600,14200));
+  };}});
+
+/* 2 – видљивост */
+S.push({title:'Ознака мора да се види',dur:13500,caps:[
+ [0,'Ознаке су на коловозу – тачно тамо где возач гледа.'],
+ [4000,'Што је брзина већа, поглед возача се сужава на пут испред возила.'],
+ [9000,'Зато ознака мора бити добро видљива – дању, ноћу и по киши.']],
+build(s){
+  const dash=perspective(s);
+  const el=E('ellipse',{cx:180,cy:300,rx:150,ry:70,fill:C.lav,'fill-opacity':.16,stroke:C.lav,'stroke-width':2,'stroke-dasharray':'7 6'},s);
+  const lb=T(s,180,0,'поље пажње',{'font-size':14,'font-weight':800,fill:'#ffffff','text-anchor':'middle',stroke:'#0f1c33','stroke-width':3,'paint-order':'stroke'});
+  const box=E('rect',{x:250,y:18,width:100,height:50,rx:10,fill:'#0f1c33','fill-opacity':.75},s);
+  const sp=T(s,340,44,'40 km/h',{'font-size':22,'font-weight':800,fill:C.white,'text-anchor':'end'});
+  T(s,340,61,'брзина',{'font-size':12,fill:C.dim,'text-anchor':'end'});
+  return t=>{
+    const p=P(t,4000,8500),v=L(40,110,p);
+    dash(t/1000*(11+20*p));
+    at(el,'cy',L(300,200,p));at(el,'rx',L(150,48,p));at(el,'ry',L(70,18,p));op(el,pr(t,500,1400));
+    at(lb,'y',L(300,200,p)-L(70,18,p)-8);op(lb,pr(t,500,1400));
+    sp.textContent=Math.round(v/10)*10+' km/h';
+  };}});
+
+/* 3 – шта је ХС */
+S.push({title:'Шта је хоризонтална сигнализација?',dur:12000,caps:[
+ [0,'Хоризонтална сигнализација је скуп линија, фигура, поља и натписа на коловозу.'],
+ [3800,'Елемент је облик прописан стандардом: линија, фигура, стрелица.'],
+ [7800,'Ознака настаје када се елемент изведе материјалом на коловозу.']],
+build(s){
+  E('rect',{x:0,y:0,width:360,height:440,fill:C.bg},s);
+  const paper=E('g',{},s);E('rect',{x:30,y:14,width:300,height:200,rx:10,fill:'#14284d',stroke:'#2c4880'},paper);
+  for(let x=50;x<330;x+=20)E('line',{x1:x,y1:16,x2:x,y2:212,stroke:'#22407a','stroke-width':1},paper);
+  for(let y=34;y<214;y+=20)E('line',{x1:32,y1:y,x2:328,y2:y,stroke:'#22407a','stroke-width':1},paper);
+  T(paper,44,36,'ЕЛЕМЕНТ',{'font-size':12,'font-weight':800,fill:C.lav});
+  const K=34;const outline=E('path',{d:arrowD(5*K,K),fill:'none',stroke:C.lav,'stroke-width':2,transform:'translate(180,30)'},s);
+  const dims=E('g',{},s);
+  E('line',{x1:226,y1:30,x2:226,y2:200,stroke:C.cyan,'stroke-width':2},dims);E('line',{x1:218,y1:30,x2:234,y2:30,stroke:C.cyan,'stroke-width':2},dims);E('line',{x1:218,y1:200,x2:234,y2:200,stroke:C.cyan,'stroke-width':2},dims);
+  T(dims,268,112,'5,0 m',{'font-size':14,'font-weight':800,fill:C.cyan,'text-anchor':'middle'});T(dims,268,130,'прописани',{'font-size':11,fill:C.cyan,'text-anchor':'middle'});T(dims,268,144,'облик и мере',{'font-size':11,fill:C.cyan,'text-anchor':'middle'});
+  const road=E('g',{},s);E('rect',{x:30,y:232,width:300,height:196,rx:10,fill:ASPH},road);grain(s,road,30,232,300,196,64,1);T(road,44,252,'ОЗНАКА',{'font-size':12,'font-weight':800,fill:C.yellow});
+  const mark=E('g',{},s);const mp=E('path',{d:arrowD(5*K,K),fill:MW,'fill-opacity':0,stroke:C.lav,'stroke-width':2},mark);const mg=grain(s,mark,-12,0,24,5*K,40,0);
+  return t=>{
+    op(paper,pr(t,0,700));reveal(outline,P(t,600,2800));op(dims,pr(t,3800,4600));op(road,pr(t,6800,7600));
+    const p=P(t,7800,9800);tr(mark,180,L(30,246,p));op(mark,t>7800?1:0);at(mp,'fill-opacity',pr(t,8800,10200));at(mp,'stroke-opacity',1-pr(t,9000,10200));
+  };}});
+
+/* 4 – значај (камера прати возило) */
+S.push({title:'Значај хоризонталне сигнализације',dur:17000,caps:[
+ [0,'Ознаке се пружају непрекидно дуж пута и воде возача.'],
+ [3000,'Ивичне линије означавају ивице коловоза.'],
+ [6200,'Натписи преносе писане информације.'],
+ [9200,'На коловозу се приказују и саобраћајни знаци.'],
+ [12200,'Стрелице, линија заустављања и пешачки прелаз уређују прилаз раскрсници.']],
+build(s){
+  const R=approach(s);const car1=carTop(s,R.W,'white');
+  const hl=E('g',{},s);E('rect',{x:108,y:0,width:11,height:440,rx:5,fill:C.cyan,'fill-opacity':.28},hl);E('rect',{x:241,y:0,width:11,height:440,rx:5,fill:C.cyan,'fill-opacity':.28},hl);
+  return t=>{
+    let cam=0;
+    if(t<3000)cam=L(0,-60,t/3000);else if(t<6200)cam=L(-60,-300,P(t,3600,6000));else if(t<9200)cam=L(-300,-470,P(t,6400,8800));else cam=L(-470,-860,P(t,9400,13200));
+    if(t>=3000&&t<3600)cam=-60;
+    R.cam(cam);
+    const cy=Math.max(cam+330,-602);tr(car1,213,cy,0);
+    op(hl,pr(t,3000,3500)*(1-pr(t,5600,6100))*(0.6+0.4*Math.sin(t/160)));
+  };}});
+
+/* 5 – подела по намени */
+S.push({title:'Подела према намени',dur:16000,caps:[
+ [0,'Према намени и положају у односу на симетралу коловоза ознаке делимо у три групе.'],
+ [3600,'Уздужне ознаке пружају се дуж коловоза: разделне и ивичне линије.'],
+ [7600,'Попречне ознаке иду попреко коловоза: линија заустављања, пешачки прелаз.'],
+ [11600,'Остале ознаке: стрелице, натписи, поља за усмеравање, ознаке паркинг места.']],
+build(s){
+  const R=approach(s);R.cam(-860);
+  const tint=(g,col)=>{const c=g.cloneNode(true);c.querySelectorAll('*').forEach(e=>{if(e.getAttribute('fill')&&e.getAttribute('fill')!=='none')e.setAttribute('fill',col);if(e.getAttribute('stroke'))e.setAttribute('stroke',col);});R.W.appendChild(c);return c;};
+  const gB=tint(R.longi,C.blue),gO=tint(R.trans,C.orange),gG=tint(R.other,C.green);[gB,gO,gG].forEach(g=>op(g,0));
+  const sym=E('line',{x1:180,y1:440,x2:180,y2:440,stroke:C.lav,'stroke-width':2,'stroke-dasharray':'4 5'},s);
+  const symL=E('g',{},s);E('rect',{x:4,y:276,width:92,height:40,rx:8,fill:'#0f1c33','fill-opacity':.8},symL);T(symL,50,292,'симетрала',{'font-size':13,'font-weight':700,fill:C.lav,'text-anchor':'middle'});T(symL,50,308,'коловоза',{'font-size':13,'font-weight':700,fill:C.lav,'text-anchor':'middle'});E('line',{x1:96,y1:298,x2:176,y2:298,stroke:C.lav,'stroke-width':1.5},symL);
+  const cB=chip(s,54,400,'УЗДУЖНЕ',C.blue),cO=chip(s,306,170,'ПОПРЕЧНЕ',C.orange),cG=chip(s,306,300,'ОСТАЛЕ',C.green);
+  return t=>{
+    at(sym,'y2',L(440,0,P(t,400,2600)));op(sym,1-pr(t,3400,4000)*.6);op(symL,pr(t,1200,1800)*(1-pr(t,3400,3900)));
+    op(gB,pr(t,3600,4300));op(cB,pr(t,3800,4400));op(gO,pr(t,7600,8300));op(cO,pr(t,7800,8400));op(gG,pr(t,11600,12300));op(cG,pr(t,11800,12400));
+  };}});
+
+/* 6 – трајност и боја */
+S.push({title:'Стална и привремена ознака',dur:14500,caps:[
+ [0,'Стална ознака служи за нормално коришћење пута. Ознаке су по правилу беле боје.'],
+ [4800,'Привремена ознака поставља се при радовима на путу и у ванредним ситуацијама.'],
+ [9000,'У зони радова привремене ознаке су жуте, па се по боји разликују од сталних.']],
+build(s){
+  E('rect',{x:0,y:0,width:360,height:440,fill:GRASS},s);grain(s,s,0,0,360,440,90,.9);
+  E('rect',{x:98,y:0,width:164,height:440,fill:SHOULDER},s);E('rect',{x:110,y:0,width:140,height:440,fill:ASPH},s);
+  const zone=E('g',{},s);E('rect',{x:184,y:150,width:62,height:150,fill:'#6a5b45'},zone);grain(s,zone,184,150,62,150,40,1);
+  for(let y=380;y>-200;y-=180)E('rect',{x:178.8,y:y,width:2.4,height:60,fill:MW},s);
+  E('rect',{x:112,y:0,width:3,height:440,fill:MW},s);E('rect',{x:245,y:0,width:3,height:440,fill:MW},s);
+  grain(s,s,110,0,140,440,48,.55);
+  const cones=[];[[246,330],[228,312],[210,294],[192,276],[190,240],[190,204],[192,170],[210,152],[228,134],[246,116]].forEach(p=>cones.push(cone(s,p[0],p[1])));
+  const y=E('path',{d:'M246.5,440 L246.5,360 L184,300 L184,150 L246.5,90 L246.5,0',fill:'none',stroke:MY,'stroke-width':3.5},s);
+  const c1=chip(s,58,60,'СТАЛНА · бела',C.white),c2=chip(s,306,330,'ПРИВРЕМЕНА',MY),c3=chip(s,306,354,'жута',MY);
+  const car1=carTop(s,s,'silver');
+  return t=>{
+    op(c1,pr(t,600,1200));op(zone,pr(t,4800,5600));cones.forEach((c,i)=>op(c,pr(t,5000+i*200,5400+i*200)));
+    reveal(y,P(t,9000,11200));op(y,t>9000?1:0);op(c2,pr(t,10800,11400));op(c3,pr(t,11000,11600));
+    const p=pr(t,0,4400);tr(car1,214,L(500,-60,p),0);op(car1,t<4500?1:0);
+  };}});
+
+/* 7 – светлоодбојност */
+S.push({title:'Светлоодбојност',dur:17500,caps:[
+ [0,'Ноћу ознаку осветљавају само фарови возила.'],
+ [2800,'Обична ознака расипа светлост на све стране, па се возачу враћа мало светлости.'],
+ [6600,'Стаклене перле у ознаци враћају светлост назад, ка возачу.'],
+ [10400,'То је светлоодбојност (ретрорефлексија): ознака ноћу јасно „светли”.'],
+ [13600,'Перле се мешају у материјал или се посипају по свеже нанетој ознаци.']],
+build(s){
+  E('rect',{x:0,y:0,width:360,height:440,fill:lgrad(s,[[0,'#050913'],[1,'#121c36']],0,1)},s);
+  for(let i=0;i<22;i++)E('circle',{cx:(i*53)%350+5,cy:(i*37)%110+12,r:i%4?1:1.5,fill:'#dfe6ff','fill-opacity':.6},s);
+  E('path',{d:'M0,212 L40,200 L90,206 L150,196 L220,204 L290,194 L360,203 L360,226 L0,226 Z',fill:'#0b1220'},s);
+  E('rect',{x:0,y:226,width:360,height:24,fill:'#262a31'},s);grain(s,s,0,226,360,24,40,.8);
+  // возило (бочно, реалистичније)
+  const v=E('g',{},s);
+  const bod=lgrad(s,[[0,'#5d86c8'],[.45,'#2f5592'],[1,'#163160']],0,1);
+  E('ellipse',{cx:74,cy:236,rx:62,ry:4,fill:'#000','fill-opacity':.5},v);
+  E('path',{d:'M14,224 L13,206 Q14,198 24,196 L44,193 L62,175 Q68,170 78,170 L104,170 Q112,170 117,176 L128,192 Q140,194 143,202 L144,224 Z',fill:bod},v);
+  E('path',{d:'M66,178 Q70,175 76,175 L88,175 L88,192 L52,193 Z',fill:'#9fc3ff','fill-opacity':.35,stroke:'#0b1730','stroke-width':1},v);
+  E('path',{d:'M92,175 L104,175 Q109,175 112,179 L121,192 L92,192 Z',fill:'#9fc3ff','fill-opacity':.35,stroke:'#0b1730','stroke-width':1},v);
+  E('line',{x1:90,y1:194,x2:90,y2:222,stroke:'#0b1730','stroke-width':1},v);E('line',{x1:20,y1:206,x2:140,y2:206,stroke:'#88a8e0','stroke-width':1,'stroke-opacity':.5},v);
+  [[40,224],[118,224]].forEach(w=>{E('circle',{cx:w[0],cy:w[1],r:12,fill:'#0d0f13'},v);E('circle',{cx:w[0],cy:w[1],r:7,fill:'#9aa3b0'},v);E('circle',{cx:w[0],cy:w[1],r:2.5,fill:'#3a4048'},v);});
+  E('path',{d:'M137,198 L144,199 L144,206 L139,206 Z',fill:'#fff8d0'},v);E('rect',{x:12,y:204,width:4,height:7,fill:'#c3121f'},v);
+  const eye=E('circle',{cx:96,cy:184,r:3.5,fill:C.lav},s);
+  const mk=E('rect',{x:236,y:224,width:96,height:3,fill:'#7d828c'},s);
+  const beam=E('polygon',{points:'143,200 143,205 336,226 236,226',fill:'#fff2a8','fill-opacity':.2},s);
+  const sc=E('g',{},s);[[-80,8],[-60,-30],[-20,-46],[20,-40],[55,-22],[78,4],[-40,-44]].forEach(d=>E('line',{x1:284,y1:224,x2:284+d[0]*.8,y2:224+d[1]*.8,stroke:'#c9ced8','stroke-width':2,'stroke-opacity':.7},sc));
+  const back=E('line',{x1:282,y1:224,x2:100,y2:186,stroke:C.cyan,'stroke-width':3},s);
+  const glow=E('rect',{x:230,y:219,width:108,height:12,rx:6,fill:'#ffffff','fill-opacity':0},s);
+  const z=E('g',{},s);
+  E('line',{x1:246,y1:232,x2:125,y2:292,stroke:C.lav,'stroke-width':1.5,'stroke-dasharray':'4 4'},z);E('line',{x1:322,y1:232,x2:240,y2:290,stroke:C.lav,'stroke-width':1.5,'stroke-dasharray':'4 4'},z);
+  const cp=E('clipPath',{id:uid('zc')},s);E('circle',{cx:180,cy:345,r:76},cp);
+  const zi=E('g',{'clip-path':'url(#'+cp.getAttribute('id')+')'},z);
+  E('rect',{x:90,y:260,width:180,height:180,fill:'#0d1730'},zi);
+  E('rect',{x:90,y:357,width:180,height:80,fill:'#2b303a'},zi);grain(s,zi,90,357,180,80,40,1);
+  E('rect',{x:90,y:345,width:180,height:13,fill:'#eef1f6'},zi);
+  [120,150,180,210,240].forEach(x=>E('circle',{cx:x,cy:345,r:13,fill:'#bfe9ff','fill-opacity':.55,stroke:C.cyan,'stroke-width':1.5},zi));
+  const rin=E('path',{d:'M96,295 L174,335 L183,355',fill:'none',stroke:'#ffe27a','stroke-width':3},zi);
+  const rout=E('path',{d:'M183,355 L189,336 L111,296',fill:'none',stroke:C.cyan,'stroke-width':3},zi);
+  const drops=[];for(let i=0;i<10;i++)drops.push(E('circle',{cx:100+i*17,cy:270,r:4,fill:'#bfe9ff',stroke:C.cyan,'stroke-width':1},zi));
+  E('circle',{cx:180,cy:345,r:76,fill:'none',stroke:C.lav,'stroke-width':2.5},z);
+  T(z,300,300,'увеличано',{'font-size':12,fill:C.dim,'text-anchor':'middle'});
+  const lbl=chip(s,180,60,'ОБИЧНА ОЗНАКА',C.dim),lbl2=chip(s,180,60,'СВЕТЛООДБОЈНА',C.cyan);
+  return t=>{
+    op(beam,pr(t,600,1500));op(sc,pr(t,2800,3600)*(1-pr(t,6400,7000)));op(lbl,pr(t,2800,3400)*(1-pr(t,6200,6600)));
+    op(back,t<6600?pr(t,3600,4400)*.18:pr(t,8000,8900));at(back,'stroke-width',t<6600?2:3.5);
+    at(mk,'fill',t<7600?'#7d828c':'#f4f6fa');at(glow,'fill-opacity',pr(t,8000,8900)*.25);op(lbl2,pr(t,10400,11000));
+    op(z,pr(t,6600,7400));reveal(rin,P(t,7000,8000));reveal(rout,P(t,8000,9000));
+    drops.forEach((d,i)=>{const p=pr(t,13800+i*120,15000+i*120);at(d,'cy',L(272,337,p*p));op(d,t>13800+i*120?1:0);});
+  };}});
+
+/* 8–14 – начини уградње */
+const M=[
+ ['Ваљањем','Бојило се наноси ваљком, ручно, као при кречењу зида.','бојило','roll'],
+ ['Прскањем','Машина под притиском распршује бојило, а други пиштољ одмах посипа стаклене перле.','бојило, пластика','spray'],
+ ['Размазивањем („шпахтлањем”)','Густа маса се равним алатом размазује у дебљем слоју.','хладна пластика','screed'],
+ ['Изливањем','Загрејана, растопљена маса излива се на коловоз и хлађењем очврсне.','топла пластика','pour'],
+ ['Бризгањем','Маса се под притиском истискује кроз отвор алата, па ознака добија тачан облик и дебљину.','топла и хладна пластика','extrude'],
+ ['Утискивањем','Фабрички готова трака утискује се у нов асфалт док је још врућ.','апликативна трака','emboss'],
+ ['Лепљењем (апликацијом)','Апликативна трака лепи се посебним лепком на постојећи асфалт или бетон.','апликативна трака','glue']];
+M.forEach((m,idx)=>S.push({title:'Начини уградње '+(idx+1)+'/7',dur:7600,caps:[[0,m[1]]],
+build(s){
+  E('rect',{x:0,y:0,width:360,height:440,fill:C.bg},s);
+  const nm=m[0].split(' (');T(s,180,nm.length>1?48:56,nm[0].toUpperCase(),{'font-size':27,'font-weight':900,fill:C.white,'text-anchor':'middle'});if(nm.length>1)T(s,180,72,'('+nm[1],{'font-size':16,'font-weight':700,fill:C.dim,'text-anchor':'middle'});
+  chip(s,180,104,'материјал: '+m[2],C.lav);
+  const hot=m[3]==='emboss';
+  E('rect',{x:0,y:150,width:360,height:190,fill:hot?'#2e2a2a':C.asph},s);grain(s,s,0,150,360,190,64,1);
+  const waves=E('g',{},s);if(hot){for(let i=0;i<5;i++)E('path',{d:'M'+(30+i*70)+',330 q8,-10 0,-20 q-8,-10 0,-20 q8,-10 0,-20',fill:'none',stroke:'#ff8a5c','stroke-width':2,'stroke-opacity':.55},waves);}
+  const k0=m[3];
+  const thick=(m[3]==='screed'||m[3]==='pour'||m[3]==='extrude');
+  const glueL=E('rect',{x:20,y:218,width:0,height:24,fill:C.yellow,'fill-opacity':k0==='glue'?.45:0},s);
+  const sh=E('rect',{x:20,y:240,width:0,height:5,fill:'#1d2129'},s);
+  const st=E('rect',{x:20,y:220,width:0,height:20,fill:C.white},s);
+  const hotEnd=E('rect',{x:20,y:220,width:0,height:20,fill:C.orange,'fill-opacity':.0},s);
+  const spark=E('g',{},s);const sp=[];for(let i=0;i<34;i++)sp.push(E('circle',{cx:26+i*9.4,cy:224+(i*7)%13,r:1.6,fill:C.cyan},spark));
+  const sg=grain(s,s,20,216,0,28,40,.6);const tool=E('g',{},s);const k=m[3];let rot=null,drops=[],arrows=[];
+  if(k==='roll'){E('line',{x1:0,y1:0,x2:-46,y2:-80,stroke:'#c9d4f2','stroke-width':4},tool);E('line',{x1:-46,y1:-80,x2:-60,y2:-104,stroke:'#e0884a','stroke-width':8,'stroke-linecap':'round'},tool);E('rect',{x:-9,y:-20,width:18,height:40,rx:6,fill:'#e8edf6'},tool);rot=E('line',{x1:-9,y1:0,x2:9,y2:0,stroke:'#b7c0d0','stroke-width':3,'stroke-dasharray':'3 5'},tool);}
+  if(k==='spray'){E('rect',{x:-96,y:-92,width:70,height:44,rx:6,fill:C.yellow},tool);E('circle',{cx:-84,cy:-46,r:7,fill:'#222'},tool);E('circle',{cx:-38,cy:-46,r:7,fill:'#222'},tool);E('line',{x1:-26,y1:-70,x2:0,y2:-24,stroke:'#c9d4f2','stroke-width':4},tool);E('line',{x1:-40,y1:-60,x2:-30,y2:-24,stroke:'#c9d4f2','stroke-width':4},tool);E('polygon',{points:'-3,-22 3,-22 12,-2 -12,-2',fill:'#ffffff','fill-opacity':.55},tool);for(let i=0;i<5;i++)drops.push(E('circle',{cx:-30,cy:-20,r:2.2,fill:C.cyan},tool));}
+  if(k==='screed'){E('line',{x1:20,y1:-14,x2:-30,y2:-84,stroke:'#c9d4f2','stroke-width':4},tool);E('polygon',{points:'-4,-14 26,-14 26,14 -4,14',fill:'#8f9bb0',stroke:'#c9d4f2','stroke-width':2},tool);E('rect',{x:2,y:-26,width:20,height:12,fill:'#dfe6f2'},tool);}
+  if(k==='pour'){E('rect',{x:-6,y:-92,width:52,height:44,rx:8,fill:'#5d6675',stroke:C.orange,'stroke-width':2},tool);E('polygon',{points:'-6,-60 -18,-50 -6,-50',fill:'#5d6675'},tool);E('rect',{x:-15,y:-50,width:6,height:42,fill:'#ffd9a8'},tool);E('circle',{cx:20,cy:-38,r:6,fill:'#222'},tool);}
+  if(k==='extrude'){E('rect',{x:-6,y:-14,width:28,height:28,rx:3,fill:'#aab4c4',stroke:'#e8edf6','stroke-width':2},tool);E('path',{d:'M8,-14 C8,-60 -40,-60 -50,-90',fill:'none',stroke:'#c9d4f2','stroke-width':5},tool);for(let i=0;i<3;i++)arrows.push(E('path',{d:'M'+(-2+i*10)+',-40 l0,14 l-4,-5 m4,5 l4,-5',fill:'none',stroke:C.pink,'stroke-width':2.5},tool));}
+  if(k==='emboss'){E('circle',{cx:14,cy:-24,r:18,fill:'#eef1f6',stroke:'#c9d4f2','stroke-width':2},tool);E('circle',{cx:14,cy:-24,r:6,fill:'#8f9bb0'},tool);E('path',{d:'M14,-6 L-2,0',stroke:C.white,'stroke-width':4},tool);E('rect',{x:-86,y:-22,width:40,height:44,rx:8,fill:'#6b7485',stroke:'#c9d4f2','stroke-width':2},tool);rot=E('line',{x1:-86,y1:0,x2:-46,y2:0,stroke:'#c9d4f2','stroke-width':2,'stroke-dasharray':'4 6'},tool);E('line',{x1:-66,y1:-22,x2:-90,y2:-80,stroke:'#c9d4f2','stroke-width':4},tool);}
+  if(k==='glue'){E('circle',{cx:16,cy:-30,r:20,fill:'#eef1f6',stroke:'#c9d4f2','stroke-width':2},tool);E('circle',{cx:16,cy:-30,r:7,fill:'#8f9bb0'},tool);E('path',{d:'M16,-10 L0,0',stroke:C.white,'stroke-width':4},tool);E('ellipse',{cx:-22,cy:-14,rx:14,ry:10,fill:'#e2b48c'},tool);E('rect',{x:-30,y:-44,width:16,height:30,rx:7,fill:'#e2b48c'},tool);}
+  if(thick)at(st,'height',22);
+  return t=>{
+    const p=pr(t,500,6600),w=L(0,320,p),x=20+w;
+    at(st,'width',w);at(sg,'width',w);at(sh,'width',thick?w:0);
+    if(k==='glue'){at(glueL,'x',x);at(glueL,'width',p<1?Math.min(30,340-x):0);}
+    if(k==='pour'){const hw=Math.min(60,w);at(hotEnd,'x',x-hw);at(hotEnd,'width',hw);at(hotEnd,'fill-opacity',.55);}
+    tr(tool,x,230);op(tool,p<1?1:1-pr(t,6600,7200));
+    if(rot)at(rot,'stroke-dashoffset',-t/12);
+    drops.forEach((d,i)=>{const f=((t/400)+i/5)%1;at(d,'cy',L(-20,-6,f));});
+    arrows.forEach((a,i)=>op(a,.35+.65*Math.abs(Math.sin(t/200+i))));
+    sp.forEach(c=>op(c,(k==='spray'&&+c.getAttribute('cx')<x-10)?.9:0));
+  };}}));
+
+/* 15 – поступак и материјали */
+S.push({title:'Поступак и материјали',dur:10500,caps:[
+ [0,'Поступак уградње може бити мануелни, полуаутоматски или аутоматизован.'],
+ [5000,'Материјали: бојила, топла и хладна пластика, апликативне траке, клинови и маркери.']],
+build(s){
+  E('rect',{x:0,y:0,width:360,height:440,fill:C.bg},s);
+  const ic=[];
+  const g1=E('g',{},s);E('rect',{x:-40,y:-40,width:80,height:80,rx:16,fill:'#16284a',stroke:'#2c4880'},g1);E('line',{x1:-14,y1:14,x2:12,y2:-16,stroke:'#e0884a','stroke-width':7,'stroke-linecap':'round'},g1);E('rect',{x:10,y:-26,width:14,height:16,rx:3,fill:'#e8edf6',transform:'rotate(40 17 -18)'},g1);T(g1,0,62,'мануелни',{'font-size':12.5,'font-weight':700,'text-anchor':'middle'});tr(g1,62,110);ic.push(g1);
+  const g2=E('g',{},s);E('rect',{x:-40,y:-40,width:80,height:80,rx:16,fill:'#16284a',stroke:'#2c4880'},g2);E('rect',{x:-20,y:-8,width:34,height:22,rx:4,fill:C.yellow},g2);E('circle',{cx:-12,cy:18,r:5,fill:'#222'},g2);E('circle',{cx:8,cy:18,r:5,fill:'#222'},g2);E('line',{x1:14,y1:-4,x2:28,y2:-22,stroke:'#c9d4f2','stroke-width':4},g2);T(g2,0,62,'полуаутоматски',{'font-size':12.5,'font-weight':700,'text-anchor':'middle'});tr(g2,180,110);ic.push(g2);
+  const g3=E('g',{},s);E('rect',{x:-40,y:-40,width:80,height:80,rx:16,fill:'#16284a',stroke:'#2c4880'},g3);E('rect',{x:-26,y:-12,width:34,height:24,rx:3,fill:C.yellow},g3);E('rect',{x:8,y:-4,width:18,height:16,rx:3,fill:'#e8edf6'},g3);E('circle',{cx:-16,cy:16,r:5,fill:'#222'},g3);E('circle',{cx:16,cy:16,r:5,fill:'#222'},g3);T(g3,0,62,'аутоматизовани',{'font-size':12.5,'font-weight':700,'text-anchor':'middle'});tr(g3,298,110);ic.push(g3);
+  const mats=['бојила','топла пластика','хладна пластика','апликативне траке','клинови','маркери'];
+  const ch=mats.map((m,i)=>chip(s,i%2?262:98,250+Math.floor(i/2)*48,m,i<3?C.white:C.cyan));
+  const hd=T(s,180,212,'МАТЕРИЈАЛИ',{'font-size':13,'font-weight':800,fill:C.lav,'text-anchor':'middle','letter-spacing':'1'});
+  return t=>{ic.forEach((g,i)=>op(g,pr(t,400+i*900,1100+i*900)));op(hd,pr(t,5000,5500));ch.forEach((c,i)=>op(c,pr(t,5300+i*450,5800+i*450)));};}});
+
+/* 16 – трење */
+S.push({title:'Ознака не сме да буде клизава',dur:15500,caps:[
+ [0,'Ознака не сме да буде клизавија од коловоза.'],
+ [3400,'По мокром коловозу клизава ознака је опасна за мотоциклисте, бициклисте и пешаке.'],
+ [8000,'Пунила у материјалу повећавају трење, па точак не проклизава.'],
+ [11800,'Према трењу ознака може бити без трења, са нормалним или са високим коефицијентом трења.']],
+build(s){
+  E('rect',{x:0,y:0,width:360,height:440,fill:C.bg},s);
+  E('rect',{x:0,y:262,width:360,height:40,fill:C.asph},s);
+  E('rect',{x:0,y:258,width:360,height:6,fill:'#5aa0ff','fill-opacity':.35},s);
+  for(let i=0;i<9;i++)E('path',{d:'M'+(i*42)+',257 q10,-4 20,0',fill:'none',stroke:'#9cc8ff','stroke-width':1.5,'stroke-opacity':.7},s);
+  const mk=E('rect',{x:140,y:256,width:110,height:6,fill:C.white},s);
+  const grains=E('g',{},s);for(let i=0;i<22;i++)E('circle',{cx:143+i*5,cy:255+(i%3),r:1.6,fill:'#8f9bb0'},grains);
+  const skid=E('rect',{x:140,y:252,width:0,height:3,fill:C.pink},s);
+  const wheel=E('g',{},s);E('circle',{cx:0,cy:0,r:34,fill:'#141821',stroke:'#3a3f4a','stroke-width':8},wheel);for(let a=0;a<6;a++)E('line',{x1:0,y1:0,x2:22*Math.cos(a*Math.PI/3),y2:22*Math.sin(a*Math.PI/3),stroke:'#8f9bb0','stroke-width':3},wheel);E('circle',{cx:0,cy:0,r:5,fill:'#8f9bb0'},wheel);
+  const warn=chip(s,195,190,'⚠ ПРОКЛИЗАВАЊЕ',C.pink),ok=chip(s,195,190,'✓ ДОБАР ОДНОС ТРЕЊА',C.green);
+  const zoom=E('g',{},s);E('rect',{x:110,y:330,width:170,height:70,rx:10,fill:'#16284a',stroke:'#2c4880'},zoom);E('rect',{x:120,y:368,width:150,height:16,fill:C.white},zoom);for(let i=0;i<24;i++)E('circle',{cx:124+i*6.2,cy:368-(i%2)*1.5,r:2.6,fill:'#8f9bb0'},zoom);T(zoom,195,354,'пунила у површини ознаке',{'font-size':12,fill:C.dim,'text-anchor':'middle'});
+  const kinds=[chip(s,70,425,'без трења',C.dim),chip(s,180,425,'нормалан',C.white),chip(s,295,425,'висок',C.green)];
+  return t=>{
+    let x,rot;
+    if(t<7600){x=L(-40,400,pr(t,600,7000));const r=34;const roll=Math.min(x,140)+Math.max(0,x-250);rot=roll/r*57.3;at(skid,'width',Math.max(0,Math.min(110,x-140)));op(skid,x>140?1:0);op(warn,(x>140&&x<300)?1:0);op(ok,0);op(grains,0);}
+    else{x=L(-40,400,pr(t,8200,14600));rot=x/34*57.3;op(skid,0);op(warn,0);op(grains,pr(t,7600,8200));op(ok,(x>140&&x<300)?1:0);}
+    tr(wheel,x,222,rot);op(zoom,pr(t,8000,8700));kinds.forEach((k,i)=>op(k,pr(t,11800+i*500,12300+i*500)));
+  };}});
+
+/* 17 – места примене */
+S.push({title:'Где се примењује?',dur:10500,caps:[
+ [0,'Хоризонтална сигнализација користи се свуда где простор треба дефинисати, поделити или каналисати.'],
+ [5600,'Не само на путевима: и у халама, складиштима, лукама и на спортским теренима.']],
+build(s){
+  E('rect',{x:0,y:0,width:360,height:440,fill:C.bg},s);
+  const items=['путеви и улице','раскрснице','паркинзи и гараже','тротоари','аеродроми','хале и складишта','луке','спортски терени'];
+  const icons=[
+   g=>{E('polygon',{points:'-18,20 18,20 4,-20 -4,-20',fill:C.asph},g);E('line',{x1:0,y1:18,x2:0,y2:-18,stroke:C.white,'stroke-width':2.5,'stroke-dasharray':'6 5'},g);},
+   g=>{E('rect',{x:-8,y:-22,width:16,height:44,fill:C.asph},g);E('rect',{x:-22,y:-8,width:44,height:16,fill:C.asph},g);E('rect',{x:0,y:9,width:8,height:2.5,fill:C.white},g);},
+   g=>{E('rect',{x:-20,y:-20,width:40,height:40,rx:8,fill:'#2f6fd6'},g);T(g,0,9,'P',{'font-size':26,'font-weight':900,'text-anchor':'middle'});},
+   g=>{for(let i=0;i<5;i++)E('rect',{x:-20+i*9,y:-14,width:5,height:28,fill:C.white},g);},
+   g=>{E('path',{d:'M0,-22 L4,-8 L22,2 L22,6 L4,0 L3,14 L9,19 L9,22 L0,19 L-9,22 L-9,19 L-3,14 L-4,0 L-22,6 L-22,2 L-4,-8 Z',fill:C.white},g);},
+   g=>{E('polygon',{points:'-22,4 0,-18 22,4 22,20 -22,20',fill:'#5d6675'},g);E('rect',{x:-8,y:6,width:16,height:14,fill:C.yellow},g);},
+   g=>{E('path',{d:'M0,-20 v34 M-14,4 q14,22 28,0 M-8,-12 h16',fill:'none',stroke:C.white,'stroke-width':3.5,'stroke-linecap':'round'},g);E('circle',{cx:0,cy:-22,r:4,fill:'none',stroke:C.white,'stroke-width':3},g);},
+   g=>{E('rect',{x:-22,y:-15,width:44,height:30,fill:'#2f8a52',stroke:C.white,'stroke-width':2},g);E('line',{x1:0,y1:-15,x2:0,y2:15,stroke:C.white,'stroke-width':2},g);E('circle',{cx:0,cy:0,r:6,fill:'none',stroke:C.white,'stroke-width':2},g);}];
+  const tiles=items.map((it,i)=>{const g=E('g',{},s);const x=i%2?186:14,y=16+Math.floor(i/2)*104;E('rect',{x:x,y:y,width:160,height:92,rx:14,fill:'#16284a',stroke:i<4?'#2c4880':'#5b4aa0'},g);const ig=E('g',{},g);icons[i](ig);tr(ig,x+80,y+36);T(g,x+80,y+80,it,{'font-size':13.5,'font-weight':700,'text-anchor':'middle'});return g;});
+  return t=>{tiles.forEach((g,i)=>op(g,pr(t,300+i*(i<4?600:0)+(i>=4?5600+(i-4)*600-300:0),800+i*(i<4?600:0)+(i>=4?5600+(i-4)*600-300:0))));};}});
+
+/* 18 – резиме */
+S.push({title:'Резиме: подела хоризонталне сигнализације',dur:9000,caps:[[0,'Хоризонтална сигнализација дели се према пет критеријума.']],
+build(s){
+  E('rect',{x:0,y:0,width:360,height:440,fill:C.bg},s);
+  const rows=[['према намени',C.blue,['уздужне · попречне · остале']],['према трајности','#a08cf0',['привремена · стална']],['према светлоодбојности',C.yellow,['обична · светлоодбојна']],['према поступку уградње',C.cyan,['ваљањем · прскањем · размазивањем ·','изливањем · бризгањем · утискивањем ·','лепљењем']],['према коефицијенту трења',C.green,['без трења · нормалан · висок']]];
+  let y=14;const gs=rows.map(r=>{const g=E('g',{},s);const h=34+r[2].length*19;E('rect',{x:10,y:y,width:340,height:h,rx:12,fill:'#16284a',stroke:'#23407a'},g);E('rect',{x:10,y:y,width:6,height:h,rx:3,fill:r[1]},g);T(g,26,y+22,r[0].toUpperCase(),{'font-size':13,'font-weight':800,fill:r[1]});r[2].forEach((l,i)=>T(g,26,y+44+i*19,l,{'font-size':15,fill:C.white}));y+=h+8;return g;});
+  return t=>{gs.forEach((g,i)=>op(g,pr(t,300+i*900,900+i*900)));};}});
+
+/* 19 – питања за свеску */
+S.push({title:'Питања – одговори у свеску',kind:'questions',dur:1,caps:[],qs:[
+ 'Зашто је настала потреба за хоризонталном сигнализацијом? Која ознака се прва појавила на путевима?',
+ 'Зашто ознака на коловозу мора бити добро видљива?',
+ 'Наведи три задатка хоризонталне сигнализације.',
+ 'По чему се разликују уздужне, попречне и остале ознаке? Наведи по један пример.',
+ 'Када се примењују привремене ознаке и које су боје?',
+ 'Шта је светлоодбојност и како се постиже?',
+ 'Наброј начине уградње хоризонталне сигнализације и једном реченицом опиши два од њих.',
+ 'Зашто ознака не сме да буде клизава и како се повећава њено трење?']});
+
+/* ================= МОТОР ================= */
+const feed=document.getElementById('feed');
+const N=S.length;
+S.forEach((sc,i)=>{
+  const sec=document.createElement('section');sec.className='scene'+(sc.kind==='title'?' title-scene':'');sec.dataset.i=i;
+  const top=document.createElement('div');top.className='top';
+  const num=document.createElement('span');num.className='num';num.textContent=(i===0?'':(i+' / '+(N-1)));
+  top.appendChild(num);
+  if(sc.kind!=='questions'){const b=document.createElement('button');b.className='rp';b.type='button';b.textContent='↺ Понови';b.addEventListener('click',()=>start(i,true));top.appendChild(b);}
+  sec.appendChild(top);
+  if(sc.title){const h=document.createElement('h2');h.textContent=sc.title;sec.appendChild(h);}
+  if(sc.kind==='questions'){
+    const q=document.createElement('div');q.className='qs';
+    const hn=document.createElement('div');hn.className='hint';hn.textContent='Препиши питања у свеску и одговори на њих. Ако не знаш одговор, врати се на сцену у којој је то објашњено.';q.appendChild(hn);
+    const ol=document.createElement('ol');sc.qs.forEach(x=>{const li=document.createElement('li');li.textContent=x;ol.appendChild(li);});q.appendChild(ol);sec.appendChild(q);
+  } else {
+    const st=document.createElement('div');st.className='stage';const s0=svg();st.appendChild(s0);sec.appendChild(st);const vb=E('clipPath',{id:'vb'+i},s0);E('rect',{x:0,y:0,width:360,height:440},vb);const s=E('g',{'clip-path':'url(#vb'+i+')'},s0);
+    if(sc.kind==='title'){const tb=document.createElement('div');tb.className='title-box';tb.innerHTML='<span class="code">T03.01</span><h1>Хоризонтална сигнализација – ознаке на коловозу</h1><p>Регулисање и безбедност саобраћаја</p>';sec.appendChild(tb);}
+    const cap=document.createElement('div');cap.className='cap';const ct=document.createElement('div');ct.className='t';cap.appendChild(ct);const bar=document.createElement('div');bar.className='bar';const bi=document.createElement('i');bar.appendChild(bi);cap.appendChild(bar);sec.appendChild(cap);
+    sc.draw=sc.build(s);sc.ct=ct;sc.bi=bi;sc.ci=-1;sc.draw(0);setCap(sc,0);
+  }
+  const nx=document.createElement('div');nx.className='next';nx.textContent=i<N-1?'↑ превуци за следећу сцену':'';sec.appendChild(nx);
+  sc.sec=sec;feed.appendChild(sec);
+});
+function setCap(sc,t){let k=-1;sc.caps.forEach((c,j)=>{if(t>=c[0])k=j;});if(k!==sc.ci){sc.ci=k;const el=sc.ct;el.classList.add('in');const txt=k>=0?sc.caps[k][1]:'';setTimeout(()=>{el.textContent=txt;el.classList.remove('in');},k===0&&!sc.started?0:180);}}
+let cur=-1,t0=0,raf=0,manual=false;
+function start(i,force){const sc=S[i];if(!sc||sc.kind==='questions'){cur=i;return;}if(cur===i&&!force)return;cur=i;t0=performance.now();sc.started=true;sc.sec.classList.remove('done');sc.ci=-1;if(!raf)raf=requestAnimationFrame(loop);}
+function loop(now){raf=0;if(manual)return;const sc=S[cur];if(sc&&sc.draw){let t=now-t0;if(sc.loop)t=t%Math.max(1,sc.dur*100);const tt=sc.loop?t:Math.min(t,sc.dur);sc.draw(tt);setCap(sc,tt);sc.bi.style.width=(sc.loop?100:100*tt/sc.dur)+'%';if(!sc.loop&&t>=sc.dur)sc.sec.classList.add('done');else sc.sec.classList.remove('done');if(sc.loop&&t>2500)sc.sec.classList.add('done');}raf=requestAnimationFrame(loop);}
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>=.6)start(+e.target.dataset.i);});},{root:feed,threshold:[.6]});
+S.forEach(sc=>io.observe(sc.sec));
+function go(d){const i=Math.max(0,Math.min(N-1,(cur<0?0:cur)+d));S[i].sec.scrollIntoView({behavior:'smooth',block:'start'});}
+document.addEventListener('keydown',e=>{if(['ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(1);}else if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(-1);}else if(e.key==='r'||e.key==='R'){start(cur,true);}});
+feed.focus({preventScroll:true});
+start(0);
+/* за проверу */
+window.__info=()=>({scenes:N,durs:S.map(s=>s.dur)});
+window.__seek=(i,ms)=>{manual=true;const sc=S[i];sc.sec.scrollIntoView({block:'start'});if(sc.draw){sc.draw(ms);sc.ci=-1;sc.started=true;let k=-1;sc.caps.forEach((c,j)=>{if(ms>=c[0])k=j;});sc.ct.textContent=k>=0?sc.caps[k][1]:'';sc.ct.classList.remove('in');sc.bi.style.width=(100*Math.min(ms,sc.dur)/sc.dur)+'%';}};
+})();
+</script>
+</body>
+</html>
