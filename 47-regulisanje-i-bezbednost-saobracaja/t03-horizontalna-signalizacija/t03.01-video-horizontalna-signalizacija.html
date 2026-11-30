@@ -92,11 +92,13 @@ function carTop(s,par,col,k){
   E('path',{d:'M-14.8,-40 Q-12,-43.6 -7,-43.4 L-7.5,-40.6 Z M14.8,-40 Q12,-43.6 7,-43.4 L7.5,-40.6 Z',fill:'#fffbe0'},inner);
   E('rect',{x:-16.5,y:40.5,width:7,height:2.6,rx:1,fill:'#c3121f'},inner);E('rect',{x:9.5,y:40.5,width:7,height:2.6,rx:1,fill:'#c3121f'},inner);
   return g;}
-/* права стрелица по Правилнику (издужена): врх у (0,0), дужина L, k px/m */
-function arrowD(L,k){const hl=1.4*k,hw=.27*k,sw=.075*k;return 'M0,0 L'+hw+','+hl+' L'+sw+','+(hl-.05*k)+' L'+sw+','+L+' L'+(-sw)+','+L+' L'+(-sw)+','+(hl-.05*k)+' L'+(-hw)+','+hl+' Z';}
-/* стрелица право-десно (комбинована): дужина L */
-function arrowRD(L,k){const sw=.075*k;const hl=1.4*k,hw=.27*k;const b=1.9*k;
-  return arrowD(L,k)+' M'+sw+','+(b+.8*k)+' Q'+(.55*k)+','+(b+.2*k)+' '+(.62*k)+','+(b-.6*k)+' L'+(.36*k)+','+(b-.55*k)+' L'+(.8*k)+','+(b-1.7*k)+' L'+(1.0*k)+','+(b-.45*k)+' L'+(.77*k)+','+(b-.55*k)+' Q'+(.72*k)+','+(b+.45*k)+' '+sw+','+(b+1.25*k)+' Z';}
+/* стрелице по цртежу из литературе (1,60 m: тело 0,10; глава 0,50 × 0,40) – размерено на дужину L, врх у (0,0), смер нагоре */
+function arrowMap(L){const k=L/1.6;return (xd,yd)=>((yd-.20)*k).toFixed(2)+','+((1.6-xd)*k).toFixed(2);}
+function arrowS(L){const m=arrowMap(L);return 'M'+[[0,.15],[1.10,.15],[1.10,0],[1.6,.20],[1.10,.40],[1.10,.25],[0,.25]].map(p=>m(p[0],p[1])).join(' L')+' Z';}
+/* комбинована стрелица право-десно: крак са главом удесно (облик као на цртежу) */
+function arrowC(L){const m=arrowMap(L);const a=.22,y0=.25;
+  const br=[[a,y0-.02],[a+.20,y0+.20],[a+.025,y0+.20],[a+.375,y0+.40],[a+.725,y0+.20],[a+.55,y0+.20],[a+.35,y0-.02]];
+  return arrowS(L)+' M'+br.map(p=>m(p[0],p[1])).join(' L')+' Z';}
 function cone(par,x,y){const g=E('g',{},par);E('rect',{x:-6,y:-6,width:12,height:12,rx:2,fill:'#9a3f0f'},g);E('circle',{cx:0,cy:0,r:5,fill:'#ff7a1a'},g);E('circle',{cx:0,cy:0,r:3,fill:'#fff'},g);E('circle',{cx:0,cy:0,r:1.6,fill:'#ff7a1a'},g);tr(g,x,y);return g;}
 /* издужени натпис на коловозу (слова издужена у правцу вожње) */
 function roadText(par,x,y,txt,h,w,col){const g=E('g',{transform:'translate('+x+','+y+') scale(1,'+(h/12)+')'},par);const t=E('text',{x:0,y:0,'text-anchor':'middle','font-size':14,'font-weight':900,'font-family':'Arial Narrow,Arial,sans-serif',fill:col||MW,textLength:w,lengthAdjust:'spacingAndGlyphs'},g);t.textContent=txt;return g;}
@@ -117,7 +119,7 @@ function approach(s){
   E('rect',{x:181.2,y:-650,width:63.8,height:10,fill:MW},trans);
   for(let i=0;i<7;i++)E('rect',{x:116+i*20,y:-740,width:10,height:80,fill:MW},trans);
   const other=E('g',{},W);
-  E('path',{d:arrowRD(100,20),fill:MW,transform:'translate(213,-615)'},other);
+  E('path',{d:arrowC(100),fill:MW,transform:'translate(205,-615)'},other);
   const txt=roadText(W,213,-128,'ШКОЛА',32,54);
   const sign=E('g',{},W);E('ellipse',{cx:213,cy:-330,rx:24,ry:62,fill:'none',stroke:MW,'stroke-width':4.5},sign);roadText(sign,213,-311,'40',38,26);
   grain(s,W,-20,-900,400,1360,48,.55);
@@ -204,12 +206,12 @@ build(s){
   for(let x=50;x<330;x+=20)E('line',{x1:x,y1:16,x2:x,y2:212,stroke:'#22407a','stroke-width':1},paper);
   for(let y=34;y<214;y+=20)E('line',{x1:32,y1:y,x2:328,y2:y,stroke:'#22407a','stroke-width':1},paper);
   T(paper,44,36,'ЕЛЕМЕНТ',{'font-size':12,'font-weight':800,fill:C.lav});
-  const K=34;const outline=E('path',{d:arrowD(5*K,K),fill:'none',stroke:C.lav,'stroke-width':2,transform:'translate(180,30)'},s);
+  const K=34;const outline=E('path',{d:arrowS(5*K),fill:'none',stroke:C.lav,'stroke-width':2,transform:'translate(180,30)'},s);
   const dims=E('g',{},s);
   E('line',{x1:226,y1:30,x2:226,y2:200,stroke:C.cyan,'stroke-width':2},dims);E('line',{x1:218,y1:30,x2:234,y2:30,stroke:C.cyan,'stroke-width':2},dims);E('line',{x1:218,y1:200,x2:234,y2:200,stroke:C.cyan,'stroke-width':2},dims);
   T(dims,268,112,'5,0 m',{'font-size':14,'font-weight':800,fill:C.cyan,'text-anchor':'middle'});T(dims,268,130,'прописани',{'font-size':11,fill:C.cyan,'text-anchor':'middle'});T(dims,268,144,'облик и мере',{'font-size':11,fill:C.cyan,'text-anchor':'middle'});
   const road=E('g',{},s);E('rect',{x:30,y:232,width:300,height:196,rx:10,fill:ASPH},road);grain(s,road,30,232,300,196,64,1);T(road,44,252,'ОЗНАКА',{'font-size':12,'font-weight':800,fill:C.yellow});
-  const mark=E('g',{},s);const mp=E('path',{d:arrowD(5*K,K),fill:MW,'fill-opacity':0,stroke:C.lav,'stroke-width':2},mark);const mg=grain(s,mark,-12,0,24,5*K,40,0);
+  const mark=E('g',{},s);const mp=E('path',{d:arrowS(5*K),fill:MW,'fill-opacity':0,stroke:C.lav,'stroke-width':2},mark);
   return t=>{
     op(paper,pr(t,0,700));reveal(outline,P(t,600,2800));op(dims,pr(t,3800,4600));op(road,pr(t,6800,7600));
     const p=P(t,7800,9800);tr(mark,180,L(30,246,p));op(mark,t>7800?1:0);at(mp,'fill-opacity',pr(t,8800,10200));at(mp,'stroke-opacity',1-pr(t,9000,10200));
@@ -227,10 +229,10 @@ build(s){
   const hl=E('g',{},s);E('rect',{x:108,y:0,width:11,height:440,rx:5,fill:C.cyan,'fill-opacity':.28},hl);E('rect',{x:241,y:0,width:11,height:440,rx:5,fill:C.cyan,'fill-opacity':.28},hl);
   return t=>{
     let cam=0;
-    if(t<3000)cam=L(0,-60,t/3000);else if(t<6200)cam=L(-60,-300,P(t,3600,6000));else if(t<9200)cam=L(-300,-470,P(t,6400,8800));else cam=L(-470,-860,P(t,9400,13200));
+    if(t<3000)cam=L(0,-60,t/3000);else if(t<6200)cam=L(-60,-300,P(t,3600,6000));else if(t<9200)cam=L(-300,-470,P(t,6400,8800));else cam=L(-470,-820,P(t,9400,13200));
     if(t>=3000&&t<3600)cam=-60;
     R.cam(cam);
-    const cy=Math.max(cam+330,-602);tr(car1,213,cy,0);
+    const cy=Math.max(cam+330,-450);tr(car1,213,cy,0);
     op(hl,pr(t,3000,3500)*(1-pr(t,5600,6100))*(0.6+0.4*Math.sin(t/160)));
   };}});
 
@@ -239,17 +241,20 @@ S.push({title:'Подела према намени',dur:16000,caps:[
  [0,'Према намени и положају у односу на симетралу коловоза ознаке делимо у три групе.'],
  [3600,'Уздужне ознаке пружају се дуж коловоза: разделне и ивичне линије.'],
  [7600,'Попречне ознаке иду попреко коловоза: линија заустављања, пешачки прелаз.'],
- [11600,'Остале ознаке: стрелице, натписи, поља за усмеравање, ознаке паркинг места.']],
+ [11600,'Остале ознаке: стрелице, натписи (STOP, ШКОЛА, BUS, TAXI), поља за усмеравање, ознаке паркинг места.']],
 build(s){
   const R=approach(s);R.cam(-860);
   const tint=(g,col)=>{const c=g.cloneNode(true);c.querySelectorAll('*').forEach(e=>{if(e.getAttribute('fill')&&e.getAttribute('fill')!=='none')e.setAttribute('fill',col);if(e.getAttribute('stroke'))e.setAttribute('stroke',col);});R.W.appendChild(c);return c;};
   const gB=tint(R.longi,C.blue),gO=tint(R.trans,C.orange),gG=tint(R.other,C.green);[gB,gO,gG].forEach(g=>op(g,0));
   const sym=E('line',{x1:180,y1:440,x2:180,y2:440,stroke:C.lav,'stroke-width':2,'stroke-dasharray':'4 5'},s);
   const symL=E('g',{},s);E('rect',{x:4,y:276,width:92,height:40,rx:8,fill:'#0f1c33','fill-opacity':.8},symL);T(symL,50,292,'симетрала',{'font-size':13,'font-weight':700,fill:C.lav,'text-anchor':'middle'});T(symL,50,308,'коловоза',{'font-size':13,'font-weight':700,fill:C.lav,'text-anchor':'middle'});E('line',{x1:96,y1:298,x2:176,y2:298,stroke:C.lav,'stroke-width':1.5},symL);
-  const cB=chip(s,54,400,'УЗДУЖНЕ',C.blue),cO=chip(s,306,170,'ПОПРЕЧНЕ',C.orange),cG=chip(s,306,300,'ОСТАЛЕ',C.green);
+  const cB=chip(s,54,240,'УЗДУЖНЕ',C.blue),cO=chip(s,306,170,'ПОПРЕЧНЕ',C.orange),cG=chip(s,306,300,'ОСТАЛЕ',C.green);
+  const ins=E('g',{},s);E('rect',{x:0,y:338,width:360,height:102,fill:'#0f1c33','fill-opacity':.88},ins);T(ins,10,354,'натписи на коловозу',{'font-size':12,'font-weight':700,fill:C.green});
+  [['STOP',MW],['ШКОЛА',MW],['BUS',MY],['TAXI',MY]].forEach((n,i)=>{const x=8+i*88;E('rect',{x:x,y:360,width:82,height:74,rx:6,fill:ASPH},ins);grain(s,ins,x,360,82,74,40,1);
+    roadText(ins,x+41,424,n[0],56,n[0].length>4?58:48,n[1]);E('rect',{x:x,y:360,width:82,height:74,rx:6,fill:'none',stroke:C.green,'stroke-width':1.5},ins);});
   return t=>{
     at(sym,'y2',L(440,0,P(t,400,2600)));op(sym,1-pr(t,3400,4000)*.6);op(symL,pr(t,1200,1800)*(1-pr(t,3400,3900)));
-    op(gB,pr(t,3600,4300));op(cB,pr(t,3800,4400));op(gO,pr(t,7600,8300));op(cO,pr(t,7800,8400));op(gG,pr(t,11600,12300));op(cG,pr(t,11800,12400));
+    op(gB,pr(t,3600,4300));op(cB,pr(t,3800,4400));op(gO,pr(t,7600,8300));op(cO,pr(t,7800,8400));op(gG,pr(t,11600,12300));op(cG,pr(t,11800,12400));op(ins,pr(t,12400,13200));
   };}});
 
 /* 6 – трајност и боја */
