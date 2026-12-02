@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>T02.06 Симулација – Контрола терета при утовару</title>
+<style>
+:root{color-scheme:light;--navy:#1F2A44;--blue:#2B5C8A;--red:#B03A2E;--green:#2E7D4F;--amber:#E8A317;--bg:#EEF1F6;--muted:#5A6478;--line:#C9CFDA}
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:#1B1F27}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto;padding:10px}
+header{background:var(--navy);color:#fff;border-radius:14px;padding:12px 14px;margin-bottom:10px}
+header h1{margin:0;font-size:19px;line-height:1.25}
+header p{margin:2px 0 0;font-size:13px;opacity:.85}
+.card{background:#fff;border-radius:14px;padding:12px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+h2{margin:0 0 8px;font-size:18px;color:var(--blue)}
+h3{margin:10px 0 6px;font-size:16px;color:var(--navy)}
+p{margin:6px 0}
+button{font:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
+.btn{display:inline-block;min-height:46px;padding:10px 14px;border-radius:12px;border:2px solid var(--navy);background:var(--navy);color:#fff;font-weight:700;font-size:16px}
+.btn.sec{background:#fff;color:var(--navy)}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.45}
+.grid{display:grid;gap:8px}
+.g5{grid-template-columns:repeat(5,1fr)}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid>*{min-width:0}
+.g4 .cb{padding:6px 4px;gap:6px;font-size:15px}
+.g2{grid-template-columns:1fr 1fr}
+.pick{min-height:52px;border-radius:12px;border:2px solid var(--navy);background:#fff;color:var(--navy);font-weight:800;font-size:18px}
+.pick.done{background:#E3F2E8;border-color:var(--green);color:var(--green)}
+.muted{color:var(--muted);font-size:14px}
+.prog{display:flex;gap:4px;margin-top:8px}
+.prog span{flex:1;height:7px;border-radius:4px;background:#46536F}
+.prog span.on{background:var(--amber)}
+.prog span.ok{background:#7BC58F}
+details.tl{background:#fff;border-radius:14px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+details.tl summary{padding:12px;font-weight:800;color:var(--navy);list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:46px}
+details.tl summary::-webkit-details-marker{display:none}
+details.tl summary:after{content:"▼";font-size:13px;color:var(--blue)}
+details.tl[open] summary:after{content:"▲"}
+.tlb{padding:0 12px 12px;font-size:14px}
+.tlb .meta{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;margin-bottom:8px}
+.tlb .meta b{color:var(--muted);font-weight:600}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{background:var(--navy);color:#fff;padding:5px 4px;text-align:left;font-weight:700}
+.tbl td{border:1px solid var(--line);padding:5px 4px;background:#fff;color:#1B1F27}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chip{min-width:52px;min-height:44px;padding:6px 10px;border-radius:22px;border:2px solid var(--blue);background:#fff;color:var(--blue);font-weight:800;font-size:15px}
+.chip.sel{background:var(--blue);color:#fff}
+.views{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:6px 0}
+.views button{min-width:0;min-height:42px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--navy);font-size:13.5px;font-weight:700;padding:4px 2px}
+.views button.sel{background:var(--navy);color:#fff;border-color:var(--navy)}
+.stage{background:linear-gradient(#F7F8FB,#E4E8EF);border-radius:12px;border:1px solid var(--line);overflow:hidden}
+.stage svg{display:block;width:100%;height:auto}
+.note{background:#FFF7E0;border-left:4px solid var(--amber);border-radius:8px;padding:6px 9px;font-size:14px;margin-top:6px;color:#1B1F27}
+.label{border:2px solid var(--navy);border-radius:10px;padding:8px 10px;font-size:14.5px;background:#fff;margin-top:6px;color:#1B1F27}
+.label .row{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dotted var(--line);padding:3px 0}
+.label .row b{color:var(--muted);font-weight:600}
+.mission{border:2px solid var(--blue)}
+.mission h2{display:flex;gap:8px;align-items:center}
+.mission h2 .n{flex:0 0 30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
+.row-in{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--bg)}
+.row-in .pn{flex:0 0 74px;font-weight:800;color:var(--navy)}
+.row-in input[type=number],.row-in input[type=text]{flex:1;min-width:0;min-height:46px;font-size:18px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:#fff;color:#1B1F27}
+.row-in .tlq{flex:0 0 auto;font-size:13px;color:var(--muted)}
+.cb{display:flex;align-items:center;gap:10px;min-height:46px;padding:6px 8px;border:1.5px solid var(--line);border-radius:10px;margin:5px 0;background:#fff;color:#1B1F27}
+.cb input{width:24px;height:24px;flex:0 0 24px;accent-color:var(--blue)}
+.dm{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.dm .cb{font-size:13.5px;line-height:1.25;margin:0}
+.sem{display:flex;gap:6px}
+.sem button{flex:1;min-height:46px;border-radius:10px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:14px;color:#1B1F27}
+.sem button.g.sel{background:var(--green);border-color:var(--green);color:#fff}
+.sem button.y.sel{background:var(--amber);border-color:var(--amber);color:#1B1F27}
+.sem button.r.sel{background:var(--red);border-color:var(--red);color:#fff}
+.fb{border-radius:10px;padding:9px 11px;margin-top:8px;font-size:15px;font-weight:600}
+.fb.bad{background:#F8E1DE;color:#8A2A20}
+.fb.good{background:#E3F2E8;color:#1F5C38}
+.code{font-size:30px;font-weight:900;letter-spacing:3px;text-align:center;color:var(--navy);background:#FFF7E0;border:2px dashed var(--amber);border-radius:12px;padding:10px;margin:8px 0}
+.opt{display:block;width:100%;text-align:left;min-height:46px;padding:10px;border-radius:10px;border:2px solid var(--line);background:#fff;margin:6px 0;font-size:14.5px;color:#1B1F27}
+.opt.sel{border-color:var(--blue);background:#E3EDF7}
+.paper{background:#FAFBFD;border:1.5px dashed var(--navy);border-radius:10px;padding:8px 10px;font-size:14.5px}
+.paper div{padding:2px 0;border-bottom:1px dotted var(--line)}
+.task li{margin:6px 0}
+.small{font-size:12.5px;color:var(--muted)}
+.link{background:none;border:none;color:var(--muted);text-decoration:underline;font-size:13px;padding:6px;min-height:36px}
+.hidden{display:none!important}
+footer{font-size:12px;color:var(--muted);text-align:center;padding:4px 0 18px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<footer>Практична настава · T02.06 Оштећења терета при утовару · подаци у сценаријима су измишљени, за вежбу</footer>
+
+<script>
+"use strict";
+/* ---------- Подаци ---------- */
+var DMG = ["",
+ "Поцепана стреч фолија","Улегнута кутија","Влажна амбалажа","Поломљена палета","Изливена течност",
+ "Кутија пробијена виљушком","Попустила трака, отворен пакет","Роба клизи, није фиксирана","Роба ван ивице палете","Оштећена осетљива роба"];
+var RED_TYPES = {4:1,5:1,8:1,9:1,10:1};
+var SIDES = {front:"Напред",left:"Лево",back:"Назад",right:"Десно",top:"Одозго"};
+
+function S(o){return o;}
+var SCEN = [
+ S({id:1,date:"12.03.2025",time:"09:15",place:"Магацин „Логистик Транс”, Привредна 12, Београд",shipper:"„ЕлектроТех ДОО”",carrier:"„Спедиција Карго ЛТД”",reg:"BG 456-XY",
+   art:"Микроталасна пећница МТ-20",sifra:"40211",lot:"L2503",rok:null,temp:null,cols:3,rows:2,layers:4,first:1,
+   pallets:[{n:1},{n:2},{n:3},{n:4,dmg:[{t:1,sides:["front"],goods:"ok"}]},{n:5,dmg:[{t:2,sides:["top","front"],goods:"ok"}]},{n:6},{n:7,dmg:[{t:7,sides:["right","top"],goods:"ok"}]}]}),
+ S({id:2,date:"05.02.2025",time:"14:40",place:"Дистрибутивни центар Београд – Запад",shipper:"„Папирпром ДОО”",carrier:"„Транспорт Галакси”",reg:"BG 912-KT",
+   art:"Папир за копирање A4, 80 g/m²",sifra:"10580",lot:"P0125",rok:null,temp:null,cols:4,rows:3,layers:5,first:1,
+   pallets:[{n:1,dmg:[{t:4,sides:["front","left"]}]},{n:2,dmg:[{t:2,sides:["top","back"],goods:"ok"}]},{n:3,miss:[[2,3]]},{n:4},{n:5},{n:6,dmg:[{t:3,sides:["front","right"],goods:"bad"}]}]}),
+ S({id:3,date:"18.01.2025",time:"11:55",place:"Магацин „ФрешМаркет”, Земун",shipper:"„ФрешМаркет ДОО”",carrier:"„ЕУРО Транспорт”",reg:"BG 334-JA",
+   art:"Јабуке, гајбица 10 kg",sifra:"30110",lot:"J0118",rok:"28.01.2025",temp:{min:2,max:6,txt:"од +2 до +6 °C",val:4},cols:3,rows:2,layers:6,first:1,
+   pallets:[{n:1},{n:2,dmg:[{t:3,sides:["left","back"],goods:"ok"}]},{n:3,dmg:[{t:2,sides:["top","front"],goods:"bad"}]},{n:4,dmg:[{t:6,sides:["right"],goods:"ok"}]},{n:5,label:{tempVal:11}}]}),
+ S({id:4,date:"22.02.2025",time:"08:20",place:"Индустријска зона Шимановци",shipper:"„ТехноПроизвод АД”",carrier:"„КаргоСистем”",reg:"SO 821-BC",
+   art:"Електромотор ЕМ-1,5 kW",sifra:"52015",lot:"M2207",rok:null,temp:null,cols:2,rows:2,layers:3,first:6,
+   pallets:[{n:6},{n:7,miss:[[1,0]]},{n:8,dmg:[{t:8,sides:["front","left"]}]},{n:9},{n:10,dmg:[{t:4,sides:["front","right"]}]},{n:11,dmg:[{t:7,sides:["top","back"],goods:"ok"}]}]}),
+ S({id:5,date:"10.03.2025",time:"13:10",place:"Магацин „Дисконт плус”, Нови Сад",shipper:"„Дисконт плус ДОО”",carrier:"„Војводина Транс Логистик”",reg:"NS 222-TG",
+   art:"Течни детерџент 3 l, кутија 4 ком",sifra:"61005",lot:"D0310",rok:null,temp:null,cols:4,rows:3,layers:3,first:1,
+   pallets:[{n:1},{n:2,label:{sifra:"61003",art:"Омекшивач 3 l, кутија 4 ком"}},{n:3},{n:4},{n:5,dmg:[{t:1,sides:["front","left","right"],goods:"ok"}]},{n:6,dmg:[{t:2,sides:["back","top"],goods:"ok"}]},{n:7,dmg:[{t:5,sides:["front","right"]}]}]}),
+ S({id:6,date:"02.04.2025",time:"16:25",place:"Магацин „АгроФарм”, Панчево",shipper:"„АгроФарм ДОО”",carrier:"„Србија Карго Транспорт”",reg:"PA 141-MU",
+   art:"Ђубриво NPK 15-15-15, врећа 25 kg",sifra:"70025",lot:"N2502",rok:null,temp:null,cols:3,rows:2,layers:5,first:1,
+   pallets:[{n:1,dmg:[{t:2,sides:["front","top"],goods:"ok"}]},{n:2,label:{lot:"N2404"}},{n:3,dmg:[{t:1,sides:["back"],goods:"ok"}]},{n:4,dmg:[{t:8,sides:["front","right"]}]},{n:5}]}),
+ S({id:7,date:"27.03.2025",time:"07:45",place:"Магацин „Централно складиште 3”, Батајница",shipper:"„ЕуроХлад Логистик”",carrier:"„Фрост Транс”",reg:"BG 555-FR",
+   art:"Рибљи филе, смрзнути, кутија 10 kg",sifra:"80110",lot:"F0302",rok:"30.09.2025",temp:{min:-99,max:-18,txt:"−18 °C или ниже",val:-21},cols:3,rows:2,layers:6,first:9,
+   pallets:[{n:9,miss:[[1,1],[1,2]]},{n:10,dmg:[{t:1,sides:["left","top"],goods:"ok"}]},{n:11,label:{tempVal:-12}},{n:12,dmg:[{t:2,sides:["front"],goods:"ok"}]},{n:13,label:{rok:"15.03.2025"}},{n:14,dmg:[{t:9,sides:["front","right"]}]}]}),
+ S({id:8,date:"19.02.2025",time:"15:00",place:"„ТехноМега” дистрибутивни центар, Нови Београд",shipper:"„ТехноМега АД”",carrier:"„Експрес Доставе”",reg:"BG 778-PL",
+   art:"Ласерски штампач ЛП-300",sifra:"90300",lot:"T0219",rok:null,temp:null,cols:2,rows:2,layers:3,first:4,
+   pallets:[{n:4},{n:5},{n:6,label:{sifra:"90310",art:"Ласерски штампач ЛП-310"}},{n:7,dmg:[{t:4,sides:["back","left"]}]},{n:8,dmg:[{t:7,sides:["front","top"],goods:"ok"}]},{n:9,dmg:[{t:6,sides:["left"],goods:"bad"}]}]}),
+ S({id:9,date:"11.01.2025",time:"12:30",place:"Магацин „Бевераж Логистик”, Ниш",shipper:"„Бевераж ДОО”",carrier:"„ЈугТранс Логистик”",reg:"NI 301-RS",
+   art:"Минерална вода 0,75 l, стакло, пакет 6 флаша",sifra:"11075",lot:"L2501",rok:"31.12.2025",temp:null,cols:4,rows:3,layers:4,first:1,
+   pallets:[{n:1,miss:[[1,1],[1,2],[2,0]]},{n:2,dmg:[{t:10,sides:["front"],goods:"bad"}]},{n:3,dmg:[{t:7,sides:["top","right"],goods:"ok"}]},{n:4,label:{lot:"L2412"}},{n:5,dmg:[{t:1,sides:["top"],goods:"ok"}]}]}),
+ S({id:10,date:"14.04.2025",time:"10:05",place:"„Индустријски комплекс Карабурма”, Београд",shipper:"„АутоДелови ДОО”",carrier:"„БалканТранспорт”",reg:"BG 990-ZD",
+   art:"Кочиони диск, кутија 2 ком",sifra:"12020",lot:"K0414",rok:null,temp:null,cols:3,rows:2,layers:4,first:7,
+   pallets:[{n:7},{n:8},{n:9,dmg:[{t:4,sides:["left","front"]}]},{n:10,dmg:[{t:8,sides:["front","back"]}]},{n:11,dmg:[{t:2,sides:["right"],goods:"ok"}]},{n:12,rows:3,layers:3}]})
+];
+var VAR = {
+ "А":S({id:"А",date:"03.12.2025",time:"08:30",place:"Магацин „КерамикаПлус”, Аранђеловац",shipper:"„КерамикаПлус ДОО”",carrier:"„Шумадија Транс”",reg:"AR 118-KP",
+   art:"Керамичке плочице 30×60, кутија",sifra:"33060",lot:"K1125",rok:null,temp:null,cols:3,rows:2,layers:6,first:1,partA:[2,4],
+   pallets:[{n:1},{n:2,dmg:[{t:1,sides:["front","left"],goods:"ok"}]},{n:3,miss:[[0,1],[1,2]]},{n:4,dmg:[{t:4,sides:["front","right"]}]},{n:5}]}),
+ "Б":S({id:"Б",date:"03.12.2025",time:"10:10",place:"Магацин „Воћни Дар”, Смедерево",shipper:"„Воћни Дар ДОО”",carrier:"„Подунавље Карго”",reg:"SD 245-VD",
+   art:"Сок од јабуке 1 l, пакет 12 ком",sifra:"21012",lot:"S1125",rok:"30.06.2026",temp:null,cols:4,rows:3,layers:4,first:1,partA:[1,3],
+   pallets:[{n:1,dmg:[{t:5,sides:["front","right"]}]},{n:2},{n:3,dmg:[{t:2,sides:["top","back"],goods:"ok"}]},{n:4,miss:[[2,3]]},{n:5,label:{lot:"S0925"}}]}),
+ "В":S({id:"В",date:"03.12.2025",time:"12:45",place:"Складиште „ТермоДом”, Крагујевац",shipper:"„ТермоДом ДОО”",carrier:"„Централ Транс”",reg:"KG 330-TD",
+   art:"Бојлер 80 l",sifra:"44080",lot:"B1125",rok:null,temp:null,cols:2,rows:2,layers:2,first:1,partA:[1,2],
+   pallets:[{n:1,dmg:[{t:6,sides:["left"],goods:"bad"}]},{n:2,dmg:[{t:7,sides:["top","front"],goods:"ok"}]},{n:3,miss:[[1,1]]},{n:4},{n:5,dmg:[{t:9,sides:["front","right"]}]}]}),
+ "Г":S({id:"Г",date:"03.12.2025",time:"14:20",place:"Хладњача „ЗелениФрост”, Шабац",shipper:"„ЗелениФрост ДОО”",carrier:"„Мачва Хлад”",reg:"ŠA 412-ZF",
+   art:"Смрзнути грашак 2,5 kg, кутија 4 ком",sifra:"81025",lot:"G1125",rok:"30.11.2026",temp:{min:-99,max:-18,txt:"−18 °C или ниже",val:-20},cols:3,rows:3,layers:5,first:1,partA:[1,4],
+   pallets:[{n:1,dmg:[{t:3,sides:["front","left"],goods:"ok"}]},{n:2,label:{tempVal:-9}},{n:3},{n:4,dmg:[{t:8,sides:["front","right"]}]},{n:5,miss:[[0,0],[1,1],[2,2]]}]})
+};
+
+/* ---------- Прорачун ---------- */
+function pc(s,p){return p.cols||s.cols;}
+function pr(s,p){return p.rows||s.rows;}
+function pl(s,p){return p.layers||s.layers;}
+function tlQty(s){return s.cols*s.rows*s.layers;}
+function actual(s,p){return pc(s,p)*pr(s,p)*pl(s,p)-(p.miss?p.miss.length:0);}
+function lab(s,p){var L=p.label||{};return {art:L.art||s.art,sifra:L.sifra||s.sifra,qty:tlQty(s),lot:L.lot||s.lot,rok:L.rok||s.rok,temp:s.temp?(L.tempVal!==undefined?L.tempVal:s.temp.val):null};}
+function d2n(d){var a=d.split(".");return +a[2]*10000+ +a[1]*100+ +a[0];}
+function contentBad(s,p){var L=lab(s,p);
+ if(L.sifra!==s.sifra||L.lot!==s.lot)return true;
+ if(L.rok&&d2n(L.rok)<d2n(s.date))return true;
+ if(s.temp&&(L.temp<s.temp.min||L.temp>s.temp.max))return true;
+ return false;}
+function qtyBad(s,p){return actual(s,p)!==tlQty(s);}
+function dmgSet(p){var o={};(p.dmg||[]).forEach(function(d){o[d.t]=1;});return o;}
+function decision(s,p){
+ if(qtyBad(s,p)||contentBad(s,p))return "r";
+ var dm=p.dmg||[];for(var i=0;i<dm.length;i++){if(RED_TYPES[dm[i].t]||dm[i].goods==="bad")return "r";}
+ return dm.length?"y":"g";}
+
+/* шифре мисија */
+var LET="БВГДЖЗКЛМНПРСТФЦЧШ";
+function mcode(sid,m){var a=LET[(sid*7+m*3)%LET.length],b=LET[(sid*5+m*11+3)%LET.length],n=((sid*37+m*53)%90)+10;return a+b+n;}
+
+/* ---------- Цртање палете ---------- */
+var C={navy:"#1F2A44",box:"#E9D3AC",boxIn:"#C9B48E",wood:"#B9864B",red:"#B03A2E",blue:"#2B5C8A",water:"#8FB3D6"};
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function present(p,s,r,c){if(!p.miss)return true;for(var i=0;i<p.miss.length;i++){if(p.miss[i][0]===r&&p.miss[i][1]===c)return false;}return true;}
+function sideDmg(p,side){return (p.dmg||[]).filter(function(d){return d.sides.indexOf(side)>=0;});}
+
+function drawSide(s,p,side){
+ var cols=pc(s,p),rows=pr(s,p),layers=pl(s,p);
+ var n=(side==="front"||side==="back")?cols:rows;
+ var X0=40,W=220,baseY=196,H=Math.min(28,150/layers),cw=W/n;
+ var dms=sideDmg(p,side),has=function(t){return dms.some(function(d){return d.t===t;});};
+ var shift=has(8)?14:0;
+ var o='<svg viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg">';
+ o+='<rect x="0" y="226" width="300" height="14" fill="#B7BFCC"/>';
+ if(has(5))o+='<ellipse cx="190" cy="228" rx="70" ry="7" fill="#7E9FC4" opacity=".85"/>';
+ // палета
+ var broken=has(4);
+ o+='<rect x="'+(X0-4)+'" y="'+baseY+'" width="'+(W+8)+'" height="9" fill="'+C.wood+'" stroke="'+C.navy+'" stroke-width="2"/>';
+ [X0-2,X0+W/2-10,X0+W-18].forEach(function(x){o+='<rect x="'+x+'" y="'+(baseY+9)+'" width="20" height="12" fill="'+C.wood+'" stroke="'+C.navy+'" stroke-width="2"/>';});
+ o+='<rect x="'+(X0-4)+'" y="'+(baseY+21)+'" width="'+(W+8)+'" height="5" fill="'+C.wood+'" stroke="'+C.navy+'" stroke-width="2"/>';
+ if(broken){var bx=X0+W*0.28;o+='<rect x="'+(bx-4)+'" y="'+(baseY)+'" width="10" height="9" fill="#E4E8EF"/><rect x="'+(bx-8)+'" y="'+(baseY+21)+'" width="18" height="6" fill="#E4E8EF"/><path d="M'+(bx-4)+' '+(baseY-2)+'l7 7-6 5 8 8-5 5 7 6" stroke="'+C.red+'" stroke-width="3.5" fill="none" stroke-linejoin="round"/><path d="M'+(bx+8)+' '+(baseY+3)+'l14 -6" stroke="'+C.wood+'" stroke-width="5"/>';}
+ // кутије
+ for(var L=0;L<layers;L++){
+  var y=baseY-(L+1)*H, top=(L===layers-1);
+  var sx=(shift&&L>=Math.floor(layers/2))?shift*(L-Math.floor(layers/2)+1)/Math.max(1,layers-Math.floor(layers/2)):0;
+  for(var i=0;i<n;i++){
+   var fill=C.box,draw=true;
+   if(top){
+     var outer,any=false;
+     if(side==="front"){outer=present(p,s,0,i);for(var r=0;r<rows;r++)if(present(p,s,r,i))any=true;}
+     else if(side==="back"){var cc=cols-1-i;outer=present(p,s,rows-1,cc);for(var r2=0;r2<rows;r2++)if(present(p,s,r2,cc))any=true;}
+     else if(side==="left"){var rr=rows-1-i;outer=present(p,s,rr,0);for(var c2=0;c2<cols;c2++)if(present(p,s,rr,c2))any=true;}
+     else {outer=present(p,s,i,cols-1);for(var c3=0;c3<cols;c3++)if(present(p,s,i,c3))any=true;}
+     if(!outer){if(any)fill=C.boxIn;else draw=false;}
+   }
+   if(!draw)continue;
+   var x=X0+i*cw+sx,wExtra=0;
+   if(has(9)&&top&&i===n-1)wExtra=26;
+   o+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+(cw+wExtra).toFixed(1)+'" height="'+H.toFixed(1)+'" fill="'+fill+'" stroke="'+C.navy+'" stroke-width="1.6"/>';
+   if(fill===C.box)o+='<path d="M'+(x+cw*0.25).toFixed(1)+' '+(y+H*0.5).toFixed(1)+'h'+(cw*0.5).toFixed(1)+'" stroke="#B89A6A" stroke-width="1.4"/>';
+  }
+ }
+ var stackTop=baseY-layers*H;
+ // фолија
+ if(!has(8)){for(var k=0;k<7;k++){var yy=stackTop+8+k*(layers*H/7);o+='<path d="M'+(X0-2)+' '+(yy+10).toFixed(1)+'L'+(X0+W+2)+' '+yy.toFixed(1)+'" stroke="#7FB2D9" stroke-width="1.4" opacity=".6"/>';}}
+ else{for(var k2=0;k2<3;k2++){var y3=baseY-8-k2*12;o+='<path d="M'+(X0-2)+' '+(y3+6)+'L'+(X0+W+2)+' '+y3+'" stroke="#7FB2D9" stroke-width="1.4" opacity=".6"/>';}}
+ // етикета
+ if(side==="front"){var ly=baseY-H*Math.min(2,layers)+3;o+='<rect x="'+(X0+W/2-22)+'" y="'+ly.toFixed(1)+'" width="44" height="'+Math.max(14,H-6).toFixed(1)+'" fill="#fff" stroke="'+C.navy+'" stroke-width="1.2"/><path d="M'+(X0+W/2-17)+' '+(ly+5).toFixed(1)+'h34M'+(X0+W/2-17)+' '+(ly+9).toFixed(1)+'h22" stroke="'+C.navy+'" stroke-width="1.2"/>';}
+ // оштећења
+ var midX=X0+W*0.62, upY=stackTop+H*0.5;
+ dms.forEach(function(d){
+  if(d.t===1){o+='<path d="M'+(X0+W*0.3)+' '+(stackTop+6)+'l9 12-8 9 10 11-8 9 9 12" stroke="'+C.red+'" stroke-width="3" fill="none" stroke-linejoin="round"/><path d="M'+(X0+W*0.3+10)+' '+(stackTop+26)+'q14 6 18 22" stroke="#7FB2D9" stroke-width="3" fill="none"/>';}
+  if(d.t===2){var x2=X0+cw*Math.min(1,n-1);o+='<path d="M'+(x2+cw*0.2).toFixed(1)+' '+stackTop.toFixed(1)+'l'+(cw*0.3).toFixed(1)+' '+(H*0.55).toFixed(1)+'l'+(cw*0.3).toFixed(1)+' -'+(H*0.55).toFixed(1)+'z" fill="#F4F6F9" stroke="'+C.navy+'" stroke-width="1.6"/><path d="M'+(x2+cw*0.5).toFixed(1)+' '+(stackTop-16).toFixed(1)+'v10m-5-5l5 6 5-6" stroke="'+C.red+'" stroke-width="2.5" fill="none"/>';}
+  if(d.t===3){o+='<path d="M'+(X0+6)+' '+(baseY-2)+'c20-24 40-10 60-22s40 8 60-4 30 6 40 2v24H'+(X0+6)+'z" fill="'+C.water+'" opacity=".75"/>';o+='<path d="M'+(X0+40)+' '+(baseY-60)+'c-3 6-5 9-5 12a5 5 0 0 0 10 0c0-3-2-6-5-12z" fill="'+C.blue+'"/><path d="M'+(X0+120)+' '+(baseY-44)+'c-3 6-5 9-5 12a5 5 0 0 0 10 0c0-3-2-6-5-12z" fill="'+C.blue+'"/>';}
+  if(d.t===5){o+='<path d="M'+(X0+W*0.7)+' '+(baseY-H*1.2)+'c6 8 8 18 2 30" stroke="#5F86B5" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M'+(X0+W*0.66)+' '+(baseY-H*1.5)+'h18v8h-18z" fill="#5F86B5" opacity=".7"/>';}
+  if(d.t===6){var hy=baseY-H*1.5;o+='<rect x="'+(X0+W*0.3)+'" y="'+(hy-5)+'" width="20" height="10" rx="2" fill="#2A2F3A"/><rect x="'+(X0+W*0.55)+'" y="'+(hy-5)+'" width="20" height="10" rx="2" fill="#2A2F3A"/><path d="M'+(X0+W*0.3-4)+' '+(hy-8)+'l5 4M'+(X0+W*0.55+18)+' '+(hy-8)+'l-5 4" stroke="'+C.red+'" stroke-width="2.5"/>';}
+  if(d.t===7){var tx=X0+cw*0;o+='<path d="M'+(tx+4)+' '+stackTop.toFixed(1)+'l-10 -16M'+(tx+cw-4).toFixed(1)+' '+stackTop.toFixed(1)+'l12 -14" stroke="'+C.navy+'" stroke-width="2.5" stroke-linecap="round"/><path d="M'+(tx+cw*0.5).toFixed(1)+' '+stackTop.toFixed(1)+'v'+(H*0.45).toFixed(1)+'" stroke="'+C.blue+'" stroke-width="4"/><path d="M'+(tx+cw*0.5).toFixed(1)+' '+(stackTop+H*0.6).toFixed(1)+'q10 6 6 16" stroke="'+C.blue+'" stroke-width="4" fill="none"/><path d="M'+(tx+cw*0.5-6).toFixed(1)+' '+(stackTop+H*0.52).toFixed(1)+'h12" stroke="'+C.red+'" stroke-width="2.5"/>';}
+  if(d.t===8){o+='<path d="M'+(X0+W+20)+' '+(stackTop+10)+'h20m-6-6l6 6-6 6" stroke="'+C.red+'" stroke-width="3" fill="none"/>';}
+  if(d.t===9){o+='<path d="M'+(X0+W+4)+' '+(stackTop-12)+'v'+(baseY-stackTop+14)+'" stroke="'+C.red+'" stroke-width="2" stroke-dasharray="5 4"/>';}
+  if(d.t===10){var gx=X0+cw*0.5,gy=baseY-H*Math.min(layers,2)+4;o+='<path d="M'+(gx-7)+' '+gy+'h14l-1 9c-1 4-3 6-6 6s-5-2-6-6z" fill="#fff" stroke="'+C.navy+'" stroke-width="1.4"/><path d="M'+gx+' '+(gy+15)+'v5m-5 0h10" stroke="'+C.navy+'" stroke-width="1.4"/><path d="M'+(X0+W*0.45)+' '+(gy-4)+'l6 8-5 5 7 9" stroke="'+C.red+'" stroke-width="3" fill="none"/><path d="M'+(X0+W*0.5)+' '+(baseY-2)+'l4-4 3 4 4-5" stroke="#5F86B5" stroke-width="2" fill="none"/>';}
+ });
+ o+='</svg>';return o;}
+
+function drawTop(s,p){
+ var cols=pc(s,p),rows=pr(s,p);
+ var X0=40,W=220,Y0=20,Hh=190,cw=W/cols,ch=Hh/rows;
+ var dms=sideDmg(p,"top"),has=function(t){return dms.some(function(d){return d.t===t;});};
+ var o='<svg viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg">';
+ o+='<rect x="'+(X0-6)+'" y="'+(Y0-6)+'" width="'+(W+12)+'" height="'+(Hh+12)+'" fill="'+C.wood+'" stroke="'+C.navy+'" stroke-width="2"/>';
+ o+='<text x="150" y="236" text-anchor="middle" font-size="11" fill="#5A6478" font-family="Arial">↓ страна „Напред” (етикета)</text>';
+ for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){
+  var x=X0+c*cw,y=Y0+(rows-1-r)*ch,f=present(p,s,r,c)?C.box:C.boxIn;
+  o+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+cw.toFixed(1)+'" height="'+ch.toFixed(1)+'" fill="'+f+'" stroke="'+C.navy+'" stroke-width="1.6"/>';
+  if(f===C.box)o+='<path d="M'+(x+cw/2).toFixed(1)+' '+(y+4).toFixed(1)+'v'+(ch-8).toFixed(1)+'" stroke="#B89A6A" stroke-width="1.5"/>';
+ }
+ for(var k=0;k<6;k++){o+='<path d="M'+(X0)+' '+(Y0+20+k*30)+'L'+(X0+W)+' '+(Y0+k*30)+'" stroke="#7FB2D9" stroke-width="1.3" opacity=".5"/>';}
+ var cx=X0+cw*0.5,cy=Y0+ch*0.5;
+ dms.forEach(function(d){
+  if(d.t===1)o+='<path d="M'+(X0+W*0.55)+' '+(Y0+10)+'l10 14-9 10 11 12-8 10 10 14" stroke="'+C.red+'" stroke-width="3" fill="none" stroke-linejoin="round"/>';
+  if(d.t===2)o+='<path d="M'+(cx-cw*0.3)+' '+(cy-ch*0.25)+'l'+(cw*0.15)+' '+(ch*0.2)+' '+(cw*0.15)+' -'+(ch*0.12)+' '+(cw*0.15)+' '+(ch*0.25)+' '+(cw*0.15)+' -'+(ch*0.15)+'" stroke="'+C.navy+'" stroke-width="2.2" fill="none"/><ellipse cx="'+cx+'" cy="'+cy+'" rx="'+(cw*0.36)+'" ry="'+(ch*0.32)+'" fill="#000" opacity=".25"/><path d="M'+(cx-cw*0.3)+' '+(cy+ch*0.1)+'l'+(cw*0.2)+' -'+(ch*0.1)+' '+(cw*0.2)+' '+(ch*0.15)+' '+(cw*0.2)+' -'+(ch*0.12)+'" stroke="'+C.navy+'" stroke-width="2.2" fill="none"/>';
+  if(d.t===7)o+='<path d="M'+(cx-cw*0.4)+' '+(cy-ch*0.2)+'l-14 -10M'+(cx+cw*0.4)+' '+(cy-ch*0.2)+'l14 -10" stroke="'+C.navy+'" stroke-width="2.5"/><rect x="'+(cx-cw*0.4)+'" y="'+(cy-ch*0.3)+'" width="'+(cw*0.8)+'" height="'+(ch*0.6)+'" fill="#6E5A3A" opacity=".55"/>';
+  if(d.t===3)o+='<ellipse cx="'+(X0+W*0.7)+'" cy="'+(Y0+Hh*0.6)+'" rx="34" ry="22" fill="'+C.water+'" opacity=".75"/>';
+ });
+ o+='</svg>';return o;}
+
+/* ---------- Стање ---------- */
+var st={mode:null,s:null,mission:1,pal:0,view:"front",tries:{},codes:{},ans:{}};
+function save(){try{localStorage.setItem("t0206",JSON.stringify({codes:st.codes}));}catch(e){}}
+function load(){try{var j=JSON.parse(localStorage.getItem("t0206")||"{}");if(j.codes)st.codes=j.codes;}catch(e){}}
+load();
+var app=document.getElementById("app");
+function h(html){app.innerHTML=html;window.scrollTo(0,0);}
+
+/* ---------- Почетни екран ---------- */
+function home(){
+ st.mode=null;
+ var o='<header><h1>Возач на рампи: контрола терета при утовару</h1><p>Практична настава · T02.06</p></header>';
+ o+='<div class="card"><h2>Вежба (10 сценарија)</h2><p>Изабери сценарио. Број сценарија је твој број у дневнику; ако је већи од 10, одузми 10.</p><div class="grid g5">';
+ for(var i=1;i<=10;i++){var dn=st.codes[i]&&st.codes[i][5];o+='<button class="pick'+(dn?' done':'')+'" onclick="startS('+i+')">'+i+'</button>';}
+ o+='</div><p class="muted">Пет мисија. После сваке мисије добијаш шифру. Шифру упиши у свеску.</p></div>';
+ o+='<div class="card"><h2>Провера (самосталан задатак)</h2><p>Изабери варијанту коју ти је дао наставник.</p><div class="grid g4">';
+ ["А","Б","В","Г"].forEach(function(v){o+='<button class="pick" onclick="startV(\''+v+'\')">'+v+'</button>';});
+ o+='</div><p class="muted">У провери симулација не проверава одговоре. Одговоре пишеш у свеску и на обрасцу записника.</p></div>';
+ h(o);}
+
+function startS(i){st.mode="s";st.s=SCEN[i-1];st.mission=1;st.pal=0;st.view="front";st.ans={};render();}
+function startV(v){st.mode="v";st.s=VAR[v];st.pal=0;st.view="front";render();}
+
+/* ---------- Заједнички делови ---------- */
+function tlHtml(s,open){
+ var o='<details class="tl"'+(open?' open':'')+'><summary>Товарни лист</summary><div class="tlb"><div class="meta">';
+ o+='<b>Датум и време:</b><span>'+s.date+' у '+s.time+'</span><b>Место утовара:</b><span>'+esc(s.place)+'</span><b>Пошиљалац:</b><span>'+esc(s.shipper)+'</span><b>Превозник:</b><span>'+esc(s.carrier)+'</span><b>Возило:</b><span>'+s.reg+'</span>';
+ if(s.temp)o+='<b>Температура:</b><span>'+s.temp.txt+'</span>';
+ o+='</div><div class="scroll"><table class="tbl"><tr><th>Палета</th><th>Роба</th><th>Шифра</th><th>Колета</th><th>LOT</th></tr>';
+ s.pallets.forEach(function(p){o+='<tr><td>'+p.n+'</td><td>'+esc(s.art)+'</td><td>'+s.sifra+'</td><td>'+tlQty(s)+'</td><td>'+s.lot+'</td></tr>';});
+ o+='</table></div><p class="small">Укупно палета: '+s.pallets.length+' · укупно колета: '+(tlQty(s)*s.pallets.length)+'</p></div></details>';
+ return o;}
+
+function viewer(s){
+ var p=s.pallets[st.pal];
+ var o='<div class="card"><div class="chips">';
+ s.pallets.forEach(function(q,i){o+='<button class="chip'+(i===st.pal?' sel':'')+'" onclick="setPal('+i+')">П'+q.n+'</button>';});
+ o+='</div><div class="views">';
+ Object.keys(SIDES).forEach(function(k){o+='<button class="'+(st.view===k?'sel':'')+'" onclick="setView(\''+k+'\')">'+SIDES[k]+'</button>';});
+ o+='<button class="'+(st.view==="label"?'sel':'')+'" onclick="setView(\'label\')">Етикета</button></div>';
+ if(st.view==="label"){var L=lab(s,p);
+  o+='<div class="label"><div class="row"><b>Палета бр.</b><span>'+p.n+'</span></div><div class="row"><b>Роба</b><span>'+esc(L.art)+'</span></div><div class="row"><b>Шифра артикла</b><span>'+L.sifra+'</span></div><div class="row"><b>Колета</b><span>'+L.qty+'</span></div><div class="row"><b>LOT</b><span>'+L.lot+'</span></div>';
+  if(L.rok)o+='<div class="row"><b>Рок трајања</b><span>'+L.rok+'</span></div>';
+  o+='</div>';
+  if(s.temp)o+='<div class="note">Термометар у роби показује: <b>'+(L.temp>0?'+':'')+String(L.temp).replace("-","−")+' °C</b></div>';
+ } else {
+  o+='<div class="stage">'+(st.view==="top"?drawTop(s,p):drawSide(s,p,st.view))+'</div>';
+  var notes=sideDmg(p,st.view).filter(function(d){return d.goods;});
+  if(notes.length)o+='<div class="note">Погледао си кроз оштећење: '+(notes[0].goods==="ok"?'роба унутра је читава.':'<b>роба унутра је оштећена.</b>')+'</div>';
+ }
+ o+='<p class="small">Палета П'+p.n+' · '+(SIDES[st.view]||'етикета')+'</p></div>';
+ return o;}
+function setPal(i){st.pal=i;keep();render();}
+function setView(v){st.view=v;keep();render();}
+/* памћење уноса пре поновног цртања */
+function keep(){var f=document.querySelectorAll("[data-k]");for(var i=0;i<f.length;i++){var e=f[i];st.ans[e.getAttribute("data-k")]=(e.type==="checkbox")?e.checked:e.value;}}
+function val(k){return st.ans[k]===undefined?"":st.ans[k];}
+
+/* ---------- Мисије ---------- */
+var MT={1:"Бројање",2:"Етикета и товарни лист",3:"Амбалажа",4:"Семафор",5:"Записник и порука"};
+function prog(){var o='<div class="prog">';for(var m=1;m<=5;m++){var c=(st.codes[st.s.id]&&st.codes[st.s.id][m])?'ok':(m===st.mission?'on':'');o+='<span class="'+c+'"></span>';}return o+'</div>';}
+
+function render(){
+ var s=st.s;
+ if(st.mode==="v")return renderV();
+ var o='<header><h1>Сценарио '+s.id+' · Мисија '+st.mission+': '+MT[st.mission]+'</h1><p>'+esc(s.shipper)+' · '+s.date+'</p>'+prog()+'</header>';
+ o+=tlHtml(s,st.mission<=2);
+ o+=viewer(s);
+ o+='<div class="card mission" id="mis">'+missionHtml()+'</div>';
+ o+='<div style="text-align:center"><button class="link" onclick="home()">Почетни екран</button> <button class="link" onclick="tSkip()">Помоћ наставника</button></div>';
+ h(o);restoreFb();}
+var lastFb=null;
+function restoreFb(){if(lastFb){var e=document.getElementById("fb");if(e){e.className="fb "+lastFb[0];e.innerHTML=lastFb[1];}}}
+
+function missionHtml(){
+ var s=st.s,m=st.mission,o='<h2><span class="n">'+m+'</span>'+MT[m]+'</h2>';
+ if(st.codes[s.id]&&st.codes[s.id][m]){return o+doneHtml();}
+ if(m===1){
+  o+='<p>Изброј колете на свакој палети. Погледај палету са стране (број слојева) и одозго (колико колета има у слоју и да ли неко место фали).</p>';
+  s.pallets.forEach(function(p){o+='<div class="row-in"><span class="pn">П'+p.n+'</span><input type="number" inputmode="numeric" data-k="c'+p.n+'" value="'+esc(val("c"+p.n))+'" placeholder="колета"><span class="tlq">ТЛ: '+tlQty(s)+'</span></div>';});
+  o+='<h3>Које палете немају број колета као у товарном листу?</h3>'+palCheck("q");
+ }
+ if(m===2){
+  o+='<p>За сваку палету отвори „Етикета” и упореди податке са товарним листом: роба, шифра артикла, LOT'+(s.rok?', рок трајања према датуму утовара':'')+(s.temp?', температура робе':'')+'.</p><h3>Које палете се не слажу са товарним листом?</h3>'+palCheck("k");
+ }
+ if(m===3){
+  o+='<p>Прегледај сваку палету са свих страна и одозго. За сваку палету означи шта је оштећено.</p><p class="small">Изабери палету (П…), погледај је на слици изнад, па означи оштећења за ту палету.</p><div class="chips">';
+  s.pallets.forEach(function(q,i){o+='<button class="chip'+(i===st.pal?' sel':'')+'" onclick="setPal('+i+')">П'+q.n+'</button>';});
+  o+='</div>';
+  var p=s.pallets[st.pal];
+  o+='<h3>Палета П'+p.n+'</h3><div class="dm">';
+  for(var t=1;t<=10;t++)o+='<label class="cb"><input type="checkbox" data-k="d'+p.n+'_'+t+'"'+(val("d"+p.n+"_"+t)?' checked':'')+'>'+t+'. '+DMG[t]+'</label>';
+  o+='<label class="cb" style="grid-column:1/-1"><input type="checkbox" data-k="d'+p.n+'_0"'+(val("d"+p.n+"_0")?' checked':'')+'>Нема оштећења</label></div>';
+  o+='<p class="small">Прегледано: '+s.pallets.map(function(q){return seenDmg(q)?'П'+q.n+' ✔':'П'+q.n+' –';}).join(' · ')+'</p>';
+ }
+ if(m===4){
+  o+='<p>За сваку палету изабери одлуку по семафору: зелено – утовари; жуто – утовари уз примедбу и записник; црвено – не утоварај.</p>';
+  s.pallets.forEach(function(p){var v=val("s"+p.n);o+='<div class="row-in"><span class="pn">П'+p.n+'</span><div class="sem" style="flex:1"><button class="g'+(v==="g"?' sel':'')+'" onclick="sem('+p.n+',\'g\')">Зелено</button><button class="y'+(v==="y"?' sel':'')+'" onclick="sem('+p.n+',\'y\')">Жуто</button><button class="r'+(v==="r"?' sel':'')+'" onclick="sem('+p.n+',\'r\')">Црвено</button></div></div>';});
+ }
+ if(m===5){
+  o+='<p><b>1.</b> Попуни руком образац „Записник о уоченом оштећењу робе/терета при утовару”. Подаци за заглавље:</p>';
+  o+='<div class="paper"><div>Датум и време утовара: '+s.date+' у '+s.time+'</div><div>Место утовара: '+esc(s.place)+'</div><div>Превозник: '+esc(s.carrier)+'</div><div>Возач: твоје име и презиме</div><div>Регистрација возила: '+s.reg+'</div><div>Наручилац/пошиљалац: '+esc(s.shipper)+'</div></div>';
+  o+='<p>У табелу записника упиши сваку палету са проблемом: шта, где, колико и узрок ако је познат.</p>';
+  o+='<h3>2. Које палете си уписао у записник?</h3>'+palCheck("z");
+  o+='<h3>3. Коју поруку шаљеш диспечеру?</h3>';
+  msgOpts().forEach(function(t,i){var v=val("msg");o+='<button class="opt'+(v===String(i)?' sel':'')+'" onclick="pickMsg('+i+')">'+esc(t.txt)+'</button>';});
+ }
+ o+='<button class="btn wide" style="margin-top:10px" onclick="check()">Провери</button><div id="fb"></div>';
+ return o;}
+
+function seenDmg(p){for(var t=0;t<=10;t++)if(val("d"+p.n+"_"+t))return true;return false;}
+function palCheck(pre){var o='<div class="grid g4">';st.s.pallets.forEach(function(p){o+='<label class="cb"><input type="checkbox" data-k="'+pre+p.n+'"'+(val(pre+p.n)?' checked':'')+'>П'+p.n+'</label>';});o+='</div><label class="cb"><input type="checkbox" data-k="'+pre+'0"'+(val(pre+"0")?' checked':'')+'>Ниједна</label>';return o;}
+function sem(n,v){keep();st.ans["s"+n]=v;lastFb=null;render();}
+function pickMsg(i){keep();st.ans.msg=String(i);lastFb=null;render();}
+
+function lists(s){var g=[],y=[],r=[];s.pallets.forEach(function(p){var d=decision(s,p);(d==="g"?g:d==="y"?y:r).push(p.n);});return {g:g,y:y,r:r};}
+function addMin(t,m){var a=t.split(":"),x=+a[0]*60+ +a[1]+m;return String(Math.floor(x/60)).padStart(2,"0")+":"+String(x%60).padStart(2,"0");}
+function seqTxt(a){return a.length?a.join(", "):"нема";}
+function msgOpts(){
+ var s=st.s,L=lists(s),loaded=L.g.concat(L.y).sort(function(a,b){return a-b;});
+ var ok="Утовар завршен у "+addMin(s.time,40)+". Утоварено "+loaded.length+" палета (бр. "+seqTxt(loaded)+"). Уз записник и фотографије: палете бр. "+seqTxt(L.y)+". Нису утоварене палете бр. "+seqTxt(L.r)+", чекам упутство.";
+ var all="Утовар завршен. Утоварено свих "+s.pallets.length+" палета, без примедби. Крећем на истовар.";
+ var sw=L.r.length?"Утовар завршен. Утоварено "+s.pallets.length+" палета. Палете бр. "+seqTxt(L.r)+" имају мања оштећења амбалаже. Нису утоварене палете бр. "+seqTxt(L.y)+".":"Утовар завршен. Утоварено "+loaded.length+" палета. Оштећења нису фотографисана, записник ћу написати после истовара.";
+ var a=[{txt:ok,ok:1},{txt:all,ok:0},{txt:sw,ok:0}];
+ var sh=s.id==="А"?0:(typeof s.id==="number"?s.id%3:0);
+ return a.slice(sh).concat(a.slice(0,sh));}
+
+function setOf(pre){var a=[];st.s.pallets.forEach(function(p){if(val(pre+p.n))a.push(p.n);});return a;}
+function same(a,b){if(a.length!==b.length)return false;for(var i=0;i<a.length;i++)if(a[i]!==b[i])return false;return true;}
+function check(){
+ keep();var s=st.s,m=st.mission,bad=null,inc=false;
+ if(m===1){var wrong=0,empty=0;s.pallets.forEach(function(p){var v=val("c"+p.n);if(v==="")empty++;else if(+v!==actual(s,p))wrong++;});
+  var exp=s.pallets.filter(function(p){return qtyBad(s,p);}).map(function(p){return p.n;}),got=setOf("q");
+  if(empty){bad="Упиши број колета за сваку палету.";inc=true;}
+  else if(wrong)bad="Број колета није тачан на "+wrong+" палет"+(wrong===1?"и":"е")+". Погледај палету и одозго.";
+  else if(!exp.length&&!val("q0")&&!got.length){bad="Бројеви су тачни. Сада означи палете које се не слажу са товарним листом (или „Ниједна”).";inc=true;}
+  else if(!same(exp,got)||(exp.length&&val("q0")))bad="Бројеви колета су тачни, али избор палета није. Упореди свој број са бројем из товарног листа.";}
+ if(m===2){var e2=s.pallets.filter(function(p){return contentBad(s,p);}).map(function(p){return p.n;}),g2=setOf("k");
+  if(!g2.length&&!val("k0")){bad="Означи палете које се не слажу (или „Ниједна”).";inc=true;}
+  else if(!same(e2,g2)||(e2.length&&val("k0")))bad="Избор није тачан. Отвори етикету сваке палете и упореди је ред по ред са товарним листом.";}
+ if(m===3){var miss=0,wr=0;s.pallets.forEach(function(p){if(!seenDmg(p)){miss++;return;}var e=dmgSet(p),ok=true;for(var t=1;t<=10;t++){if(!!val("d"+p.n+"_"+t)!==!!e[t])ok=false;}if(!!val("d"+p.n+"_0")!==!(p.dmg&&p.dmg.length))ok=false;if(!ok)wr++;});
+  if(miss){bad="Ниси означио "+miss+" палет"+(miss===1?"у":"е")+". Изабери сваку палету у реду П… и означи оштећења или „Нема оштећења”.";inc=true;}
+  else if(wr)bad="Нетачно на "+wr+" палет"+(wr===1?"и":"е")+". Погледај палету са свих страна и одозго.";}
+ if(m===4){var w4=0,e4=0;s.pallets.forEach(function(p){var v=val("s"+p.n);if(!v)e4++;else if(v!==decision(s,p))w4++;});
+  if(e4){bad="Изабери одлуку за сваку палету.";inc=true;}else if(w4)bad="Одлука није тачна на "+w4+" палет"+(w4===1?"и":"е")+". Сети се: погрешна роба или количина, цурење, поломљена палета, нестабилан терет и оштећена роба значе црвено.";}
+ if(m===5){var L=lists(s),ez=L.y.concat(L.r).sort(function(a,b){return a-b;}),gz=setOf("z"),mo=msgOpts();
+  if(!same(ez,gz))bad="У записник иду све палете са проблемом: и жуте и црвене.";
+  else if(val("msg")===""||!mo[+val("msg")].ok)bad="Изабери поруку која тачно каже шта је утоварено, шта иде уз записник и шта није утоварено.";}
+ var k=s.id+"_"+m;if(!inc)st.tries[k]=(st.tries[k]||0)+1;
+ if(bad){lastFb=["bad",bad];var e=document.getElementById("fb");e.className="fb bad";e.innerHTML=bad;return;}
+ finish("");}
+function finish(suf){var s=st.s,m=st.mission,k=s.id+"_"+m;
+ if(!st.codes[s.id])st.codes[s.id]={};
+ st.codes[s.id][m]=mcode(s.id,m)+"-"+(suf||(st.tries[k]||1));save();lastFb=null;render();}
+function doneHtml(){var s=st.s,m=st.mission,c=st.codes[s.id][m];
+ var o='<div class="fb good">Мисија је решена. Упиши шифру у свеску: сценарио '+s.id+', мисија '+m+'.</div><div class="code">'+c+'</div><p class="small">Број после цртице је број покушаја.</p>';
+ if(m<5)o+='<button class="btn wide" onclick="next()">Следећа мисија</button>';
+ else{o+='<div class="fb good">Сценарио '+s.id+' је завршен. Предај записник наставнику.</div><div class="paper">';for(var i=1;i<=5;i++)o+='<div>Мисија '+i+': <b>'+st.codes[s.id][i]+'</b></div>';o+='</div><button class="btn sec wide" style="margin-top:8px" onclick="home()">Почетни екран</button>';}
+ return o;}
+function next(){st.mission++;st.view="front";st.pal=0;lastFb=null;render();}
+function tSkip(){var c=prompt("Шифра наставника:");if(c===null)return;if(c.trim()==="2106"){st.tries[st.s.id+"_"+st.mission]=0;finish("Н");}else alert("Шифра није тачна.");}
+
+/* ---------- Провера А–Г ---------- */
+function renderV(){
+ var s=st.s,o='<header><h1>Провера · варијанта '+s.id+'</h1><p>'+esc(s.shipper)+' · '+s.date+'</p></header>';
+ o+='<div class="card"><h2>Задатак</h2><p>Ти си возач. Пре потписа товарног листа провери терет. Одговоре пиши у свеску, а записник на обрасцу.</p><ol class="task">';
+ o+='<li><b>Део А.</b> Које оштећење има палета П'+s.partA[0]+', а које палета П'+s.partA[1]+'? Напиши назив оштећења са постера.</li>';
+ o+='<li><b>Део Б.</b> Изброј колете на свакој палети. Направи табелу: палета, број из товарног листа, твој број. Које палете се не слажу са товарним листом, по количини или по подацима са етикете?</li>';
+ o+='<li><b>Део В.</b> За сваку палету напиши одлуку по семафору (зелено, жуто или црвено) и зашто. Попуни записник за све палете са проблемом. Напиши поруку диспечеру: шта је утоварено, шта иде уз записник и шта није утоварено.</li></ol></div>';
+ o+=tlHtml(s,true)+viewer(s);
+ o+='<div class="card"><h3>Подаци за заглавље записника</h3><div class="paper"><div>Датум и време утовара: '+s.date+' у '+s.time+'</div><div>Место утовара: '+esc(s.place)+'</div><div>Превозник: '+esc(s.carrier)+'</div><div>Возач: твоје име и презиме</div><div>Регистрација возила: '+s.reg+'</div><div>Наручилац/пошиљалац: '+esc(s.shipper)+'</div></div></div>';
+ o+='<div style="text-align:center"><button class="link" onclick="home()">Почетни екран</button></div>';
+ h(o);}
+
+home();
+</script>
+</body>
+</html>
