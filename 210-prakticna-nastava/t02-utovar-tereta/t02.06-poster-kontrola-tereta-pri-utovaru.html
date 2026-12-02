@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>T02.06 Постер – Контрола терета при утовару</title>
+<style>
+:root{color-scheme:light;--navy:#1F2A44;--blue:#2B5C8A;--red:#B03A2E;--green:#2E7D4F;--amber:#E8A317;--bg:#EEF1F6;--card:#fff;--muted:#5A6478;--box:#E9D3AC}
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:#1B1F27}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.45;font-size:16px;-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto;padding:12px}
+header{background:var(--navy);color:#fff;border-radius:16px;padding:18px 16px 16px;margin-bottom:12px;display:flex;gap:12px;align-items:center}
+header svg{flex:0 0 64px}
+header h1{margin:0 0 4px;font-size:22px;line-height:1.2}
+header p{margin:0;font-size:13px;opacity:.85}
+.task{background:#FFF7E0;border:2px dashed var(--amber);border-radius:14px;padding:10px 12px;margin-bottom:12px;font-size:14.5px;color:#1B1F27}
+section{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+h2{margin:0 0 10px;font-size:19px;color:var(--blue);display:flex;align-items:center;gap:8px}
+h2 .n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center}
+p{margin:8px 0}
+.rule{border:2px solid var(--red);color:var(--red);border-radius:12px;padding:10px;font-weight:700;margin:10px 0 2px;text-align:center;font-size:16.5px}
+.why{display:flex;gap:12px;align-items:flex-start}
+.why svg{flex:0 0 72px}
+.ctrl{display:grid;grid-template-columns:1fr;gap:10px}
+.c{border-radius:12px;background:var(--bg);padding:10px;display:flex;gap:10px;align-items:flex-start}
+.c svg{flex:0 0 70px}
+.c h3{margin:0 0 3px;font-size:16.5px;color:var(--navy)}
+.c ul{margin:0;padding-left:18px;font-size:14.5px}
+.c li{margin:2px 0}
+.count{display:flex;gap:10px;align-items:flex-end;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.count figure{margin:0;text-align:center;font-size:13px;color:var(--muted)}
+.formula{background:var(--navy);color:#fff;border-radius:10px;padding:10px;text-align:center;font-weight:700;font-size:17px;margin-top:8px}
+.formula small{display:block;font-weight:400;font-size:13px;opacity:.85}
+.dmg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.d{border:1.5px solid #C9CFDA;border-radius:12px;padding:8px 6px 8px;text-align:center;background:#fff}
+.d svg{width:100%;max-width:110px;height:auto;display:block;margin:0 auto 4px}
+.d b{display:block;font-size:14px;color:var(--navy);line-height:1.25}
+.d span{display:block;font-size:12.5px;color:var(--muted);line-height:1.3;margin-top:3px}
+.d i{font-style:normal;display:inline-block;background:var(--navy);color:#fff;border-radius:6px;font-size:12px;padding:0 6px;margin-bottom:3px}
+.steps{display:flex;flex-direction:column;gap:0}
+.s{display:flex;gap:10px;align-items:center;background:var(--bg);border-radius:12px;padding:9px 10px}
+.s svg{flex:0 0 54px}
+.s b{display:block;color:var(--navy);font-size:16px}
+.s span{font-size:14px}
+.arrow{text-align:center;color:var(--blue);font-size:20px;line-height:1;margin:2px 0}
+.light{display:flex;gap:10px;align-items:stretch;margin:7px 0}
+.lamp{flex:0 0 46px;height:46px;border-radius:50%;border:4px solid var(--navy)}
+.light div.t{flex:1;border-radius:12px;padding:8px 10px;font-size:14.5px}
+.light b{display:block;font-size:16px}
+.g .lamp{background:var(--green)}.g div.t{background:#E3F2E8}
+.y .lamp{background:var(--amber)}.y div.t{background:#FFF3D6}
+.r .lamp{background:var(--red)}.r div.t{background:#F8E1DE}
+.form{border:2px solid var(--navy);border-radius:10px;padding:10px;font-size:14px;background:#FAFBFD}
+.form .tt{text-align:center;font-weight:800;color:var(--navy);font-size:14.5px;margin-bottom:6px;line-height:1.25}
+.form .f{border-bottom:1.5px dotted #8A95A8;padding:3px 0}
+.form table{width:100%;border-collapse:collapse;margin:8px 0;font-size:13.5px}
+.form th{background:var(--navy);color:#fff;padding:5px;text-align:left}
+.form td{border:1px solid #C9CFDA;padding:5px;background:#fff}
+.form .sig{display:flex;justify-content:space-between;gap:10px;margin-top:6px}
+.form .sig div{flex:1;border-top:1.5px solid var(--navy);text-align:center;padding-top:3px;font-size:12.5px}
+.ex{background:#E3EDF7;border-left:5px solid var(--blue);border-radius:8px;padding:8px 10px;font-size:14.5px;margin-top:8px}
+.ex b{color:var(--blue)}
+.msg{background:#E7F5E9;border-radius:16px 16px 16px 4px;padding:10px 12px;font-size:14.5px;max-width:92%;margin-top:6px;border:1px solid #BFDCC6}
+.msg small{display:block;color:var(--muted);font-size:12px;margin-bottom:3px}
+ol.q{padding-left:22px;margin:6px 0}
+ol.q li{margin:8px 0;font-size:15px}
+footer{font-size:12px;color:var(--muted);text-align:center;padding:4px 0 18px}
+.lit{font-size:12.5px;color:var(--muted)}
+@media (min-width:560px){.ctrl{grid-template-columns:1fr}.dmg{grid-template-columns:repeat(3,1fr)}}
+@media print{body{background:#fff}section,header,.task{box-shadow:none;break-inside:avoid}.wrap{max-width:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+    <rect x="10" y="6" width="38" height="50" rx="3" fill="#fff"/>
+    <path d="M16 16h26M16 23h26M16 30h20M16 37h14" stroke="#1F2A44" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M18 47c4-4 6 2 10-2s5 1 8-1" stroke="#2B5C8A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M44 50l12-24 5 2.5-12 24-6 3z" fill="#E8A317" stroke="#fff" stroke-width="1.5"/>
+  </svg>
+  <div>
+    <h1>Пре потписа: контрола терета при утовару</h1>
+    <p>Практична настава · T02.06 Оштећења терета при утовару</p>
+  </div>
+</header>
+
+<div class="task"><b>Задатак:</b> у свеску прецртај сличице и препиши текст из оквира 1–7. Затим на крају одговори на питања. Сви одговори се налазе на овом постеру.</div>
+
+<!-- 1 -->
+<section>
+  <h2><span class="n">1</span>Зашто возач проверава терет</h2>
+  <div class="why">
+    <svg viewBox="0 0 72 72" width="72" height="72" aria-hidden="true">
+      <rect x="6" y="8" width="40" height="54" rx="3" fill="#fff" stroke="#1F2A44" stroke-width="2.5"/>
+      <text x="26" y="22" text-anchor="middle" font-size="9" font-weight="700" fill="#1F2A44" font-family="Arial">CMR</text>
+      <path d="M12 30h28M12 37h28M12 44h20" stroke="#8A95A8" stroke-width="2" stroke-linecap="round"/>
+      <path d="M13 54c3-3 5 1 8-1s4 0 6-1" stroke="#2B5C8A" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <circle cx="54" cy="46" r="15" fill="#fff" stroke="#B03A2E" stroke-width="3"/>
+      <path d="M54 37v11" stroke="#B03A2E" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="54" cy="54" r="2.2" fill="#B03A2E"/>
+    </svg>
+    <p>При преузимању терета возач проверава <b>број колета и њихове ознаке</b> према товарном листу и <b>спољно стање робе и амбалаже</b>. Примедбу, са разлогом, уписује у товарни лист. <b>Ако примедбе нема, сматра се да је терет примио исправан.</b></p>
+  </div>
+  <div class="rule">Провери → упиши примедбу → тек онда потпиши</div>
+</section>
+
+<!-- 2 -->
+<section>
+  <h2><span class="n">2</span>Три контроле</h2>
+  <div class="ctrl">
+    <div class="c">
+      <svg viewBox="0 0 70 60" width="70" height="60" aria-hidden="true">
+        <rect x="8" y="8" width="16" height="12" fill="#E9D3AC" stroke="#1F2A44" stroke-width="2"/>
+        <rect x="27" y="8" width="16" height="12" fill="#E9D3AC" stroke="#1F2A44" stroke-width="2"/>
+        <rect x="46" y="8" width="16" height="12" fill="#E9D3AC" stroke="#1F2A44" stroke-width="2"/>
+        <rect x="8" y="22" width="16" height="12" fill="#E9D3AC" stroke="#1F2A44" stroke-width="2"/>
+        <rect x="27" y="22" width="16" height="12" fill="#E9D3AC" stroke="#1F2A44" stroke-width="2"/>
+        <rect x="46" y="22" width="16" height="12" fill="#E9D3AC" stroke="#1F2A44" stroke-width="2"/>
+        <rect x="6" y="36" width="58" height="5" fill="#B9864B" stroke="#1F2A44" stroke-width="2"/>
+        <rect x="8" y="41" width="8" height="6" fill="#B9864B" stroke="#1F2A44" stroke-width="2"/>
+        <rect x="31" y="41" width="8" height="6" fill="#B9864B" stroke="#1F2A44" stroke-width="2"/>
+        <rect x="54" y="41" width="8" height="6" fill="#B9864B" stroke="#1F2A44" stroke-width="2"/>
+        <text x="16" y="58" text-anchor="middle" font-size="10" font-weight="700" fill="#2B5C8A" font-family="Arial">1</text>
+        <text x="35" y="58" text-anchor="middle" font-size="10" font-weight="700" fill="#2B5C8A" font-family="Arial">2</text>
+        <text x="54" y="58" text-anchor="middle" font-size="10" font-weight="700" fill="#2B5C8A" font-family="Arial">3</text>
+      </svg>
+      <div><h3>Количина (квантитативна контрола)</h3>
+        <ul><li>број палета на рампи;</li><li>број колета на свакој палети;</li><li>поређење са товарним листом.</li></ul></div>
+    </div>
+    <div class="c">
+      <svg viewBox="0 0 70 60" width="70" height="60" aria-hidden="true">
+        <path d="M8 10h42l12 12v28H8z" fill="#fff" stroke="#1F2A44" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="54" cy="20" r="3" fill="#1F2A44"/>
+        <path d="M14 20h24M14 28h34M14 36h28" stroke="#1F2A44" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M14 43v4M17 43v4M21 43v4M23 43v4M27 43v4M30 43v4M33 43v4M37 43v4" stroke="#1F2A44" stroke-width="1.6"/>
+        <path d="M44 41l4 4 8-9" stroke="#2E7D4F" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div><h3>Садржај (квалитативна контрола)</h3>
+        <ul><li>на етикети: назив робе, шифра артикла, количина;</li><li>лот или рок трајања;</li><li>код хлађене робе и температура;</li><li>да ли је то роба из товарног листа.</li></ul></div>
+    </div>
+    <div class="c">
+      <svg viewBox="0 0 70 60" width="70" height="60" aria-hidden="true">
+        <rect x="22" y="18" width="26" height="22" fill="#E9D3AC" stroke="#1F2A44" stroke-width="2.2"/>
+        <rect x="20" y="40" width="30" height="5" fill="#B9864B" stroke="#1F2A44" stroke-width="2"/>
+        <ellipse cx="35" cy="31" rx="31" ry="24" fill="none" stroke="#2B5C8A" stroke-width="2.2" stroke-dasharray="5 4"/>
+        <path d="M60 18l5 1-2 5" stroke="#2B5C8A" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div><h3>Амбалажа</h3>
+        <ul><li>обиђи палету са све 4 стране и погледај врх;</li><li>фолија, кутије, траке, палета, влага, цурење.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section>
+  <h2><span class="n">3</span>Како се броје колети</h2>
+  <div class="count">
+    <figure>
+      <svg viewBox="0 0 120 108" width="130" height="117" aria-hidden="true">
+        <g stroke="#1F2A44" stroke-width="1.8" fill="#E9D3AC">
+          <rect x="10" y="10" width="25" height="16" fill="none" stroke-dasharray="4 3" stroke="#B03A2E"/>
+          <rect x="35" y="10" width="25" height="16" fill="none" stroke-dasharray="4 3" stroke="#B03A2E"/>
+          <rect x="60" y="10" width="25" height="16"/><rect x="85" y="10" width="25" height="16"/>
+          <rect x="10" y="26" width="25" height="16"/><rect x="35" y="26" width="25" height="16"/><rect x="60" y="26" width="25" height="16"/><rect x="85" y="26" width="25" height="16"/>
+          <rect x="10" y="42" width="25" height="16"/><rect x="35" y="42" width="25" height="16"/><rect x="60" y="42" width="25" height="16"/><rect x="85" y="42" width="25" height="16"/>
+          <rect x="10" y="58" width="25" height="16"/><rect x="35" y="58" width="25" height="16"/><rect x="60" y="58" width="25" height="16"/><rect x="85" y="58" width="25" height="16"/>
+          <rect x="10" y="74" width="25" height="16"/><rect x="35" y="74" width="25" height="16"/><rect x="60" y="74" width="25" height="16"/><rect x="85" y="74" width="25" height="16"/>
+        </g>
+        <rect x="6" y="90" width="108" height="6" fill="#B9864B" stroke="#1F2A44" stroke-width="1.8"/>
+        <rect x="8" y="96" width="12" height="7" fill="#B9864B" stroke="#1F2A44" stroke-width="1.8"/>
+        <rect x="54" y="96" width="12" height="7" fill="#B9864B" stroke="#1F2A44" stroke-width="1.8"/>
+        <rect x="100" y="96" width="12" height="7" fill="#B9864B" stroke="#1F2A44" stroke-width="1.8"/>
+        <g font-family="Arial" font-size="9" font-weight="700" fill="#2B5C8A" text-anchor="end">
+          <text x="7" y="21">5</text><text x="7" y="37">4</text><text x="7" y="53">3</text><text x="7" y="69">2</text><text x="7" y="85">1</text>
+        </g>
+      </svg>
+      <figcaption>поглед са стране: <b>5 слојева</b></figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 96 80" width="110" height="92" aria-hidden="true">
+        <g stroke="#1F2A44" stroke-width="1.8" fill="#E9D3AC">
+          <rect x="6" y="10" width="21" height="28" fill="none" stroke-dasharray="4 3" stroke="#B03A2E"/>
+          <rect x="27" y="10" width="21" height="28" fill="none" stroke-dasharray="4 3" stroke="#B03A2E"/>
+          <rect x="48" y="10" width="21" height="28"/><rect x="69" y="10" width="21" height="28"/>
+          <rect x="6" y="38" width="21" height="28"/><rect x="27" y="38" width="21" height="28"/><rect x="48" y="38" width="21" height="28"/><rect x="69" y="38" width="21" height="28"/>
+        </g>
+        <text x="48" y="77" text-anchor="middle" font-size="9" fill="#B03A2E" font-family="Arial" font-weight="700">2 места празна</text>
+      </svg>
+      <figcaption>поглед одозго: <b>8 колета у слоју</b></figcaption>
+    </figure>
+  </div>
+  <div class="formula">слојеви × колета у слоју − празна места<small>5 × 8 = 40; фале 2 → на палети има 38 колета</small></div>
+  <p style="font-size:14.5px;margin-bottom:0">Ако број не одговара товарном листу, разлику упиши као примедбу пре потписа.</p>
+</section>
+
+<!-- 4 -->
+<section>
+  <h2><span class="n">4</span>Десет најчешћих оштећења</h2>
+  <div class="dmg">
+
+    <div class="d">
+      <svg viewBox="0 0 100 70" aria-hidden="true">
+        <rect x="18" y="10" width="64" height="48" fill="#E9D3AC" stroke="#1F2A44" stroke-width="2.5"/>
+        <path d="M18 22l64-8M18 36l64-8M18 50l64-8" stroke="#7FB2D9" stroke-width="2"/>
+        <path d="M44 14l6 9-7 6 8 8-6 7 7 9" stroke="#B03A2E" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+      <i>1</i><b>Поцепана стреч фолија</b><span>удар виљушке, трење о зид, оштре ивице</span>
+    </div>
+
+    <div class="d">
+      <svg viewBox="0 0 100 70" aria-hidden="true">
+        <path d="M18 20h20l12 12 12-12h20v40H18z" fill="#E9D3AC" stroke="#1F2A44" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M50 4v14M44 12l6 7 6-7" stroke="#B03A2E" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <i>2</i><b>Улегнута кутија</b><span>притисак друге палете, пад при манипулацији</span>
+    </div>
+
+    <div class="d">
+      <svg viewBox="0 0 100 70" aria-hidden="true">
+        <rect x="18" y="14" width="64" height="46" fill="#E9D3AC" stroke="#1F2A44" stroke-width="2.5"/>
+        <path d="M20 58c8-10 16-4 24-9s14 4 22-2 10 2 14 0v11H20z" fill="#9BB9D6" opacity=".8"/>
+        <path d="M36 6c-4 6-6 9-6 12a6 6 0 0 0 12 0c0-3-2-6-6-12z" fill="#2B5C8A"/>
+        <path d="M62 4c-4 6-6 9-6 12a6 6 0 0 0 12 0c0-3-2-6-6-12z" fill="#2B5C8A"/>
+      </svg>
+      <i>3</i><b>Влажна амбалажа</b><span>влага у магацину, просута течност</span>
+    </div>
+
+    <div class="d">
+      <svg viewBox="0 0 100 70" aria-hidden="true">
+        <rect x="8" y="22" width="84" height="9" fill="#B9864B" stroke="#1F2A44" stroke-width="2.5"/>
+        <rect x="10" y="31" width="14" height="12" fill="#B9864B" stroke="#1F2A44" stroke-width="2.5"/>
+        <rect x="43" y="31" width="14" height="12" fill="#B9864B" stroke="#1F2A44" stroke-width="2.5"/>
+        <rect x="76" y="31" width="14" height="12" fill="#B9864B" stroke="#1F2A44" stroke-width="2.5"/>
+        <rect x="8" y="43" width="84" height="7" fill="#B9864B" stroke="#1F2A44" stroke-width="2.5"/>
+        <path d="M30 18l4 7-4 4 5 6-3 4 4 7" stroke="#B03A2E" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+      <i>4</i><b>Поломљена палета</b><span>погрешан захват виљушкаром, стара палета, удар</span>
+    </div>
+
+    <div class="d">
+      <svg viewBox="0 0 100 70" aria-hidden="true">
+        <rect x="30" y="12" width="40" height="44" rx="4" fill="#DCE4EE" stroke="#1F2A44" stroke-width="2.5"/>
+        <rect x="40" y="5" width="20" height="8" rx="2" fill="#1F2A44"/>
+        <path d="M66 22c6 2 8 8 4 14" stroke="#B03A2E" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <ellipse cx="62" cy="62" rx="30" ry="5" fill="#9BB9D6"/>
+        <path d="M72 40c-2 4-3 6-3 8a3 3 0 0 0 6 0c0-2-1-4-3-8z" fill="#2B5C8A"/>
+      </svg>
+      <i>5</i><b>Изливена течност</b><span>лоше затворен поклопац, погрешан положај</span>
+    </div>
+
+    <div class="d">
+      <svg viewBox="0 0 100 70" aria-hidden="true">
+        <rect x="40" y="10" width="52" height="48" fill="#E9D3AC" stroke="#1F2A44" stroke-width="2.5"/>
+        <rect x="4" y="24" width="46" height="6" fill="#8A95A8" stroke="#1F2A44" stroke-width="2"/>
+        <rect x="4" y="42" width="46" height="6" fill="#8A95A8" stroke="#1F2A44" stroke-width="2"/>
+        <path d="M50 21l6 6-6 6M50 39l6 6-6 6" stroke="#B03A2E" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <i>6</i><b>Кутија пробијена виљушком</b><span>погрешан угао уласка виљушке, брзина</span>
+    </div>
+
+    <div class="d">
+      <svg viewBox="0 0 100 70" aria-hidden="true">
+        <rect x="22" y="24" width="56" height="38" fill="#E9D3AC" stroke="#1F2A44" stroke-width="2.5"/>
+        <path d="M22 24l-12-12M78 24l12-10" stroke="#1F2A44" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M22 24h24M78 24H56" stroke="#1F2A44" stroke-width="2.5"/>
+        <path d="M44 24v38" stroke="#2B5C8A" stroke-width="4"/>
+        <path d="M56 24v14M56 46v16" stroke="#2B5C8A" stroke-width="4"/>
+        <path d="M51 40l10 4" stroke="#B03A2E" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <i>7</i><b>Попустила трака, отворен пакет</b><span>оштећена трака за везивање, слаба амбалажа</span>
+    </div>
+
+    <div class="d">
+      <svg viewBox="0 0 100 70" aria-hidden="true">
+        <rect x="16" y="52" width="58" height="8" fill="#B9864B" stroke="#1F2A44" stroke-width="2.5"/>
+        <rect x="20" y="36" width="44" height="16" fill="#E9D3AC" stroke="#1F2A44" stroke-width="2.5"/>
+        <rect x="28" y="20" width="44" height="16" fill="#E9D3AC" stroke="#1F2A44" stroke-width="2.5"/>
+        <rect x="36" y="4" width="44" height="16" fill="#E9D3AC" stroke="#1F2A44" stroke-width="2.5"/>
+        <path d="M82 12h12M88 6l6 6-6 6" stroke="#B03A2E" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <i>8</i><b>Роба клизи, није фиксирана</b><span>слабо затегнута фолија, несигурна палета</span>
+    </div>
+
+    <div class="d">
+      <svg viewBox="0 0 100 70" aria-hidden="true">
+        <rect x="12" y="50" width="56" height="9" fill="#B9864B" stroke="#1F2A44" stroke-width="2.5"/>
+        <rect x="14" y="26" width="26" height="24" fill="#E9D3AC" stroke="#1F2A44" stroke-width="2.5"/>
+        <rect x="52" y="26" width="38" height="24" fill="#E9D3AC" stroke="#1F2A44" stroke-width="2.5"/>
+        <path d="M68 8v56" stroke="#B03A2E" stroke-width="2.5" stroke-dasharray="5 4"/>
+        <text x="64" y="16" text-anchor="end" font-size="10" font-weight="700" fill="#B03A2E" font-family="Arial">ивица</text>
+      </svg>
+      <i>9</i><b>Роба ван ивице палете</b><span>погрешно слагање, манипулација без контроле</span>
+    </div>
+
+    <div class="d">
+      <svg viewBox="0 0 100 70" aria-hidden="true">
+        <path d="M36 6h28l-2 20c-1 8-6 12-12 12s-11-4-12-12z" fill="#DCE4EE" stroke="#1F2A44" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M50 38v16M38 58h24" stroke="#1F2A44" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M52 7l-5 9 5 4-4 9" stroke="#B03A2E" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+      <i>10</i><b>Оштећена осетљива роба</b><span>стакло, електроника: ударац, пад, притисак</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- 5 -->
+<section>
+  <h2><span class="n">5</span>Кад уочиш оштећење</h2>
+  <div class="steps">
+    <div class="s">
+      <svg viewBox="0 0 54 54" width="54" height="54" aria-hidden="true">
+        <path d="M17 4h20l13 13v20L37 50H17L4 37V17z" fill="#B03A2E"/>
+        <text x="27" y="31" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff" font-family="Arial">STOP</text>
+      </svg>
+      <div><b>1. Заустави</b><span>утовар те палете; не утоварај је док не провериш.</span></div>
+    </div>
+    <div class="arrow">▼</div>
+    <div class="s">
+      <svg viewBox="0 0 54 54" width="54" height="54" aria-hidden="true">
+        <rect x="5" y="15" width="44" height="30" rx="5" fill="#1F2A44"/>
+        <rect x="17" y="9" width="16" height="8" rx="2" fill="#1F2A44"/>
+        <circle cx="27" cy="30" r="10" fill="#fff"/><circle cx="27" cy="30" r="6" fill="#2B5C8A"/>
+        <circle cx="42" cy="21" r="2" fill="#E8A317"/>
+      </svg>
+      <div><b>2. Фотографиши</b><span>оштећење изблиза и целу палету, са етикетом и бројем палете.</span></div>
+    </div>
+    <div class="arrow">▼</div>
+    <div class="s">
+      <svg viewBox="0 0 54 54" width="54" height="54" aria-hidden="true">
+        <rect x="8" y="4" width="32" height="44" rx="3" fill="#fff" stroke="#1F2A44" stroke-width="2.5"/>
+        <path d="M14 14h20M14 21h20M14 28h14" stroke="#8A95A8" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M14 39c3-3 4 1 7-1s3 0 5-1" stroke="#2B5C8A" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M34 46l10-20 5 2.5-10 20-5 2.5z" fill="#E8A317" stroke="#1F2A44" stroke-width="1.5"/>
+      </svg>
+      <div><b>3. Запиши</b><span>сачини записник о оштећењу и упиши примедбу у товарни лист.</span></div>
+    </div>
+    <div class="arrow">▼</div>
+    <div class="s">
+      <svg viewBox="0 0 54 54" width="54" height="54" aria-hidden="true">
+        <rect x="14" y="3" width="26" height="48" rx="5" fill="#1F2A44"/>
+        <rect x="17" y="9" width="20" height="34" rx="2" fill="#E7F5E9"/>
+        <path d="M20 16h14M20 22h10M20 28h12" stroke="#2E7D4F" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="27" cy="47" r="2" fill="#fff"/>
+      </svg>
+      <div><b>4. Обавести</b><span>диспечера (надређеног) о стању терета по завршетку утовара.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section>
+  <h2><span class="n">6</span>Семафор: шта радим са палетом</h2>
+  <div class="light g"><div class="lamp"></div><div class="t"><b>Зелено: утовари</b>количина, садржај и амбалажа су исправни.</div></div>
+  <div class="light y"><div class="lamp"></div><div class="t"><b>Жуто: утовари уз примедбу</b>оштећена је само амбалажа, а роба је читава и терет стабилан. Записник, фотографије и примедба у товарном листу.</div></div>
+  <div class="light r"><div class="lamp"></div><div class="t"><b>Црвено: не утоварај</b>роба је оштећена, цури, палета је поломљена или нестабилна, роба или количина није као у товарном листу. Тражи замену или поправку и упутство од диспечера.</div></div>
+</section>
+
+<!-- 7 -->
+<section>
+  <h2><span class="n">7</span>Записник и порука диспечеру</h2>
+  <div class="form">
+    <div class="tt">ЗАПИСНИК О УОЧЕНОМ ОШТЕЋЕЊУ РОБЕ/ТЕРЕТА ПРИ УТОВАРУ</div>
+    <div class="f">Датум и време утовара:</div>
+    <div class="f">Место утовара:</div>
+    <div class="f">Превозник (назив):</div>
+    <div class="f">Возач (име и презиме):</div>
+    <div class="f">Регистрација возила:</div>
+    <div class="f">Наручилац/пошиљалац:</div>
+    <table><tr><th style="width:28%">Бр. палете</th><th>Опис оштећења</th></tr><tr><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td></tr></table>
+    <div class="sig"><div>Возач</div><div>Утоваривач/оператер</div></div>
+  </div>
+  <div class="ex"><b>Добар опис = шта, где, колико и узрок, ако је познат.</b><br>„Палета бр. 4 – поцепана стреч фолија на левој страни, дужина око 30 cm; кутије суве и неоштећене. Узрок: удар виљушке при манипулацији. Фотографисано.”</div>
+  <div class="msg"><small>Порука диспечеру</small>Утовар у магацину завршен у 09:40. Утоварено 11 палета. Палета 4: поцепана фолија, роба исправна – записник и фотографије. Палета 7 није утоварена: цури течност, чекам замену.</div>
+</section>
+
+<!-- Питања -->
+<section>
+  <h2><span class="n">?</span>Питања</h2>
+  <p style="font-size:14.5px;margin-top:0">Одговори у свеску. Одговор тражи на постеру.</p>
+  <ol class="q">
+    <li>Које три контроле возач ради пре него што потпише товарни лист?</li>
+    <li>Које податке возач чита са етикете на палети?</li>
+    <li>Ко потписује записник о оштећењу?</li>
+    <li>Палета има 4 слоја по 6 кутија, а у горњем слоју фали 1 кутија. Колико кутија има на палети? Шта возач ради ако у товарном листу пише 24 кутије?</li>
+    <li>На палети је поцепана стреч фолија, а кутије испод ње су суве и читаве. Коју боју семафора бираш, шта пишеш у записник и шта у поруци диспечеру?</li>
+  </ol>
+</section>
+
+<section class="lit">
+  <b>Литература:</b> Конвенција о уговору за међународни превоз робе друмом (CMR), „Службени лист ФНРЈ – додатак”, бр. 11/58, чл. 8 и 9. Образац „Записник о уоченом оштећењу робе/терета при утовару”.
+</section>
+
+<footer>Практична настава · 210 · T02.06 Оштећења терета при утовару</footer>
+</div>
+</body>
+</html>
