@@ -130,7 +130,7 @@ var SCEN = [
    pallets:[{n:9,miss:[[1,1],[1,2]]},{n:10,dmg:[{t:1,sides:["left","top"],goods:"ok"}]},{n:11,label:{tempVal:-12}},{n:12,dmg:[{t:2,sides:["front"],goods:"ok"}]},{n:13,label:{rok:"15.03.2025"}},{n:14,dmg:[{t:9,sides:["front","right"]}]}]}),
  S({id:8,date:"19.02.2025",time:"15:00",place:"„ТехноМега” дистрибутивни центар, Нови Београд",shipper:"„ТехноМега АД”",carrier:"„Експрес Доставе”",reg:"BG 778-PL",
    art:"Ласерски штампач ЛП-300",sifra:"90300",lot:"T0219",rok:null,temp:null,cols:2,rows:2,layers:3,first:4,
-   pallets:[{n:4},{n:5},{n:6,label:{sifra:"90310",art:"Ласерски штампач ЛП-310"}},{n:7,dmg:[{t:4,sides:["back","left"]}]},{n:8,dmg:[{t:7,sides:["front","top"],goods:"ok"}]},{n:9,dmg:[{t:6,sides:["left"],goods:"bad"}]}]}),
+   pallets:[{n:4},{n:5},{n:6,label:{sifra:"90310",art:"Ласерски штампач ЛП-310"}},{n:7,dmg:[{t:4,sides:["back","left"]}]},{n:8,dmg:[{t:7,sides:["front","top"],goods:"ok"}]},{n:9,dmg:[{t:6,sides:["left"],goods:"bad",alt:[10]}]}]}),
  S({id:9,date:"11.01.2025",time:"12:30",place:"Магацин „Бевераж Логистик”, Ниш",shipper:"„Бевераж ДОО”",carrier:"„ЈугТранс Логистик”",reg:"NI 301-RS",
    art:"Минерална вода 0,75 l, стакло, пакет 6 флаша",sifra:"11075",lot:"L2501",rok:"31.12.2025",temp:null,cols:4,rows:3,layers:4,first:1,
    pallets:[{n:1,miss:[[1,1],[1,2],[2,0]]},{n:2,dmg:[{t:10,sides:["front"],goods:"bad"}]},{n:3,dmg:[{t:7,sides:["top","right"],goods:"ok"}]},{n:4,label:{lot:"L2412"}},{n:5,dmg:[{t:1,sides:["top"],goods:"ok"}]}]}),
@@ -168,6 +168,8 @@ function contentBad(s,p){var L=lab(s,p);
  return false;}
 function qtyBad(s,p){return actual(s,p)!==tlQty(s);}
 function dmgSet(p){var o={};(p.dmg||[]).forEach(function(d){o[d.t]=1;});return o;}
+function altSet(p){var o={};(p.dmg||[]).forEach(function(d){(d.alt||[]).forEach(function(t){o[t]=1;});});return o;}
+function wrongList(a){return a.length?" Погрешно: П"+a.join(", П")+".":"";}
 function decision(s,p){
  if(qtyBad(s,p)||contentBad(s,p))return "r";
  var dm=p.dmg||[];for(var i=0;i<dm.length;i++){if(RED_TYPES[dm[i].t]||dm[i].goods==="bad")return "r";}
@@ -392,21 +394,21 @@ function msgOpts(){
 function setOf(pre){var a=[];st.s.pallets.forEach(function(p){if(val(pre+p.n))a.push(p.n);});return a;}
 function same(a,b){if(a.length!==b.length)return false;for(var i=0;i<a.length;i++)if(a[i]!==b[i])return false;return true;}
 function check(){
- keep();var s=st.s,m=st.mission,bad=null,inc=false;
- if(m===1){var wrong=0,empty=0;s.pallets.forEach(function(p){var v=val("c"+p.n);if(v==="")empty++;else if(+v!==actual(s,p))wrong++;});
+ keep();var s=st.s,m=st.mission,bad=null,inc=false,tr=st.tries[s.id+"_"+m]||0;
+ if(m===1){var wrong=0,empty=0,wl1=[];s.pallets.forEach(function(p){var v=val("c"+p.n);if(v==="")empty++;else if(+v!==actual(s,p)){wrong++;wl1.push(p.n);}});
   var exp=s.pallets.filter(function(p){return qtyBad(s,p);}).map(function(p){return p.n;}),got=setOf("q");
   if(empty){bad="Упиши број колета за сваку палету.";inc=true;}
-  else if(wrong)bad="Број колета није тачан на "+wrong+" палет"+(wrong===1?"и":"е")+". Погледај палету и одозго.";
+  else if(wrong)bad="Број колета није тачан на "+wrong+" палет"+(wrong===1?"и":"е")+". Погледај палету и одозго."+(tr>=2?wrongList(wl1):"");
   else if(!exp.length&&!val("q0")&&!got.length){bad="Бројеви су тачни. Сада означи палете које се не слажу са товарним листом (или „Ниједна”).";inc=true;}
   else if(!same(exp,got)||(exp.length&&val("q0")))bad="Бројеви колета су тачни, али избор палета није. Упореди свој број са бројем из товарног листа.";}
  if(m===2){var e2=s.pallets.filter(function(p){return contentBad(s,p);}).map(function(p){return p.n;}),g2=setOf("k");
   if(!g2.length&&!val("k0")){bad="Означи палете које се не слажу (или „Ниједна”).";inc=true;}
   else if(!same(e2,g2)||(e2.length&&val("k0")))bad="Избор није тачан. Отвори етикету сваке палете и упореди је ред по ред са товарним листом.";}
- if(m===3){var miss=0,wr=0;s.pallets.forEach(function(p){if(!seenDmg(p)){miss++;return;}var e=dmgSet(p),ok=true;for(var t=1;t<=10;t++){if(!!val("d"+p.n+"_"+t)!==!!e[t])ok=false;}if(!!val("d"+p.n+"_0")!==!(p.dmg&&p.dmg.length))ok=false;if(!ok)wr++;});
+ if(m===3){var miss=0,wr=0,wl=[];s.pallets.forEach(function(p){if(!seenDmg(p)){miss++;return;}var e=dmgSet(p),al=altSet(p),ok=true;for(var t=1;t<=10;t++){var c=!!val("d"+p.n+"_"+t);if(c!==!!e[t]&&!(c&&al[t]))ok=false;}if(!!val("d"+p.n+"_0")!==!(p.dmg&&p.dmg.length))ok=false;if(!ok){wr++;wl.push(p.n);}});
   if(miss){bad="Ниси означио "+miss+" палет"+(miss===1?"у":"е")+". Изабери сваку палету у реду П… и означи оштећења или „Нема оштећења”.";inc=true;}
-  else if(wr)bad="Нетачно на "+wr+" палет"+(wr===1?"и":"е")+". Погледај палету са свих страна и одозго.";}
- if(m===4){var w4=0,e4=0;s.pallets.forEach(function(p){var v=val("s"+p.n);if(!v)e4++;else if(v!==decision(s,p))w4++;});
-  if(e4){bad="Изабери одлуку за сваку палету.";inc=true;}else if(w4)bad="Одлука није тачна на "+w4+" палет"+(w4===1?"и":"е")+". Сети се: погрешна роба или количина, цурење, поломљена палета, нестабилан терет и оштећена роба значе црвено.";}
+  else if(wr)bad="Нетачно на "+wr+" палет"+(wr===1?"и":"е")+". Погледај палету са свих страна и одозго."+(tr>=2?wrongList(wl):"");}
+ if(m===4){var w4=0,e4=0,wl4=[];s.pallets.forEach(function(p){var v=val("s"+p.n);if(!v)e4++;else if(v!==decision(s,p)){w4++;wl4.push(p.n);}});
+  if(e4){bad="Изабери одлуку за сваку палету.";inc=true;}else if(w4)bad="Одлука није тачна на "+w4+" палет"+(w4===1?"и":"е")+". Сети се: погрешна роба или количина, цурење, поломљена палета, нестабилан терет и оштећена роба значе црвено."+(tr>=2?wrongList(wl4):"");}
  if(m===5){var L=lists(s),ez=L.y.concat(L.r).sort(function(a,b){return a-b;}),gz=setOf("z"),mo=msgOpts();
   if(!same(ez,gz))bad="У записник иду све палете са проблемом: и жуте и црвене.";
   else if(val("msg")===""||!mo[+val("msg")].ok)bad="Изабери поруку која тачно каже шта је утоварено, шта иде уз записник и шта није утоварено.";}
