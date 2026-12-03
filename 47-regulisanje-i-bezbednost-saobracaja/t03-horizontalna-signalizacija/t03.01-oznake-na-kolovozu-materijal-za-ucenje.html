@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="sr-Cyrl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T03.01 Ознаке на коловозу – материјал за учење</title>
+<style>
+:root{--bg:#f6f7f9;--ink:#1d2430;--mut:#5b6474;--line:#dde1e7}
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"DejaVu Sans",sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{background:#14213d;color:#fff;padding:22px 18px 18px} header .code{opacity:.75;font-size:13px;letter-spacing:.04em}
+header h1{margin:4px 0 6px;font-size:24px} header p{margin:0;opacity:.85;font-size:15px;max-width:760px}
+main{max-width:980px;margin:0 auto;padding:16px}
+.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 14px}
+.box h2{margin:0 0 8px;font-size:18px}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.g{border-left:5px solid var(--c);background:#fafbfc;border-radius:8px;padding:10px 12px} .g b{color:var(--c)}
+.g p{margin:4px 0 0;font-size:14px;color:var(--mut)}
+.trap li{margin:4px 0}
+.filters{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;gap:8px;flex-wrap:wrap}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer}
+.filters button.on{background:#14213d;color:#fff;border-color:#14213d}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.pic svg{display:block;width:100%;height:auto;background:#e7e9ec}
+.txt{padding:12px 14px 14px} .txt h3{margin:6px 0 8px;font-size:17px}
+.chip{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--c);border-radius:999px;padding:2px 10px}
+dl{margin:0} dt{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.03em;margin-top:8px} dd{margin:2px 0 0;font-size:15px}
+.ex{font-size:15px} .ex td,.ex th{border:1px solid var(--line);padding:6px 8px;vertical-align:top} .ex{border-collapse:collapse;width:100%} .ex th{background:#eef2f8;text-align:left}
+footer{color:var(--mut);font-size:13px;padding:10px 16px 30px;max-width:980px;margin:0 auto}
+</style></head><body>
+<header><div class="code">T03.01 · Регулисање и безбедност саобраћаја</div>
+<h1>Ознаке на коловозу</h1>
+<p>Материјал за радни лист: за сваку ознаку назив, група, где се примењује и чему служи.</p></header>
+<main>
+<section class="box"><h2>Три групе ознака</h2>
+<p>Хоризонтална сигнализација дели се према положају ознаке у односу на осу коловоза.</p>
+<div class="groups">
+<div class="g" style="--c:#2563eb"><b>Уздужне ознаке</b><p>Линије које иду дуж коловоза: разделне, ивичне, линије водиље.</p></div>
+<div class="g" style="--c:#ea580c"><b>Попречне ознаке</b><p>Ознаке попреко на смер кретања (или под малим углом): линије заустављања, пешачки прелази, прелази бициклистичких стаза.</p></div>
+<div class="g" style="--c:#16a34a"><b>Остале ознаке</b><p>Стрелице, натписи, поља и линије за усмеравање, површине посебне намене и места за паркирање.</p></div>
+</div></section>
+<section class="box"><h2>Пази на замке</h2><ul class="trap">
+<li><b>Стрелица</b> лежи дуж траке, али није уздужна: она је <b>остала</b> ознака.</li>
+<li><b>Линије паркинг места</b> често иду попреко на улицу, али нису попречне: оне су <b>остале</b> ознаке (ознаке за паркирање).</li>
+<li><b>Линија водиља</b> је закривљена, али је <b>уздужна</b>: води возило дуж његове путање.</li>
+<li><b>Боја</b>: по Правилнику (чл. 59) ознаке су беле; жуте су ознаке трака за јавни превоз, аутобуских стајалишта, такси места, забране заустављања и паркирања и паркинг места за особе са инвалидитетом.</li>
+</ul></section>
+<section class="box"><h2>Како да попуниш ред у табели</h2>
+<table class="ex"><tr><th>Назив ознаке</th><th>Група</th><th>Место примене и сврха</th></tr>
+<tr><td>Пешачки прелаз</td><td>попречна</td><td>На раскрсници, на правцу кретања пешака; површина по којој пешаци безбедно прелазе коловоз.</td></tr></table>
+<p style="margin:8px 0 0;color:var(--mut);font-size:14px">Место примене и сврху напиши својим речима, кратко, у једној или две реченице.</p></section>
+<nav class="filters" aria-label="Филтер по групи">
+<button class="on" data-f="all">Све</button><button data-f="u">Уздужне</button><button data-f="p">Попречне</button><button data-f="o">Остале</button></nav>
+<section class="cards">
+<article class="card" data-g="u">
+  <div class="pic"><svg viewBox="0 0 32 14" role="img" aria-label="Пуна (непрекидна) разделна линија"><rect x="0.000" y="0.000" width="32.000" height="14.000" fill="#e7e9ec" /><rect x="0.000" y="2.000" width="32.000" height="10.000" fill="#8e949b" /><polyline points="0.000,12.000 32.000,12.000" fill="none" stroke="#333" stroke-width="0.08" /><polyline points="0.000,2.000 32.000,2.000" fill="none" stroke="#333" stroke-width="0.08" /><polyline points="0.000,7.000 32.000,7.000" fill="none" stroke="#ffffff" stroke-width="0.15" /><g transform="translate(8,9.5) rotate(0)"><rect x="-2.2" y="-0.9" width="4.4" height="1.8" rx="0.45" fill="#3b6fb6"/><rect x="0.3" y="-0.75" width="1.1" height="1.5" rx="0.2" fill="#cfe0f5"/></g><g transform="translate(24,4.5) rotate(-180)"><rect x="-2.2" y="-0.9" width="4.4" height="1.8" rx="0.45" fill="#3b6fb6"/><rect x="0.3" y="-0.75" width="1.1" height="1.5" rx="0.2" fill="#cfe0f5"/></g></svg></div>
+  <div class="txt">
+    <span class="chip" style="--c:#2563eb">уздужна ознака</span>
+    <h3>Пуна (непрекидна) разделна линија</h3>
+    <dl>
+      <dt>Где се примењује</dt><dd>На двосмерним коловозима са две и три траке где је забрањено претицање, на улицама у насељу са највише четири траке и на прилазу раскрсници.</dd>
+      <dt>Чему служи</dt><dd>Раздваја супротне смерове (или траке истог смера пред раскрсницом). Пуна линија се не прелази.</dd>
+      <dt>Како да је препознаш</dt><dd>Непрекидна бела линија дуж коловоза, широка 0,10–0,15 m.</dd>
+    </dl>
+  </div>
+</article><article class="card" data-g="u">
+  <div class="pic"><svg viewBox="0 0 32 14" role="img" aria-label="Испрекидана разделна линија (обична)"><rect x="0.000" y="0.000" width="32.000" height="14.000" fill="#e7e9ec" /><rect x="0.000" y="2.000" width="32.000" height="10.000" fill="#8e949b" /><polyline points="0.000,12.000 32.000,12.000" fill="none" stroke="#333" stroke-width="0.08" /><polyline points="0.000,2.000 32.000,2.000" fill="none" stroke="#333" stroke-width="0.08" /><polyline points="0.000,7.000 32.000,7.000" fill="none" stroke="#ffffff" stroke-width="0.15" stroke-dasharray="3 3" /><g transform="translate(8,9.5) rotate(0)"><rect x="-2.2" y="-0.9" width="4.4" height="1.8" rx="0.45" fill="#3b6fb6"/><rect x="0.3" y="-0.75" width="1.1" height="1.5" rx="0.2" fill="#cfe0f5"/></g><g transform="translate(24,4.5) rotate(-180)"><rect x="-2.2" y="-0.9" width="4.4" height="1.8" rx="0.45" fill="#3b6fb6"/><rect x="0.3" y="-0.75" width="1.1" height="1.5" rx="0.2" fill="#cfe0f5"/></g></svg></div>
+  <div class="txt">
+    <span class="chip" style="--c:#2563eb">уздужна ознака</span>
+    <h3>Испрекидана разделна линија (обична)</h3>
+    <dl>
+      <dt>Где се примењује</dt><dd>На коловозима где је прелажење дозвољено. У насељу су пун и празан део исте дужине (на пример 3 m и 3 m).</dd>
+      <dt>Чему служи</dt><dd>Дели двосмерни коловоз по смеровима, а једносмерни на саобраћајне траке. Возач сме да је пређе, на пример при промени траке.</dd>
+      <dt>Како да је препознаш</dt><dd>Бела линија дуж коловоза која се састоји од потеза и празнина.</dd>
+    </dl>
+  </div>
+</article><article class="card" data-g="u">
+  <div class="pic"><svg viewBox="0 0 32 14" role="img" aria-label="Удвојена пуна линија"><rect x="0.000" y="0.000" width="32.000" height="14.000" fill="#e7e9ec" /><rect x="0.000" y="1.000" width="32.000" height="12.000" fill="#8e949b" /><polyline points="0.000,13.000 32.000,13.000" fill="none" stroke="#333" stroke-width="0.08" /><polyline points="0.000,1.000 32.000,1.000" fill="none" stroke="#333" stroke-width="0.08" /><polyline points="0.000,7.150 32.000,7.150" fill="none" stroke="#ffffff" stroke-width="0.12" /><polyline points="0.000,6.850 32.000,6.850" fill="none" stroke="#ffffff" stroke-width="0.12" /><polyline points="0.000,10.000 32.000,10.000" fill="none" stroke="#ffffff" stroke-width="0.12" stroke-dasharray="3 3" /><polyline points="0.000,4.000 32.000,4.000" fill="none" stroke="#ffffff" stroke-width="0.12" stroke-dasharray="3 3" /></svg></div>
+  <div class="txt">
+    <span class="chip" style="--c:#2563eb">уздужна ознака</span>
+    <h3>Удвојена пуна линија</h3>
+    <dl>
+      <dt>Где се примењује</dt><dd>На путевима и улицама са четири и више трака, када нема услова за разделно острво.</dd>
+      <dt>Чему служи</dt><dd>Раздваја супротне смерове на широком коловозу.</dd>
+      <dt>Како да је препознаш</dt><dd>Две паралелне пуне линије дуж средине коловоза.</dd>
+    </dl>
+  </div>
+</article><article class="card" data-g="u">
+  <div class="pic"><svg viewBox="0 0 32 14" role="img" aria-label="Удвојена испрекидана линија"><rect x="0.000" y="0.000" width="32.000" height="14.000" fill="#e7e9ec" /><rect x="0.000" y="1.000" width="32.000" height="12.000" fill="#8e949b" /><polyline points="0.000,13.000 32.000,13.000" fill="none" stroke="#333" stroke-width="0.08" /><polyline points="0.000,1.000 32.000,1.000" fill="none" stroke="#333" stroke-width="0.08" /><polyline points="0.000,8.590 32.000,8.590" fill="none" stroke="#ffffff" stroke-width="0.12" stroke-dasharray="3 3" /><polyline points="0.000,8.410 32.000,8.410" fill="none" stroke="#ffffff" stroke-width="0.12" stroke-dasharray="3 3" /><polyline points="0.000,5.590 32.000,5.590" fill="none" stroke="#ffffff" stroke-width="0.12" stroke-dasharray="3 3" /><polyline points="0.000,5.410 32.000,5.410" fill="none" stroke="#ffffff" stroke-width="0.12" stroke-dasharray="3 3" /><g transform="translate(8,10.8) rotate(0)"><rect x="-2.2" y="-0.9" width="4.4" height="1.8" rx="0.45" fill="#3b6fb6"/><rect x="0.3" y="-0.75" width="1.1" height="1.5" rx="0.2" fill="#cfe0f5"/></g><g transform="translate(22,7) rotate(-180)"><rect x="-2.2" y="-0.9" width="4.4" height="1.8" rx="0.45" fill="#3b6fb6"/><rect x="0.3" y="-0.75" width="1.1" height="1.5" rx="0.2" fill="#cfe0f5"/></g><g transform="translate(24,3.1999999999999993) rotate(-180)"><rect x="-2.2" y="-0.9" width="4.4" height="1.8" rx="0.45" fill="#3b6fb6"/><rect x="0.3" y="-0.75" width="1.1" height="1.5" rx="0.2" fill="#cfe0f5"/></g></svg></div>
+  <div class="txt">
+    <span class="chip" style="--c:#2563eb">уздужна ознака</span>
+    <h3>Удвојена испрекидана линија</h3>
+    <dl>
+      <dt>Где се примењује</dt><dd>На траци са променљивим смером кретања, где се кретање регулише светлосним сигналима.</dd>
+      <dt>Чему служи</dt><dd>Обележава ивице траке чији се смер мења у току дана.</dd>
+      <dt>Како да је препознаш</dt><dd>Две паралелне испрекидане линије; трака између њих има променљив смер.</dd>
+    </dl>
+  </div>
+</article><article class="card" data-g="u">
+  <div class="pic"><svg viewBox="0 0 32 14" role="img" aria-label="Удвојена комбинована линија"><rect x="0.000" y="0.000" width="32.000" height="14.000" fill="#e7e9ec" /><rect x="0.000" y="2.000" width="32.000" height="10.000" fill="#8e949b" /><polyline points="0.000,12.000 32.000,12.000" fill="none" stroke="#333" stroke-width="0.08" /><polyline points="0.000,2.000 32.000,2.000" fill="none" stroke="#333" stroke-width="0.08" /><polyline points="0.000,7.150 32.000,7.150" fill="none" stroke="#ffffff" stroke-width="0.12" /><polyline points="0.000,6.850 32.000,6.850" fill="none" stroke="#ffffff" stroke-width="0.12" stroke-dasharray="3 3" /><g transform="translate(8,9.5) rotate(0)"><rect x="-2.2" y="-0.9" width="4.4" height="1.8" rx="0.45" fill="#3b6fb6"/><rect x="0.3" y="-0.75" width="1.1" height="1.5" rx="0.2" fill="#cfe0f5"/></g><g transform="translate(24,4.5) rotate(-180)"><rect x="-2.2" y="-0.9" width="4.4" height="1.8" rx="0.45" fill="#3b6fb6"/><rect x="0.3" y="-0.75" width="1.1" height="1.5" rx="0.2" fill="#cfe0f5"/></g></svg></div>
+  <div class="txt">
+    <span class="chip" style="--c:#2563eb">уздужна ознака</span>
+    <h3>Удвојена комбинована линија</h3>
+    <dl>
+      <dt>Где се примењује</dt><dd>Где је преглед такав да се претицање може дозволити само у једном смеру.</dd>
+      <dt>Чему служи</dt><dd>Возач уз испрекидани део сме да претиче, а возач уз пуни део не сме.</dd>
+      <dt>Како да је препознаш</dt><dd>Пуна и испрекидана линија једна поред друге.</dd>
+    </dl>
+  </div>
+</article><article class="card" data-g="u">
+  <div class="pic"><svg viewBox="0 0 32 14" role="img" aria-label="Ивична линија"><rect x="0.000" y="0.000" width="32.000" height="14.000" fill="#c9d1b4" /><rect x="0.000" y="2.000" width="32.000" height="10.000" fill="#8e949b" /><polyline points="0.000,11.400 32.000,11.400" fill="none" stroke="#ffffff" stroke-width="0.2" /><polyline points="0.000,2.600 32.000,2.600" fill="none" stroke="#ffffff" stroke-width="0.2" /><polyline points="0.000,7.000 32.000,7.000" fill="none" stroke="#ffffff" stroke-width="0.15" stroke-dasharray="5 5" /></svg></div>
+  <div class="txt">
+    <span class="chip" style="--c:#2563eb">уздужна ознака</span>
+    <h3>Ивична линија</h3>
+    <dl>
+      <dt>Где се примењује</dt><dd>На ивици коловоза или уз део коловоза посебне намене (зауставна трака, паркиралиште, аутобуска ниша, прилаз бензинској станици, трака за јавни превоз). Не користи се где постоји ивичњак.</dd>
+      <dt>Чему служи</dt><dd>Истиче ивицу коловоза и/или издваја део коловоза посебне намене.</dd>
+      <dt>Како да је препознаш</dt><dd>Бела линија дуж ивице коловоза (у насељу испрекидана); жута је само уз траку за јавни превоз.</dd>
+    </dl>
+  </div>
+</article><article class="card" data-g="u">
+  <div class="pic"><svg viewBox="0 0 32 14" role="img" aria-label="Кратка испрекидана линија"><rect x="0.000" y="0.000" width="32.000" height="14.000" fill="#e7e9ec" /><rect x="0.000" y="1.000" width="32.000" height="12.000" fill="#8e949b" /><polyline points="0.000,13.000 32.000,13.000" fill="none" stroke="#333" stroke-width="0.08" /><polyline points="0.000,1.000 32.000,1.000" fill="none" stroke="#333" stroke-width="0.08" /><polyline points="0.000,7.000 14.000,7.000" fill="none" stroke="#ffffff" stroke-width="0.15" /><polyline points="0.000,10.000 32.000,10.000" fill="none" stroke="#ffffff" stroke-width="0.15" stroke-dasharray="3 3" /><polyline points="14.000,7.000 22.000,4.000" fill="none" stroke="#ffffff" stroke-width="0.15" stroke-dasharray="1 1" /><polyline points="22.000,4.000 32.000,4.000" fill="none" stroke="#ffffff" stroke-width="0.15" /><polygon points="27.600,5.425 25.000,5.425 25.000,5.500 25.000,5.575 28.450,5.575 29.200,4.825 30.000,4.825 28.700,4.525 27.500,4.825 28.200,4.825" fill="#ffffff" /><polygon points="27.950,8.425 25.000,8.425 25.000,8.500 25.000,8.575 27.950,8.575 27.950,8.875 30.000,8.500 27.950,8.125" fill="#ffffff" /></svg></div>
+  <div class="txt">
+    <span class="chip" style="--c:#2563eb">уздужна ознака</span>
+    <h3>Кратка испрекидана линија</h3>
+    <dl>
+      <dt>Где се примењује</dt><dd>На прилазу раскрсници, на месту где се отвара посебна трака за скретање лево или десно; и уз траке за возила јавног превоза.</dd>
+      <dt>Чему служи</dt><dd>Показује да почиње нова трака за скретање, у коју се возач престројава.</dd>
+      <dt>Како да је препознаш</dt><dd>Испрекидана линија са кратким потезима и кратким размацима.</dd>
+    </dl>
+  </div>
+</article><article class="card" data-g="u">
+  <div class="pic"><svg viewBox="0 0 32 14" role="img" aria-label="Линија водиља"><rect x="0.000" y="0.000" width="32.000" height="14.000" fill="#e7e9ec" /><rect x="0.000" y="4.000" width="32.000" height="6.000" fill="#8e949b" /><rect x="18.000" y="0.000" width="6.000" height="10.000" fill="#8e949b" /><polyline points="8.000,7.000 14.000,7.000 17.500,6.400 19.500,4.400 20.500,2.500 21.000,0.000" fill="none" stroke="#ffffff" stroke-width="0.15" stroke-dasharray="1 1" /><polyline points="0.000,7.000 8.000,7.000" fill="none" stroke="#ffffff" stroke-width="0.15" /><polyline points="18.000,4.000 18.000,0.000" fill="none" stroke="#333" stroke-width="0.08" /><polyline points="24.000,4.000 24.000,0.000" fill="none" stroke="#333" stroke-width="0.08" /></svg></div>
+  <div class="txt">
+    <span class="chip" style="--c:#2563eb">уздужна ознака</span>
+    <h3>Линија водиља</h3>
+    <dl>
+      <dt>Где се примењује</dt><dd>У раскрсници, од краја пуне линије испред пешачког прелаза до пешачког прелаза у улици у коју се скреће.</dd>
+      <dt>Чему служи</dt><dd>Води возило кроз раскрсницу у левом скретању; описује путању левог точка.</dd>
+      <dt>Како да је препознаш</dt><dd>Кратка испрекидана лучна линија унутар раскрснице.</dd>
+    </dl>
+  </div>
+</article><article class="card" data-g="u">
+  <div class="pic"><svg viewBox="0 0 32 14" role="img" aria-label="Линија упозорења"><rect x="0.000" y="0.000" width="32.000" height="14.000" fill="#c9d1b4" /><rect x="0.000" y="3.000" width="32.000" height="8.000" fill="#8e949b" /><polyline points="0.000,7.000 6.000,7.000" fill="none" stroke="#ffffff" stroke-width="0.15" stroke-dasharray="3 6" /><polyline points="6.000,7.000 22.000,7.000" fill="none" stroke="#ffffff" stroke-width="0.15" stroke-dasharray="6 2" /><polyline points="22.000,7.000 32.000,7.000" fill="none" stroke="#ffffff" stroke-width="0.15" /></svg></div>
+  <div class="txt">
+    <span class="chip" style="--c:#2563eb">уздужна ознака</span>
+    <h3>Линија упозорења</h3>
+    <dl>
+      <dt>Где се примењује</dt><dd>Само на путевима ван насеља, на месту где испрекидана линија прелази у пуну. У насељима се не примењује.</dd>
+      <dt>Чему служи</dt><dd>Упозорава возача да ускоро почиње пуна линија.</dd>
+      <dt>Како да је препознаш</dt><dd>Испрекидана линија са дужим потезима и краћим празнинама, пре пуне линије.</dd>
+    </dl>
+  </div>
+</article><article class="card" data-g="u">
+  <div class="pic"><svg viewBox="0 0 32 14" role="img" aria-label="Широка испрекидана линија"><rect x="0.000" y="0.000" width="32.000" height="14.000" fill="#e7e9ec" /><rect x="0.000" y="1.000" width="32.000" height="12.000" fill="#8e949b" /><polyline points="0.000,13.000 32.000,13.000" fill="none" stroke="#333" stroke-width="0.08" /><polyline points="0.000,1.000 32.000,1.000" fill="none" stroke="#333" stroke-width="0.08" /><polyline points="0.000,7.000 32.000,7.000" fill="none" stroke="#ffffff" stroke-width="0.15" stroke-dasharray="3 3" /><polyline points="0.000,10.000 12.000,10.000" fill="none" stroke="#333" stroke-width="0.08" /><polyline points="12.000,10.000 16.000,13.000" fill="none" stroke="#333" stroke-width="0.08" /><polyline points="16.000,13.000 32.000,13.000" fill="none" stroke="#333" stroke-width="0.08" /><polyline points="12.000,10.000 32.000,10.000" fill="none" stroke="#ffffff" stroke-width="0.5" stroke-dasharray="3 3" /><rect x="0.000" y="13.000" width="32.000" height="1.000" fill="#e7e9ec" /></svg></div>
+  <div class="txt">
+    <span class="chip" style="--c:#2563eb">уздужна ознака</span>
+    <h3>Широка испрекидана линија</h3>
+    <dl>
+      <dt>Где се примењује</dt><dd>Где се на главни пут прикључује пут мањег значаја, уз траке за скретање на бензинску станицу, паркинг или аутобуско стајалиште, на уливању и изливању са аутопута.</dd>
+      <dt>Чему служи</dt><dd>Раздваја токове и одваја траку за улазак или излазак од главних трака.</dd>
+      <dt>Како да је препознаш</dt><dd>Испрекидана линија широка 0,30 или 0,50 m.</dd>
+    </dl>
+  </div>
+</article><article class="card" data-g="p">
+  <div class="pic"><svg viewBox="0 0 32 14" role="img" aria-label="Линија заустављања"><rect x="0.000" y="0.000" width="32.000" height="14.000" fill="#e7e9ec" /><rect x="0.000" y="3.000" width="24.000" height="8.000" fill="#8e949b" /><rect x="24.000" y="0.000" width="8.000" height="14.000" fill="#8e949b" /><rect x="19.500" y="10.250" width="4.000" height="0.500" fill="#ffffff" /><rect x="19.500" y="9.250" width="4.000" height="0.500" fill="#ffffff" /><rect x="19.500" y="8.250" width="4.000" height="0.500" fill="#ffffff" /><rect x="19.500" y="7.250" width="4.000" height="0.500" fill="#ffffff" /><rect x="19.500" y="6.250" width="4.000" height="0.500" fill="#ffffff" /><rect x="19.500" y="5.250" width="4.000" height="0.500" fill="#ffffff" /><rect x="19.500" y="4.250" width="4.000" height="0.500" fill="#ffffff" /><rect x="19.500" y="3.250" width="4.000" height="0.500" fill="#ffffff" /><rect x="18.000" y="7.000" width="0.500" height="4.000" fill="#ffffff" /><polyline points="0.000,7.000 18.000,7.000" fill="none" stroke="#ffffff" stroke-width="0.15" /><polygon points="8.950,8.925 6.000,8.925 6.000,9.000 6.000,9.075 8.950,9.075 8.950,9.375 11.000,9.000 8.950,8.625" fill="#ffffff" /><g transform="translate(14.0,5) rotate(-180)"><rect x="-2.2" y="-0.9" width="4.4" height="1.8" rx="0.45" fill="#3b6fb6"/><rect x="0.3" y="-0.75" width="1.1" height="1.5" rx="0.2" fill="#cfe0f5"/></g></svg></div>
+  <div class="txt">
+    <span class="chip" style="--c:#ea580c">попречна ознака</span>
+    <h3>Линија заустављања</h3>
+    <dl>
+      <dt>Где се примењује</dt><dd>На прилазу раскрсници, обично уз знак „Стоп“ (II-2); ако је пешачки прелаз, најмање 1,0 m испред њега.</dd>
+      <dt>Чему служи</dt><dd>Означава место где возач мора да заустави возило.</dd>
+      <dt>Како да је препознаш</dt><dd>Широка пуна бела линија (0,20–0,60 m) попреко на траку.</dd>
+    </dl>
+  </div>
+</article><article class="card" data-g="p">
+  <div class="pic"><svg viewBox="0 0 32 14" role="img" aria-label="Испрекидана линија заустављања и троуглови"><rect x="0.000" y="0.000" width="32.000" height="14.000" fill="#e7e9ec" /><rect x="0.000" y="3.000" width="22.000" height="8.000" fill="#8e949b" /><rect x="22.000" y="0.000" width="10.000" height="14.000" fill="#8e949b" /><rect x="19.000" y="10.500" width="0.500" height="0.500" fill="#ffffff" /><rect x="19.000" y="9.500" width="0.500" height="0.500" fill="#ffffff" /><rect x="19.000" y="8.500" width="0.500" height="0.500" fill="#ffffff" /><rect x="19.000" y="7.500" width="0.500" height="0.500" fill="#ffffff" /><polyline points="0.000,7.000 19.500,7.000" fill="none" stroke="#ffffff" stroke-width="0.15" /><polygon points="16.000,10.100 12.300,9.000 16.000,7.900" fill="#ffffff" /><polygon points="15.400,9.600 13.500,9.000 15.400,8.400" fill="#8e949b" /></svg></div>
+  <div class="txt">
+    <span class="chip" style="--c:#ea580c">попречна ознака</span>
+    <h3>Испрекидана линија заустављања и троуглови</h3>
+    <dl>
+      <dt>Где се примењује</dt><dd>На прилазу раскрсници где се уступа првенство пролаза, уз знак II-1 (троугао).</dd>
+      <dt>Чему служи</dt><dd>Означава место где возач зауставља возило ако мора да пропусти возила са пута са првенством.</dd>
+      <dt>Како да је препознаш</dt><dd>Широки испрекидани потези попреко на траку; уместо њих могу бити троуглови са врхом према возачу.</dd>
+    </dl>
+  </div>
+</article><article class="card" data-g="p">
+  <div class="pic"><svg viewBox="0 0 32 14" role="img" aria-label="Пешачки прелаз"><rect x="0.000" y="0.000" width="32.000" height="14.000" fill="#e7e9ec" /><rect x="0.000" y="2.000" width="32.000" height="10.000" fill="#8e949b" /><polyline points="0.000,12.000 32.000,12.000" fill="none" stroke="#333" stroke-width="0.08" /><polyline points="0.000,2.000 32.000,2.000" fill="none" stroke="#333" stroke-width="0.08" /><rect x="14.000" y="11.250" width="4.000" height="0.500" fill="#ffffff" /><rect x="14.000" y="10.250" width="4.000" height="0.500" fill="#ffffff" /><rect x="14.000" y="9.250" width="4.000" height="0.500" fill="#ffffff" /><rect x="14.000" y="8.250" width="4.000" height="0.500" fill="#ffffff" /><rect x="14.000" y="7.250" width="4.000" height="0.500" fill="#ffffff" /><rect x="14.000" y="6.250" width="4.000" height="0.500" fill="#ffffff" /><rect x="14.000" y="5.250" width="4.000" height="0.500" fill="#ffffff" /><rect x="14.000" y="4.250" width="4.000" height="0.500" fill="#ffffff" /><rect x="14.000" y="3.250" width="4.000" height="0.500" fill="#ffffff" /><rect x="14.000" y="2.250" width="4.000" height="0.500" fill="#ffffff" /><polyline points="0.000,7.000 12.500,7.000" fill="none" stroke="#ffffff" stroke-width="0.15" /><polyline points="19.500,7.000 32.000,7.000" fill="none" stroke="#ffffff" stroke-width="0.15" /><rect x="12.500" y="7.000" width="0.500" height="5.000" fill="#ffffff" /><rect x="19.000" y="2.000" width="0.500" height="5.000" fill="#ffffff" /></svg></div>
+  <div class="txt">
+    <span class="chip" style="--c:#ea580c">попречна ознака</span>
+    <h3>Пешачки прелаз</h3>
+    <dl>
+      <dt>Где се примењује</dt><dd>На улицама у насељу, на раскрсницама и између њих, на правцу кретања пешака. На путевима само кроз мања насеља; на аутопуту је забрањен.</dd>
+      <dt>Чему служи</dt><dd>Површина намењена кретању пешака преко коловоза.</dd>
+      <dt>Како да је препознаш</dt><dd>Бела широка поља паралелна са осом коловоза (најчешће 0,50 m поље и 0,50 m размак), прелаз широк 3–5 m.</dd>
+    </dl>
+  </div>
+</article><article class="card" data-g="p">
+  <div class="pic"><svg viewBox="0 0 32 14" role="img" aria-label="Прелаз бициклистичке стазе"><rect x="0.000" y="0.000" width="32.000" height="14.000" fill="#e7e9ec" /><rect x="0.000" y="2.000" width="32.000" height="10.000" fill="#8e949b" /><polyline points="0.000,12.000 32.000,12.000" fill="none" stroke="#333" stroke-width="0.08" /><polyline points="0.000,2.000 32.000,2.000" fill="none" stroke="#333" stroke-width="0.08" /><rect x="13.000" y="11.250" width="4.000" height="0.500" fill="#ffffff" /><rect x="13.000" y="10.250" width="4.000" height="0.500" fill="#ffffff" /><rect x="13.000" y="9.250" width="4.000" height="0.500" fill="#ffffff" /><rect x="13.000" y="8.250" width="4.000" height="0.500" fill="#ffffff" /><rect x="13.000" y="7.250" width="4.000" height="0.500" fill="#ffffff" /><rect x="13.000" y="6.250" width="4.000" height="0.500" fill="#ffffff" /><rect x="13.000" y="5.250" width="4.000" height="0.500" fill="#ffffff" /><rect x="13.000" y="4.250" width="4.000" height="0.500" fill="#ffffff" /><rect x="13.000" y="3.250" width="4.000" height="0.500" fill="#ffffff" /><rect x="13.000" y="2.250" width="4.000" height="0.500" fill="#ffffff" /><rect x="17.500" y="11.250" width="0.500" height="0.500" fill="#ffffff" /><rect x="19.300" y="11.250" width="0.500" height="0.500" fill="#ffffff" /><rect x="17.500" y="10.250" width="0.500" height="0.500" fill="#ffffff" /><rect x="19.300" y="10.250" width="0.500" height="0.500" fill="#ffffff" /><rect x="17.500" y="9.250" width="0.500" height="0.500" fill="#ffffff" /><rect x="19.300" y="9.250" width="0.500" height="0.500" fill="#ffffff" /><rect x="17.500" y="8.250" width="0.500" height="0.500" fill="#ffffff" /><rect x="19.300" y="8.250" width="0.500" height="0.500" fill="#ffffff" /><rect x="17.500" y="7.250" width="0.500" height="0.500" fill="#ffffff" /><rect x="19.300" y="7.250" width="0.500" height="0.500" fill="#ffffff" /><rect x="17.500" y="6.250" width="0.500" height="0.500" fill="#ffffff" /><rect x="19.300" y="6.250" width="0.500" height="0.500" fill="#ffffff" /><rect x="17.500" y="5.250" width="0.500" height="0.500" fill="#ffffff" /><rect x="19.300" y="5.250" width="0.500" height="0.500" fill="#ffffff" /><rect x="17.500" y="4.250" width="0.500" height="0.500" fill="#ffffff" /><rect x="19.300" y="4.250" width="0.500" height="0.500" fill="#ffffff" /><rect x="17.500" y="3.250" width="0.500" height="0.500" fill="#ffffff" /><rect x="19.300" y="3.250" width="0.500" height="0.500" fill="#ffffff" /><rect x="17.500" y="2.250" width="0.500" height="0.500" fill="#ffffff" /><rect x="19.300" y="2.250" width="0.500" height="0.500" fill="#ffffff" /></svg></div>
+  <div class="txt">
+    <span class="chip" style="--c:#ea580c">попречна ознака</span>
+    <h3>Прелаз бициклистичке стазе</h3>
+    <dl>
+      <dt>Где се примењује</dt><dd>У продужетку бициклистичке стазе, најчешће уз пешачки прелаз, са стране ближе средини раскрснице.</dd>
+      <dt>Чему служи</dt><dd>Површина намењена само за прелазак бициклиста преко коловоза.</dd>
+      <dt>Како да је препознаш</dt><dd>Два низа белих квадрата („бордура“) 0,4–0,6 m у висини поља пешачког прелаза.</dd>
+    </dl>
+  </div>
+</article><article class="card" data-g="p">
+  <div class="pic"><svg viewBox="0 0 32 14" role="img" aria-label="Косник"><rect x="0.000" y="0.000" width="32.000" height="14.000" fill="#e7e9ec" /><rect x="0.000" y="1.000" width="32.000" height="12.000" fill="#8e949b" /><polyline points="0.000,13.000 32.000,13.000" fill="none" stroke="#333" stroke-width="0.08" /><polyline points="0.000,1.000 32.000,1.000" fill="none" stroke="#333" stroke-width="0.08" /><polyline points="12.000,9.500 32.000,9.500" fill="none" stroke="#ffd21f" stroke-width="0.2" /><polyline points="0.000,9.500 6.000,9.500" fill="none" stroke="#ffffff" stroke-width="0.12" stroke-dasharray="3 3" /><polygon points="4.000,12.850 5.000,12.850 12.500,9.650 11.500,9.650" fill="#ffffff" /><polygon points="6.000,12.850 7.000,12.850 14.500,9.650 13.500,9.650" fill="#ffffff" /><text transform="translate(22.00,11.25) rotate(-90) scale(1.0,1.8)" font-size="1.6" font-weight="800" fill="#ffd21f" text-anchor="middle" dominant-baseline="central" font-family="DejaVu Sans,Arial,sans-serif">BUS</text><polyline points="0.000,6.000 32.000,6.000" fill="none" stroke="#ffffff" stroke-width="0.12" stroke-dasharray="3 3" /></svg></div>
+  <div class="txt">
+    <span class="chip" style="--c:#ea580c">попречна ознака</span>
+    <h3>Косник</h3>
+    <dl>
+      <dt>Где се примењује</dt><dd>На аутопутевима и брзим саобраћајницама, на почетку траке за излив и на крају траке за улив. На осталим улицама само за отварање или затварање траке за аутобусе (јавни превоз).</dd>
+      <dt>Чему служи</dt><dd>Показује где почиње или где се завршава трака.</dd>
+      <dt>Како да је препознаш</dt><dd>Беле косе линије које иду од ивичне до разделне линије, попреко на траку.</dd>
+    </dl>
+  </div>
+</article><article class="card" data-g="p">
+  <div class="pic"><svg viewBox="0 0 32 14" role="img" aria-label="Граничник"><rect x="0.000" y="0.000" width="32.000" height="14.000" fill="#c9d1b4" /><rect x="0.000" y="1.000" width="32.000" height="6.000" fill="#8e949b" /><polygon points="6.000,7.000 32.000,13.500 32.000,10.000 12.000,7.000" fill="#8e949b" /><polyline points="0.000,4.000 32.000,4.000" fill="none" stroke="#ffffff" stroke-width="0.15" stroke-dasharray="5 5" /><polyline points="0.000,6.750 10.000,6.750" fill="none" stroke="#ffd21f" stroke-width="0.2" /><polyline points="28.000,6.750 32.000,6.750" fill="none" stroke="#ffd21f" stroke-width="0.2" /><polygon points="11.000,6.950 28.000,6.950 28.000,9.850" fill="none" stroke="#fff" stroke-width="0.3" stroke-linejoin="miter"/><polyline points="6.000,7.000 32.000,13.500" fill="none" stroke="#333" stroke-width="0.08" /><polyline points="12.000,7.000 32.000,10.000" fill="none" stroke="#333" stroke-width="0.08" /></svg></div>
+  <div class="txt">
+    <span class="chip" style="--c:#ea580c">попречна ознака</span>
+    <h3>Граничник</h3>
+    <dl>
+      <dt>Где се примењује</dt><dd>На аутопутевима и саобраћајницама са одвојеним коловозима, на излазу или уливу.</dd>
+      <dt>Чему служи</dt><dd>Затвара зауставну траку и одваја део коловоза на коме је саобраћај забрањен.</dd>
+      <dt>Како да је препознаш</dt><dd>Бели издужени клин између ивице коловоза и рампе.</dd>
+    </dl>
+  </div>
+</article><article class="card" data-g="o">
+  <div class="pic"><svg viewBox="0 0 32 14" role="img" aria-label="Стрелице за смерове кретања"><rect x="0.000" y="0.000" width="32.000" height="14.000" fill="#e7e9ec" /><rect x="0.000" y="1.000" width="32.000" height="12.000" fill="#8e949b" /><polyline points="0.000,13.000 32.000,13.000" fill="none" stroke="#333" stroke-width="0.08" /><polyline points="0.000,1.000 32.000,1.000" fill="none" stroke="#333" stroke-width="0.08" /><polyline points="0.000,10.000 32.000,10.000" fill="none" stroke="#ffffff" stroke-width="0.12" /><polyline points="0.000,7.000 32.000,7.000" fill="none" stroke="#ffffff" stroke-width="0.12" /><polyline points="0.000,4.000 32.000,4.000" fill="none" stroke="#ffffff" stroke-width="0.12" /><polygon points="23.600,2.425 21.000,2.425 21.000,2.500 21.000,2.575 24.450,2.575 25.200,1.825 26.000,1.825 24.700,1.525 23.500,1.825 24.200,1.825" fill="#ffffff" /><polygon points="23.950,5.425 21.000,5.425 21.000,5.500 21.000,5.575 23.950,5.575 23.950,5.875 26.000,5.500 23.950,5.125" fill="#ffffff" /><polygon points="23.950,8.575 22.500,8.575 23.100,9.175 23.900,9.175 22.600,9.475 21.400,9.175 22.100,9.175 21.500,8.575 21.000,8.575 21.000,8.500 21.000,8.425 23.950,8.425 23.950,8.125 26.000,8.500 23.950,8.875" fill="#ffffff" /><polygon points="11.950,5.425 9.000,5.425 9.000,5.500 9.000,5.575 11.950,5.575 11.950,5.875 14.000,5.500 11.950,5.125" fill="#ffffff" /><polygon points="11.950,8.575 10.500,8.575 11.100,9.175 11.900,9.175 10.600,9.475 9.400,9.175 10.100,9.175 9.500,8.575 9.000,8.575 9.000,8.500 9.000,8.425 11.950,8.425 11.950,8.125 14.000,8.500 11.950,8.875" fill="#ffffff" /><polygon points="11.600,2.425 9.000,2.425 9.000,2.500 9.000,2.575 12.450,2.575 13.200,1.825 14.000,1.825 12.700,1.525 11.500,1.825 12.200,1.825" fill="#ffffff" /><rect x="29.500" y="1.000" width="0.500" height="12.000" fill="#ffffff" /></svg></div>
+  <div class="txt">
+    <span class="chip" style="--c:#16a34a">остала ознака</span>
+    <h3>Стрелице за смерове кретања</h3>
+    <dl>
+      <dt>Где се примењује</dt><dd>На средини траке на прилазу раскрсници; последња стрелица је једну дужину стрелице испред линије заустављања. У насељу се понавља најмање два пута.</dd>
+      <dt>Чему служи</dt><dd>Показују дозвољене смерове кретања и намену траке. У траци оивиченој пуном линијом смер је обавезан.</dd>
+      <dt>Како да је препознаш</dt><dd>Бела стрелица дуга 5 m у насељу (7,5 и 12 m на путевима): право, лево, десно, право и лево, право и десно, лево и десно (никад три смера).</dd>
+    </dl>
+  </div>
+</article><article class="card" data-g="o">
+  <div class="pic"><svg viewBox="0 0 32 14" role="img" aria-label="Стрелица за скретање саобраћаја"><rect x="0.000" y="0.000" width="32.000" height="14.000" fill="#e7e9ec" /><polygon points="0.000,13.000 16.000,13.000 28.000,10.000 32.000,10.000 32.000,1.000 0.000,1.000" fill="#8e949b" /><polyline points="0.000,13.000 16.000,13.000 28.000,10.000 32.000,10.000" fill="none" stroke="#333" stroke-width="0.08" /><polyline points="0.000,1.000 32.000,1.000" fill="none" stroke="#333" stroke-width="0.08" /><polyline points="0.000,10.000 16.000,10.000" fill="none" stroke="#ffffff" stroke-width="0.12" stroke-dasharray="3 3" /><polyline points="0.000,7.000 32.000,7.000" fill="none" stroke="#ffffff" stroke-width="0.12" /><polygon points="11.069,11.392 8.330,12.487 8.357,12.557 8.385,12.627 11.124,11.531 11.236,11.810 13.000,10.700 10.957,11.113" fill="#ffffff" /><polygon points="23.950,8.425 21.000,8.425 21.000,8.500 21.000,8.575 23.950,8.575 23.950,8.875 26.000,8.500 23.950,8.125" fill="#ffffff00" /></svg></div>
+  <div class="txt">
+    <span class="chip" style="--c:#16a34a">остала ознака</span>
+    <h3>Стрелица за скретање саобраћаја</h3>
+    <dl>
+      <dt>Где се примењује</dt><dd>У саобраћајној траци која се укида, где се број трака у једном смеру смањује.</dd>
+      <dt>Чему служи</dt><dd>Упозорава возача да мора да пређе у суседну траку.</dd>
+      <dt>Како да је препознаш</dt><dd>Коса бела стрелица у траци која се завршава.</dd>
+    </dl>
+  </div>
+</article><article class="card" data-g="o">
+  <div class="pic"><svg viewBox="0 0 32 14" role="img" aria-label="Поље за усмеравање саобраћаја"><rect x="0.000" y="0.000" width="32.000" height="14.000" fill="#e7e9ec" /><rect x="0.000" y="1.000" width="32.000" height="12.000" fill="#8e949b" /><polyline points="0.000,13.000 32.000,13.000" fill="none" stroke="#333" stroke-width="0.08" /><polyline points="0.000,1.000 32.000,1.000" fill="none" stroke="#333" stroke-width="0.08" /><polyline points="0.000,7.000 8.000,7.000" fill="none" stroke="#ffffff" stroke-width="0.15" /><polygon points="8.000,7.000 26.000,5.800 26.000,8.200" fill="none" stroke="#fff" stroke-width="0.18"/><polyline clip-path="url(#cp)" points="10.000,8.400 13.500,5.600" fill="none" stroke="#ffffff" stroke-width="0.2" /><polyline clip-path="url(#cp)" points="11.200,8.400 14.700,5.600" fill="none" stroke="#ffffff" stroke-width="0.2" /><polyline clip-path="url(#cp)" points="12.400,8.400 15.900,5.600" fill="none" stroke="#ffffff" stroke-width="0.2" /><polyline clip-path="url(#cp)" points="13.600,8.400 17.100,5.600" fill="none" stroke="#ffffff" stroke-width="0.2" /><polyline clip-path="url(#cp)" points="14.800,8.400 18.300,5.600" fill="none" stroke="#ffffff" stroke-width="0.2" /><polyline clip-path="url(#cp)" points="16.000,8.400 19.500,5.600" fill="none" stroke="#ffffff" stroke-width="0.2" /><polyline clip-path="url(#cp)" points="17.200,8.400 20.700,5.600" fill="none" stroke="#ffffff" stroke-width="0.2" /><polyline clip-path="url(#cp)" points="18.400,8.400 21.900,5.600" fill="none" stroke="#ffffff" stroke-width="0.2" /><polyline clip-path="url(#cp)" points="19.600,8.400 23.100,5.600" fill="none" stroke="#ffffff" stroke-width="0.2" /><polyline clip-path="url(#cp)" points="20.800,8.400 24.300,5.600" fill="none" stroke="#ffffff" stroke-width="0.2" /><polyline clip-path="url(#cp)" points="22.000,8.400 25.500,5.600" fill="none" stroke="#ffffff" stroke-width="0.2" /><polyline clip-path="url(#cp)" points="23.200,8.400 26.700,5.600" fill="none" stroke="#ffffff" stroke-width="0.2" /><defs><clipPath id="cp"><polygon points="8.000,7.000 26.000,5.800 26.000,8.200" fill="#000" /></clipPath></defs><rect x="26.000" y="5.600" width="6.000" height="2.800" fill="#cfd3c4" stroke="#333" stroke-width="0.08"/></svg></div>
+  <div class="txt">
+    <span class="chip" style="--c:#16a34a">остала ознака</span>
+    <h3>Поље за усмеравање саобраћаја</h3>
+    <dl>
+      <dt>Где се примењује</dt><dd>Испред разделних острва, где се траке отварају или затварају, на изливању са аутопута; као острво обележено само бојом.</dd>
+      <dt>Чему служи</dt><dd>Обележава површину коловоза која није за кретање возила („сенка“ испред острва).</dd>
+      <dt>Како да је препознаш</dt><dd>Површина оивичена линијом и попуњена косим линијама под 30° (или потпуно обојена).</dd>
+    </dl>
+  </div>
+</article><article class="card" data-g="o">
+  <div class="pic"><svg viewBox="0 0 32 14" role="img" aria-label="Линија усмеравања"><rect x="0.000" y="0.000" width="32.000" height="14.000" fill="#e7e9ec" /><rect x="0.000" y="1.000" width="32.000" height="12.000" fill="#8e949b" /><polyline points="0.000,13.000 32.000,13.000" fill="none" stroke="#333" stroke-width="0.08" /><polyline points="0.000,1.000 32.000,1.000" fill="none" stroke="#333" stroke-width="0.08" /><polyline points="0.000,7.000 32.000,7.000" fill="none" stroke="#ffffff" stroke-width="0.15" /><polyline points="0.000,10.000 10.000,10.000 22.000,8.400 32.000,8.400" fill="none" stroke="#ffffff" stroke-width="0.2" /><rect x="24.000" y="7.100" width="8.000" height="1.300" fill="#cfd3c4" stroke="#333" stroke-width="0.08"/></svg></div>
+  <div class="txt">
+    <span class="chip" style="--c:#16a34a">остала ознака</span>
+    <h3>Линија усмеравања</h3>
+    <dl>
+      <dt>Где се примењује</dt><dd>Испред сталних препрека на средини или ивици коловоза и где се број трака повећава или смањује.</dd>
+      <dt>Чему служи</dt><dd>Води возила око препреке и мења слободну ширину коловоза.</dd>
+      <dt>Како да је препознаш</dt><dd>Бела коса линија која постепено скреће од једне до друге ширине.</dd>
+    </dl>
+  </div>
+</article><article class="card" data-g="o">
+  <div class="pic"><svg viewBox="0 0 32 14" role="img" aria-label="Натписи на коловозу"><rect x="0.000" y="0.000" width="32.000" height="14.000" fill="#e7e9ec" /><rect x="0.000" y="1.000" width="32.000" height="12.000" fill="#8e949b" /><polyline points="0.000,13.000 32.000,13.000" fill="none" stroke="#333" stroke-width="0.08" /><polyline points="0.000,1.000 32.000,1.000" fill="none" stroke="#333" stroke-width="0.08" /><polyline points="0.000,7.000 32.000,7.000" fill="none" stroke="#ffffff" stroke-width="0.15" /><text transform="translate(15.00,10.00) rotate(90) scale(1.0,1.8)" font-size="1.6" font-weight="800" fill="#ffffff" text-anchor="middle" dominant-baseline="central" font-family="DejaVu Sans,Arial,sans-serif">STOP</text><rect x="20.000" y="7.000" width="0.500" height="6.000" fill="#ffffff" /><text transform="translate(16.00,4.00) rotate(-90) scale(1.0,1.8)" font-size="1.6" font-weight="800" fill="#ffd21f" text-anchor="middle" dominant-baseline="central" font-family="DejaVu Sans,Arial,sans-serif">TAXI</text></svg></div>
+  <div class="txt">
+    <span class="chip" style="--c:#16a34a">остала ознака</span>
+    <h3>Натписи на коловозу</h3>
+    <dl>
+      <dt>Где се примењује</dt><dd>У тракама, на паркиралиштима и површинама посебне намене (STOP, BUS, TAXI, називи места).</dd>
+      <dt>Чему служи</dt><dd>Обавештавају о називима места, бројевима путева, положају објеката и намени површине. STOP појачава значење линије заустављања.</dd>
+      <dt>Како да је препознаш</dt><dd>Издужена слова и бројеви на коловозу; бели, а BUS и TAXI жути.</dd>
+    </dl>
+  </div>
+</article><article class="card" data-g="o">
+  <div class="pic"><svg viewBox="0 0 32 14" role="img" aria-label="Ознака забране заустављања и паркирања"><rect x="0.000" y="0.000" width="32.000" height="14.000" fill="#e7e9ec" /><rect x="0.000" y="2.000" width="32.000" height="10.000" fill="#8e949b" /><polyline points="0.000,12.000 32.000,12.000" fill="none" stroke="#333" stroke-width="0.08" /><polyline points="0.000,2.000 32.000,2.000" fill="none" stroke="#333" stroke-width="0.08" /><polyline points="6.000,11.800 24.000,11.800" fill="none" stroke="#ffd21f" stroke-width="0.18" /><polyline points="8.000,13.600 9.400,12.600" fill="none" stroke="#ffd21f" stroke-width="0.2" /><polyline points="8.000,12.600 9.400,13.600" fill="none" stroke="#ffd21f" stroke-width="0.2" /><polyline points="11.000,13.100 17.000,13.100" fill="none" stroke="#ffd21f" stroke-width="0.2" /><polyline points="18.600,13.600 20.000,12.600" fill="none" stroke="#ffd21f" stroke-width="0.2" /><polyline points="18.600,12.600 20.000,13.600" fill="none" stroke="#ffd21f" stroke-width="0.2" /><polyline points="0.000,7.000 32.000,7.000" fill="none" stroke="#ffffff" stroke-width="0.15" stroke-dasharray="3 3" /></svg></div>
+  <div class="txt">
+    <span class="chip" style="--c:#16a34a">остала ознака</span>
+    <h3>Ознака забране заустављања и паркирања</h3>
+    <dl>
+      <dt>Где се примењује</dt><dd>На краткој дужини уз ивичњак где је иначе паркирање дозвољено: испред продавница, улаза, раскрснице.</dd>
+      <dt>Чему служи</dt><dd>Забрањује заустављање и паркирање без много саобраћајних знакова.</dd>
+      <dt>Како да је препознаш</dt><dd>Жута линија уз ивичњак; на тротоару два „X“ и црта између њих.</dd>
+    </dl>
+  </div>
+</article><article class="card" data-g="o">
+  <div class="pic"><svg viewBox="0 0 32 14" role="img" aria-label="Ознака аутобуског стајалишта"><rect x="0.000" y="0.000" width="32.000" height="14.000" fill="#e7e9ec" /><rect x="0.000" y="1.000" width="32.000" height="12.000" fill="#8e949b" /><polyline points="0.000,13.000 32.000,13.000" fill="none" stroke="#333" stroke-width="0.08" /><polyline points="0.000,1.000 32.000,1.000" fill="none" stroke="#333" stroke-width="0.08" /><polyline points="0.000,7.000 32.000,7.000" fill="none" stroke="#ffffff" stroke-width="0.15" stroke-dasharray="3 3" /><polyline points="4.000,12.700 4.000,10.400 6.000,12.700 7.000,10.400" fill="none" stroke="#ffd21f" stroke-width="0.25" /><text transform="translate(9.50,11.55) rotate(90) scale(1.0,1.4)" font-size="1.5" font-weight="800" fill="#ffd21f" text-anchor="middle" dominant-baseline="central" font-family="DejaVu Sans,Arial,sans-serif">BUS</text><polyline points="12.000,12.700 16.000,10.400" fill="none" stroke="#ffd21f" stroke-width="0.25" /><polyline points="12.000,10.400 16.000,12.700" fill="none" stroke="#ffd21f" stroke-width="0.25" /><text transform="translate(18.50,11.55) rotate(90) scale(1.0,1.4)" font-size="1.5" font-weight="800" fill="#ffd21f" text-anchor="middle" dominant-baseline="central" font-family="DejaVu Sans,Arial,sans-serif">BUS</text><polyline points="21.000,10.400 22.000,12.700 24.000,10.400 24.000,12.700" fill="none" stroke="#ffd21f" stroke-width="0.25" /></svg></div>
+  <div class="txt">
+    <span class="chip" style="--c:#16a34a">остала ознака</span>
+    <h3>Ознака аутобуског стајалишта</h3>
+    <dl>
+      <dt>Где се примењује</dt><dd>На стајалишту на коловозу или у ниши поред коловоза.</dd>
+      <dt>Чему служи</dt><dd>Резервише површину за аутобусе и обележава „фронт“ стајалишта.</dd>
+      <dt>Како да је препознаш</dt><dd>Жуте косе и „X“ ознаке са натписом BUS.</dd>
+    </dl>
+  </div>
+</article><article class="card" data-g="o">
+  <div class="pic"><svg viewBox="0 0 32 14" role="img" aria-label="Места за TAXI возила"><rect x="0.000" y="0.000" width="32.000" height="14.000" fill="#e7e9ec" /><rect x="0.000" y="1.000" width="32.000" height="12.000" fill="#8e949b" /><polyline points="0.000,13.000 32.000,13.000" fill="none" stroke="#333" stroke-width="0.08" /><polyline points="0.000,1.000 32.000,1.000" fill="none" stroke="#333" stroke-width="0.08" /><polyline points="0.000,7.000 32.000,7.000" fill="none" stroke="#ffffff" stroke-width="0.15" stroke-dasharray="3 3" /><polyline points="6.000,10.500 6.000,12.800" fill="none" stroke="#ffd21f" stroke-width="0.12" /><text transform="translate(8.50,11.65) rotate(90) scale(1.0,1.0)" font-size="1.4" font-weight="800" fill="#ffd21f" text-anchor="middle" dominant-baseline="central" font-family="DejaVu Sans,Arial,sans-serif">TAXI</text><polyline points="11.000,10.500 11.000,12.800" fill="none" stroke="#ffd21f" stroke-width="0.12" /><text transform="translate(13.50,11.65) rotate(90) scale(1.0,1.0)" font-size="1.4" font-weight="800" fill="#ffd21f" text-anchor="middle" dominant-baseline="central" font-family="DejaVu Sans,Arial,sans-serif">TAXI</text><polyline points="16.000,10.500 16.000,12.800" fill="none" stroke="#ffd21f" stroke-width="0.12" /><text transform="translate(18.50,11.65) rotate(90) scale(1.0,1.0)" font-size="1.4" font-weight="800" fill="#ffd21f" text-anchor="middle" dominant-baseline="central" font-family="DejaVu Sans,Arial,sans-serif">TAXI</text><polyline points="21.000,10.500 21.000,12.800" fill="none" stroke="#ffd21f" stroke-width="0.12" /><polyline points="6.000,10.500 21.000,10.500" fill="none" stroke="#ffd21f" stroke-width="0.12" stroke-dasharray="1 1" /></svg></div>
+  <div class="txt">
+    <span class="chip" style="--c:#16a34a">остала ознака</span>
+    <h3>Места за TAXI возила</h3>
+    <dl>
+      <dt>Где се примењује</dt><dd>На местима резервисаним за такси возила (групно или појединачно).</dd>
+      <dt>Чему служи</dt><dd>Резервише простор само за такси возила.</dd>
+      <dt>Како да је препознаш</dt><dd>Жуте линије и натпис TAXI.</dd>
+    </dl>
+  </div>
+</article><article class="card" data-g="o">
+  <div class="pic"><svg viewBox="0 0 32 14" role="img" aria-label="Паркинг место за особе са инвалидитетом"><rect x="0.000" y="0.000" width="32.000" height="14.000" fill="#e7e9ec" /><rect x="0.000" y="5.000" width="32.000" height="9.000" fill="#8e949b" /><polyline points="8.000,10.000 8.000,5.000" fill="none" stroke="#ffd21f" stroke-width="0.12" /><polyline points="11.500,10.000 11.500,5.000" fill="none" stroke="#ffd21f" stroke-width="0.12" /><polyline points="13.000,10.000 13.000,5.000" fill="none" stroke="#ffd21f" stroke-width="0.12" /><polyline points="16.500,10.000 16.500,5.000" fill="none" stroke="#ffd21f" stroke-width="0.12" /><polyline points="8.000,5.000 16.500,5.000" fill="none" stroke="#ffd21f" stroke-width="0.12" /><polyline points="11.500,10.000 13.000,9.400" fill="none" stroke="#ffd21f" stroke-width="0.1" /><polyline points="11.500,9.250 13.000,8.650" fill="none" stroke="#ffd21f" stroke-width="0.1" /><polyline points="11.500,8.500 13.000,7.900" fill="none" stroke="#ffd21f" stroke-width="0.1" /><polyline points="11.500,7.750 13.000,7.150" fill="none" stroke="#ffd21f" stroke-width="0.1" /><polyline points="11.500,7.000 13.000,6.400" fill="none" stroke="#ffd21f" stroke-width="0.1" /><polyline points="11.500,6.250 13.000,5.650" fill="none" stroke="#ffd21f" stroke-width="0.1" /><polyline points="3.000,10.000 3.000,5.000" fill="none" stroke="#ffffff" stroke-width="0.1" /><polyline points="5.500,10.000 5.500,5.000" fill="none" stroke="#ffffff" stroke-width="0.1" /><polyline points="19.000,10.000 19.000,5.000" fill="none" stroke="#ffffff" stroke-width="0.1" /><polyline points="21.500,10.000 21.500,5.000" fill="none" stroke="#ffffff" stroke-width="0.1" /><polyline points="24.000,10.000 24.000,5.000" fill="none" stroke="#ffffff" stroke-width="0.1" /><g transform="translate(9.75,7.5) rotate(-90)"><rect x="-2.2" y="-0.9" width="4.4" height="1.8" rx="0.45" fill="#3b6fb6"/><rect x="0.3" y="-0.75" width="1.1" height="1.5" rx="0.2" fill="#cfe0f5"/></g></svg></div>
+  <div class="txt">
+    <span class="chip" style="--c:#16a34a">остала ознака</span>
+    <h3>Паркинг место за особе са инвалидитетом</h3>
+    <dl>
+      <dt>Где се примењује</dt><dd>На паркиралиштима и уз улице, најближе улазу у објекат.</dd>
+      <dt>Чему служи</dt><dd>Резервише шире место за возило особе са инвалидитетом (поље поред места служи за излазак из возила).</dd>
+      <dt>Како да је препознаш</dt><dd>Жуте линије и косо шрафирано поље уз место.</dd>
+    </dl>
+  </div>
+</article><article class="card" data-g="o">
+  <div class="pic"><svg viewBox="0 0 32 14" role="img" aria-label="Стрелица за паркиралишта и гараже"><rect x="0.000" y="0.000" width="32.000" height="14.000" fill="#e7e9ec" /><rect x="0.000" y="2.000" width="32.000" height="10.000" fill="#8e949b" /><polyline points="0.000,7.000 32.000,7.000" fill="none" stroke="#ffffff" stroke-width="0.1" stroke-dasharray="1 1" /><polygon points="8.000,9.600 10.000,9.600 10.000,10.000 11.000,9.300 10.000,8.600 10.000,9.000 8.000,9.000" fill="#ffffff" /><polygon points="24.000,4.400 22.000,4.400 22.000,4.000 21.000,4.700 22.000,5.400 22.000,5.000 24.000,5.000" fill="#ffffff" /></svg></div>
+  <div class="txt">
+    <span class="chip" style="--c:#16a34a">остала ознака</span>
+    <h3>Стрелица за паркиралишта и гараже</h3>
+    <dl>
+      <dt>Где се примењује</dt><dd>На пролазима паркиралишта и у гаражама.</dd>
+      <dt>Чему служи</dt><dd>Показује смер кретања возила кроз паркиралиште.</dd>
+      <dt>Како да је препознаш</dt><dd>Мала стрелица, дуга око 1,6 m.</dd>
+    </dl>
+  </div>
+</article><article class="card" data-g="o">
+  <div class="pic"><svg viewBox="0 0 32 14" role="img" aria-label="Места за паркирање"><rect x="0.000" y="0.000" width="32.000" height="14.000" fill="#e7e9ec" /><rect x="0.000" y="7.000" width="32.000" height="7.000" fill="#8e949b" /><rect x="2.000" y="2.000" width="28.000" height="5.000" fill="#8e949b" /><polyline points="0.000,7.000 2.000,7.000" fill="none" stroke="#333" stroke-width="0.08" /><polyline points="30.000,7.000 32.000,7.000" fill="none" stroke="#333" stroke-width="0.08" /><polyline points="2.000,2.000 30.000,2.000" fill="none" stroke="#333" stroke-width="0.08" /><polyline points="3.500,7.000 3.500,2.000" fill="none" stroke="#ffffff" stroke-width="0.1" /><polyline points="6.000,7.000 6.000,2.000" fill="none" stroke="#ffffff" stroke-width="0.1" /><polyline points="8.500,7.000 8.500,2.000" fill="none" stroke="#ffffff" stroke-width="0.1" /><polyline points="11.000,7.000 11.000,2.000" fill="none" stroke="#ffffff" stroke-width="0.1" /><polyline points="13.500,7.000 13.500,2.000" fill="none" stroke="#ffffff" stroke-width="0.1" /><polyline points="16.000,7.000 16.000,2.000" fill="none" stroke="#ffffff" stroke-width="0.1" /><polyline points="18.500,7.000 18.500,2.000" fill="none" stroke="#ffffff" stroke-width="0.1" /><polyline points="21.000,7.000 21.000,2.000" fill="none" stroke="#ffffff" stroke-width="0.1" /><polyline points="23.500,7.000 23.500,2.000" fill="none" stroke="#ffffff" stroke-width="0.1" /><polyline points="26.000,7.000 26.000,2.000" fill="none" stroke="#ffffff" stroke-width="0.1" /><polyline points="28.500,7.000 28.500,2.000" fill="none" stroke="#ffffff" stroke-width="0.1" /><polyline points="0.000,10.500 32.000,10.500" fill="none" stroke="#ffffff" stroke-width="0.15" stroke-dasharray="3 3" /><g transform="translate(6.0,4.5) rotate(-90)"><rect x="-2.2" y="-0.9" width="4.4" height="1.8" rx="0.45" fill="#3b6fb6"/><rect x="0.3" y="-0.75" width="1.1" height="1.5" rx="0.2" fill="#cfe0f5"/></g><g transform="translate(13.5,4.5) rotate(-90)"><rect x="-2.2" y="-0.9" width="4.4" height="1.8" rx="0.45" fill="#3b6fb6"/><rect x="0.3" y="-0.75" width="1.1" height="1.5" rx="0.2" fill="#cfe0f5"/></g></svg></div>
+  <div class="txt">
+    <span class="chip" style="--c:#16a34a">остала ознака</span>
+    <h3>Места за паркирање</h3>
+    <dl>
+      <dt>Где се примењује</dt><dd>На паркиралиштима и уз коловоз: подужно, управно или косо паркирање.</dd>
+      <dt>Чему служи</dt><dd>Обележава место за једно возило, да се простор најбоље искористи.</dd>
+      <dt>Како да је препознаш</dt><dd>Беле линије 0,10 m, отворене са стране са које возило улази; уз ивичњак нема линије.</dd>
+    </dl>
+  </div>
+</article>
+</section>
+</main>
+<footer>Извор: Здравковић и сар., „Хоризонтална сигнализација“ (уџбеник); Правилник о саобраћајној сигнализацији.</footer>
+<script>
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('on',x===b));
+ const f=b.dataset.f; document.querySelectorAll('.card').forEach(c=>c.style.display=(f==='all'||c.dataset.g===f)?'':'none');
+}));
+</script>
+</body></html>
