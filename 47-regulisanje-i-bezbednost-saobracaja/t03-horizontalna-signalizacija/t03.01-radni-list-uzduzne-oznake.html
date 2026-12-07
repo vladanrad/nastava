@@ -18,10 +18,13 @@ ol.how li{margin:3px 0}
 .sit li{margin:6px 0;font-size:16px}
 .mat{display:inline-block;margin-top:6px;font-weight:700;color:#2563eb}
 .hide{display:none} .me{font-size:15px;color:#5b6474}
-.tab{position:fixed;top:50%;transform:translateY(-50%);z-index:1000;border:0;background:#2563eb;color:#fff;font-size:22px;font-weight:800;
-  padding:16px 8px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;gap:6px}
-.tab small{font-size:10px;font-weight:700;writing-mode:vertical-rl;letter-spacing:.06em}
-#openMat{right:0;border-radius:12px 0 0 12px} #closeMat{left:0;border-radius:0 12px 12px 0;z-index:1001;background:#14213d;display:none}
+.tab{position:fixed;top:50%;transform:translateY(-50%);z-index:1000;width:46px;height:104px;border:1px solid #cfd6e2;background:rgba(255,255,255,.96);
+  color:#1d4ed8;cursor:pointer;box-shadow:0 4px 16px rgba(20,33,61,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:0;
+  -webkit-tap-highlight-color:transparent;transition:background .15s,width .15s}
+.tab svg{display:block} .tab:active{background:#e8efff}
+#openMat{right:0;border-right:0;border-radius:14px 0 0 14px}
+#closeMat{left:0;border-left:0;border-radius:0 14px 14px 0;z-index:1001;display:none;color:#14213d}
+@media (hover:hover){ .tab:hover{width:52px;background:#fff} }
 #matPanel{position:fixed;inset:0;z-index:999;background:#f6f7f9;transform:translateX(100%);transition:transform .35s ease;visibility:hidden}
 #matPanel.open{transform:translateX(0);visibility:visible}
 #matPanel iframe{border:0;width:100%;height:100%;display:block}
@@ -39,15 +42,15 @@ body.mat-open{overflow:hidden}
 <li>За сваки ред (1–10) у <b>левом делу</b> напиши: <b>назив ознаке</b>, <b>шифру по Правилнику</b>, <b>чему служи</b> и <b>где се примењује</b> – својим речима, по једна реченица.</li>
 <li>У <b>десном делу</b> руком скицирај ознаку (поглед одозго, део коловоза са линијом).</li>
 <li><span class="task t-n">дат назив</span> – скицу правиш сам. <span class="task t-s">дата скица</span> – назив ознаке пронађи сам.</li>
-<li>Све податке тражи у <b>материјалу за учење</b>: додирни стрелицу <b>◀</b> на десној ивици екрана. Назад на радни лист се враћаш стрелицом <b>▶</b> на левој ивици.</li>
+<li>Све податке тражи у <b>материјалу за учење</b>: додирни дугме са књигом на десној ивици екрана. Назад на радни лист се враћаш дугметом на левој ивици.</li>
 </ol></section>
 <section class="box"><h2>Део А – ознаке</h2><div id="rows"></div></section>
 <section class="box"><h2>Део Б – која ознака иде овде?</h2>
 <p>У свесци за сваку ситуацију напиши назив уздужне ознаке и једном реченицом зашто баш она.</p><ol class="sit" id="sits"></ol></section>
 </div>
 </main>
-<button class="tab" id="openMat" aria-label="Отвори материјал за учење">◀<small>МАТЕРИЈАЛ</small></button>
-<button class="tab" id="closeMat" aria-label="Назад на радни лист">▶<small>РАДНИ ЛИСТ</small></button>
+<button class="tab" id="openMat" aria-label="Отвори материјал за учење" title="Материјал за учење"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2.5"/><path d="M6 21h13"/></svg></button>
+<button class="tab" id="closeMat" aria-label="Назад на радни лист" title="Назад на радни лист"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></button>
 <div id="matPanel" aria-hidden="true"><iframe title="Материјал за учење" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;sr-Cyrl&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
 &lt;title&gt;T03.01 Ознаке на коловозу – материјал за учење&lt;/title&gt;
