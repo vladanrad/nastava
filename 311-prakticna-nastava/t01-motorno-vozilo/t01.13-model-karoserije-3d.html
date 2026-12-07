@@ -34,6 +34,7 @@ button.on{background:#1f3b57;color:#fff}
   <div class="row">
     <button id="bEx">Растави</button>
     <button id="bNum" class="on">Бројеви</button>
+    <button id="bCol">Боје делова</button>
     <button id="bHome">Почетни поглед</button>
   </div>
   <div class="info" id="info"><span class="small">Додирни део модела да видиш његов број и назив. Л – лева страна, Д – десна страна.</span></div>
@@ -96,13 +97,15 @@ for (const p of PARTS) {
   scene.add(grp); groups.push(grp);
 }
 let exT = 0, exGoal = 0, showNum = true, showCol = false, sel = null;
+const PAL = [0xe6194b,0x3cb44b,0xffe119,0x4363d8,0xf58231,0x911eb4,0x42d4f4,0xf032e6,0xbfef45,0xfabed4,0x469990,0xdcbeff,0x9a6324,0x800000,0xaaffc3,0x808000];
 function applyColors(){
   for (const g of groups) {
-    const base = showCol ? (g.userData.kind === 'Z' ? WELD : BOLT) : KRAFT;
-    g.userData.mat.color.setHex(g === sel ? 0xff7a00 : base);
+    const base = showCol ? PAL[(g.userData.num - 1) % PAL.length] : KRAFT;
+    g.userData.mat.color.setHex(base); g.userData.mat.emissive.setHex(g === sel ? 0x553300 : 0x000000);
   }
 }
-const bEx = document.getElementById('bEx'), bNum = document.getElementById('bNum');
+const bEx = document.getElementById('bEx'), bNum = document.getElementById('bNum'), bCol = document.getElementById('bCol');
+bCol.onclick = () => { showCol = !showCol; bCol.classList.toggle('on', showCol); applyColors(); };
 bEx.onclick = () => { exGoal = exGoal ? 0 : 1; bEx.textContent = exGoal ? 'Склопи' : 'Растави'; bEx.classList.toggle('on', !!exGoal); };
 bNum.onclick = () => { showNum = !showNum; bNum.classList.toggle('on', showNum); groups.forEach(g => g.userData.lbl.visible = showNum); };
 function homeView(){ const f = Math.max(0.8, 1.0 / camera.aspect); controls.target.set(0,22,0);
