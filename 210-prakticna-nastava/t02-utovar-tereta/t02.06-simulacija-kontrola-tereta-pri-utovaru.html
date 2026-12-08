@@ -89,7 +89,24 @@ details.tl[open] summary:after{content:"▲"}
 .small{font-size:12.5px;color:var(--muted)}
 .link{background:none;border:none;color:var(--muted);text-decoration:underline;font-size:13px;padding:6px;min-height:36px}
 .hidden{display:none!important}
-footer{font-size:12px;color:var(--muted);text-align:center;padding:4px 0 18px}
+footer{font-size:12px;color:var(--muted);text-align:center;padding:4px 40px 18px 0}
+.wrap{padding-right:42px}
+/* товарни лист – бочни панел */
+#tlPanel{position:fixed;top:0;right:0;bottom:0;width:min(92vw,440px);z-index:50;background:#fff;transform:translateX(100%);transition:transform .3s ease;color:#1B1F27}
+#tlPanel.open{transform:translateX(0);box-shadow:-6px 0 24px rgba(0,0,0,.25)}
+#tlPanel .inner{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 12px 24px}
+#tlPanel .ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+#tlPanel .ph b{font-size:18px;color:var(--navy)}
+#tlTab{position:absolute;left:-38px;top:50%;transform:translateY(-50%);width:38px;min-height:128px;border:0;border-radius:12px 0 0 12px;background:var(--navy);color:#fff;font-weight:800;font-size:14px;writing-mode:vertical-rl;text-orientation:mixed;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 0;box-shadow:-3px 0 10px rgba(0,0,0,.2)}
+#tlTab .ar{writing-mode:horizontal-tb;font-size:16px}
+#tlShade{position:fixed;inset:0;background:rgba(15,20,35,.25);z-index:45;display:none}
+#tlShade.open{display:block}
+/* 3D */
+.v3d{position:relative;border-radius:12px;border:1px solid var(--line);overflow:hidden;background:#F2F4F8;touch-action:none}
+.v3d canvas{display:block;width:100%!important;touch-action:none}
+.ctl{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:6px}
+.ctl button{min-height:44px;border-radius:10px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-weight:800;font-size:15px;padding:2px}
+.ctl button.ax{background:var(--navy);color:#fff}
 </style>
 </head>
 <body>
@@ -104,6 +121,8 @@ var DMG = ["",
  "Кутија пробијена виљушком","Попустила трака, отворен пакет","Роба клизи, није фиксирана","Роба ван ивице палете","Оштећена осетљива роба"];
 var RED_TYPES = {4:1,5:1,8:1,9:1,10:1};
 var SIDES = {front:"Напред",left:"Лево",back:"Назад",right:"Десно",top:"Одозго"};
+/* сличице оштећења – исте као на постеру (T02.06 Постер) */
+window.ICON_SVG = ["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 70\" width=\"400\" height=\"280\"> <rect x=\"18\" y=\"10\" width=\"64\" height=\"48\" fill=\"#E9D3AC\" stroke=\"#1F2A44\" stroke-width=\"2.5\"/> <path d=\"M18 22l64-8M18 36l64-8M18 50l64-8\" stroke=\"#7FB2D9\" stroke-width=\"2\"/> <path d=\"M44 14l6 9-7 6 8 8-6 7 7 9\" stroke=\"#B03A2E\" stroke-width=\"3\" fill=\"none\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/> </svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 70\" width=\"400\" height=\"280\"> <path d=\"M18 20h20l12 12 12-12h20v40H18z\" fill=\"#E9D3AC\" stroke=\"#1F2A44\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/> <path d=\"M50 4v14M44 12l6 7 6-7\" stroke=\"#B03A2E\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/> </svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 70\" width=\"400\" height=\"280\"> <rect x=\"18\" y=\"14\" width=\"64\" height=\"46\" fill=\"#E9D3AC\" stroke=\"#1F2A44\" stroke-width=\"2.5\"/> <path d=\"M20 58c8-10 16-4 24-9s14 4 22-2 10 2 14 0v11H20z\" fill=\"#9BB9D6\" opacity=\".8\"/> <path d=\"M36 6c-4 6-6 9-6 12a6 6 0 0 0 12 0c0-3-2-6-6-12z\" fill=\"#2B5C8A\"/> <path d=\"M62 4c-4 6-6 9-6 12a6 6 0 0 0 12 0c0-3-2-6-6-12z\" fill=\"#2B5C8A\"/> </svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 70\" width=\"400\" height=\"280\"> <rect x=\"8\" y=\"22\" width=\"84\" height=\"9\" fill=\"#B9864B\" stroke=\"#1F2A44\" stroke-width=\"2.5\"/> <rect x=\"10\" y=\"31\" width=\"14\" height=\"12\" fill=\"#B9864B\" stroke=\"#1F2A44\" stroke-width=\"2.5\"/> <rect x=\"43\" y=\"31\" width=\"14\" height=\"12\" fill=\"#B9864B\" stroke=\"#1F2A44\" stroke-width=\"2.5\"/> <rect x=\"76\" y=\"31\" width=\"14\" height=\"12\" fill=\"#B9864B\" stroke=\"#1F2A44\" stroke-width=\"2.5\"/> <rect x=\"8\" y=\"43\" width=\"84\" height=\"7\" fill=\"#B9864B\" stroke=\"#1F2A44\" stroke-width=\"2.5\"/> <path d=\"M30 18l4 7-4 4 5 6-3 4 4 7\" stroke=\"#B03A2E\" stroke-width=\"3.2\" fill=\"none\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/> </svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 70\" width=\"400\" height=\"280\"> <rect x=\"30\" y=\"12\" width=\"40\" height=\"44\" rx=\"4\" fill=\"#DCE4EE\" stroke=\"#1F2A44\" stroke-width=\"2.5\"/> <rect x=\"40\" y=\"5\" width=\"20\" height=\"8\" rx=\"2\" fill=\"#1F2A44\"/> <path d=\"M66 22c6 2 8 8 4 14\" stroke=\"#B03A2E\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/> <ellipse cx=\"62\" cy=\"62\" rx=\"30\" ry=\"5\" fill=\"#9BB9D6\"/> <path d=\"M72 40c-2 4-3 6-3 8a3 3 0 0 0 6 0c0-2-1-4-3-8z\" fill=\"#2B5C8A\"/> </svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 70\" width=\"400\" height=\"280\"> <rect x=\"40\" y=\"10\" width=\"52\" height=\"48\" fill=\"#E9D3AC\" stroke=\"#1F2A44\" stroke-width=\"2.5\"/> <rect x=\"4\" y=\"24\" width=\"46\" height=\"6\" fill=\"#8A95A8\" stroke=\"#1F2A44\" stroke-width=\"2\"/> <rect x=\"4\" y=\"42\" width=\"46\" height=\"6\" fill=\"#8A95A8\" stroke=\"#1F2A44\" stroke-width=\"2\"/> <path d=\"M50 21l6 6-6 6M50 39l6 6-6 6\" stroke=\"#B03A2E\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/> </svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 70\" width=\"400\" height=\"280\"> <rect x=\"22\" y=\"24\" width=\"56\" height=\"38\" fill=\"#E9D3AC\" stroke=\"#1F2A44\" stroke-width=\"2.5\"/> <path d=\"M22 24l-12-12M78 24l12-10\" stroke=\"#1F2A44\" stroke-width=\"2.5\" stroke-linecap=\"round\"/> <path d=\"M22 24h24M78 24H56\" stroke=\"#1F2A44\" stroke-width=\"2.5\"/> <path d=\"M44 24v38\" stroke=\"#2B5C8A\" stroke-width=\"4\"/> <path d=\"M56 24v14M56 46v16\" stroke=\"#2B5C8A\" stroke-width=\"4\"/> <path d=\"M51 40l10 4\" stroke=\"#B03A2E\" stroke-width=\"3\" stroke-linecap=\"round\"/> </svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 70\" width=\"400\" height=\"280\"> <rect x=\"16\" y=\"52\" width=\"58\" height=\"8\" fill=\"#B9864B\" stroke=\"#1F2A44\" stroke-width=\"2.5\"/> <rect x=\"20\" y=\"36\" width=\"44\" height=\"16\" fill=\"#E9D3AC\" stroke=\"#1F2A44\" stroke-width=\"2.5\"/> <rect x=\"28\" y=\"20\" width=\"44\" height=\"16\" fill=\"#E9D3AC\" stroke=\"#1F2A44\" stroke-width=\"2.5\"/> <rect x=\"36\" y=\"4\" width=\"44\" height=\"16\" fill=\"#E9D3AC\" stroke=\"#1F2A44\" stroke-width=\"2.5\"/> <path d=\"M82 12h12M88 6l6 6-6 6\" stroke=\"#B03A2E\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/> </svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 70\" width=\"400\" height=\"280\"> <rect x=\"12\" y=\"50\" width=\"56\" height=\"9\" fill=\"#B9864B\" stroke=\"#1F2A44\" stroke-width=\"2.5\"/> <rect x=\"14\" y=\"26\" width=\"26\" height=\"24\" fill=\"#E9D3AC\" stroke=\"#1F2A44\" stroke-width=\"2.5\"/> <rect x=\"52\" y=\"26\" width=\"38\" height=\"24\" fill=\"#E9D3AC\" stroke=\"#1F2A44\" stroke-width=\"2.5\"/> <path d=\"M68 8v56\" stroke=\"#B03A2E\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/> <text x=\"64\" y=\"16\" text-anchor=\"end\" font-size=\"10\" font-weight=\"700\" fill=\"#B03A2E\" font-family=\"Arial\">ивица</text> </svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 70\" width=\"400\" height=\"280\"> <path d=\"M36 6h28l-2 20c-1 8-6 12-12 12s-11-4-12-12z\" fill=\"#DCE4EE\" stroke=\"#1F2A44\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/> <path d=\"M50 38v16M38 58h24\" stroke=\"#1F2A44\" stroke-width=\"2.5\" stroke-linecap=\"round\"/> <path d=\"M52 7l-5 9 5 4-4 9\" stroke=\"#B03A2E\" stroke-width=\"3\" fill=\"none\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/> </svg>"];
 
 function S(o){return o;}
 var SCEN = [
@@ -270,7 +289,8 @@ function save(){try{localStorage.setItem("t0206",JSON.stringify({codes:st.codes}
 function load(){try{var j=JSON.parse(localStorage.getItem("t0206")||"{}");if(j.codes)st.codes=j.codes;}catch(e){}}
 load();
 var app=document.getElementById("app");
-function h(html){app.innerHTML=html;window.scrollTo(0,0);}
+var lastKey="";
+function h(html){var k=st.mode+"|"+(st.s?st.s.id:"")+"|"+st.mission;app.innerHTML=html;if(k!==lastKey){window.scrollTo(0,0);lastKey=k;}mount3d();}
 
 /* ---------- Почетни екран ---------- */
 function home(){
@@ -284,39 +304,59 @@ function home(){
  o+='</div><p class="muted">У провери симулација не проверава одговоре. Одговоре пишеш у свеску и на обрасцу записника.</p></div>';
  h(o);}
 
-function startS(i){st.mode="s";st.s=SCEN[i-1];st.mission=1;st.pal=0;st.view="front";st.ans={};render();}
-function startV(v){st.mode="v";st.s=VAR[v];st.pal=0;st.view="front";render();}
+function startS(i){st.mode="s";st.s=SCEN[i-1];st.mission=1;st.pal=0;st.view="3d";st.ans={};st.tlOpen=false;render();}
+function startV(v){st.mode="v";st.s=VAR[v];st.pal=0;st.view="3d";st.tlOpen=false;render();}
 
 /* ---------- Заједнички делови ---------- */
-function tlHtml(s,open){
- var o='<details class="tl"'+(open?' open':'')+'><summary>Товарни лист</summary><div class="tlb"><div class="meta">';
+function tlHtml(s){
+ var op=st.tlOpen?' open':'';
+ var o='<div id="tlShade" class="'+op+'" onclick="tlToggle(false)"></div><aside id="tlPanel" class="'+op+'" aria-label="Товарни лист"><button id="tlTab" onclick="tlToggle()" aria-label="Товарни лист"><span class="ar">'+(st.tlOpen?'›':'‹')+'</span>Товарни лист</button><div class="inner"><div class="ph"><b>Товарни лист</b><button class="btn sec" style="min-height:40px;padding:6px 12px" onclick="tlToggle(false)">Затвори ›</button></div><div class="tlb" style="padding:0"><div class="meta">';
  o+='<b>Датум и време:</b><span>'+s.date+' у '+s.time+'</span><b>Место утовара:</b><span>'+esc(s.place)+'</span><b>Пошиљалац:</b><span>'+esc(s.shipper)+'</span><b>Превозник:</b><span>'+esc(s.carrier)+'</span><b>Возило:</b><span>'+s.reg+'</span>';
  if(s.temp)o+='<b>Температура:</b><span>'+s.temp.txt+'</span>';
  o+='</div><div class="scroll"><table class="tbl"><tr><th>Палета</th><th>Роба</th><th>Шифра</th><th>Колета</th><th>LOT</th></tr>';
  s.pallets.forEach(function(p){o+='<tr><td>'+p.n+'</td><td>'+esc(s.art)+'</td><td>'+s.sifra+'</td><td>'+tlQty(s)+'</td><td>'+s.lot+'</td></tr>';});
- o+='</table></div><p class="small">Укупно палета: '+s.pallets.length+' · укупно колета: '+(tlQty(s)*s.pallets.length)+'</p></div></details>';
+ o+='</table></div><p class="small">Укупно палета: '+s.pallets.length+' · укупно колета: '+(tlQty(s)*s.pallets.length)+'</p></div></div></aside>';
  return o;}
 
+function tlToggle(v){st.tlOpen=(v===undefined)?!st.tlOpen:v;var a=document.getElementById("tlPanel"),b=document.getElementById("tlShade"),t=document.querySelector("#tlTab .ar");if(a){a.classList.toggle("open",st.tlOpen);b.classList.toggle("open",st.tlOpen);t.textContent=st.tlOpen?"›":"‹";}}
 function viewer(s){
  var p=s.pallets[st.pal];
  var o='<div class="card"><div class="chips">';
  s.pallets.forEach(function(q,i){o+='<button class="chip'+(i===st.pal?' sel':'')+'" onclick="setPal('+i+')">П'+q.n+'</button>';});
- o+='</div><div class="views">';
+ var has3d=!!(window.P3D&&window.P3D.ok);
+ if(has3d&&st.view!=="label")st.view="3d";
+ if(!has3d&&st.view==="3d")st.view="front";
+ if(has3d){o+='</div><div class="views" style="grid-template-columns:1fr 1fr"><button class="'+(st.view==="3d"?'sel':'')+'" onclick="setView(\'3d\')">3D палета</button><button class="'+(st.view==="label"?'sel':'')+'" onclick="setView(\'label\')">Етикета</button></div>';}
+ else{o+='</div><div class="views">';
  Object.keys(SIDES).forEach(function(k){o+='<button class="'+(st.view===k?'sel':'')+'" onclick="setView(\''+k+'\')">'+SIDES[k]+'</button>';});
- o+='<button class="'+(st.view==="label"?'sel':'')+'" onclick="setView(\'label\')">Етикета</button></div>';
+ o+='<button class="'+(st.view==="label"?'sel':'')+'" onclick="setView(\'label\')">Етикета</button></div>';}
  if(st.view==="label"){var L=lab(s,p);
   o+='<div class="label"><div class="row"><b>Палета бр.</b><span>'+p.n+'</span></div><div class="row"><b>Роба</b><span>'+esc(L.art)+'</span></div><div class="row"><b>Шифра артикла</b><span>'+L.sifra+'</span></div><div class="row"><b>Колета</b><span>'+L.qty+'</span></div><div class="row"><b>LOT</b><span>'+L.lot+'</span></div>';
   if(L.rok)o+='<div class="row"><b>Рок трајања</b><span>'+L.rok+'</span></div>';
   o+='</div>';
   if(s.temp)o+='<div class="note">Термометар у роби показује: <b>'+(L.temp>0?'+':'')+String(L.temp).replace("-","−")+' °C</b></div>';
+ } else if(st.view==="3d"){
+  o+='<div class="v3d" id="v3d"></div><div class="ctl"><button class="ax" onclick="P3D.rot(\'x\')">↻ X</button><button class="ax" onclick="P3D.rot(\'y\')">↻ Y</button><button class="ax" onclick="P3D.rot(\'z\')">↻ Z</button><button onclick="P3D.reset()">Почетно</button><button onclick="P3D.zoom(1)">＋</button><button onclick="P3D.zoom(-1)">－</button><button style="grid-column:span 2" onclick="P3D.view(\'top\')">Поглед одозго</button></div>';
+  o+='<p class="small" style="margin:6px 0 0">Превуци прстом да окренеш палету. Дугмад ↻ X, ↻ Y, ↻ Z окрећу палету око осе. Додирни кутију да је погледаш изблиза.</p><div id="tapnote"></div>';
  } else {
   o+='<div class="stage">'+(st.view==="top"?drawTop(s,p):drawSide(s,p,st.view))+'</div>';
   var notes=sideDmg(p,st.view).filter(function(d){return d.goods;});
   if(notes.length)o+='<div class="note">Погледао си кроз оштећење: '+(notes[0].goods==="ok"?'роба унутра је читава.':'<b>роба унутра је оштећена.</b>')+'</div>';
  }
- o+='<p class="small">Палета П'+p.n+' · '+(SIDES[st.view]||'етикета')+'</p></div>';
+ o+='<p class="small">Палета П'+p.n+' · '+(st.view==="3d"?'3D':(SIDES[st.view]||'етикета'))+'</p></div>';
  return o;}
 function setPal(i){st.pal=i;keep();render();}
+function mount3d(){var el=document.getElementById("v3d");if(el&&window.P3D&&P3D.ok){P3D.mount(el,st.s,st.s.pallets[st.pal],tapNote);}}
+function tapNote(info){var e=document.getElementById("tapnote");if(!e)return;
+ if(!info){e.innerHTML="";return;}
+ if(info.label){setView("label");return;}
+ var t="";
+ if(info.goods==="ok")t="Погледао си кроз оштећење: роба унутра је читава.";
+ else if(info.goods==="bad")t="Погледао си кроз оштећење: <b>роба унутра је оштећена.</b>";
+ else if(info.dmg)t="Овде видиш оштећење. Упореди га са сличицама на постеру.";
+ else t="Ова кутија је исправна.";
+ e.innerHTML='<div class="note">'+t+'</div>';}
+window.onP3D=function(){if(st.mode){keep();render();}};
 function setView(v){st.view=v;keep();render();}
 /* памћење уноса пре поновног цртања */
 function keep(){var f=document.querySelectorAll("[data-k]");for(var i=0;i<f.length;i++){var e=f[i];st.ans[e.getAttribute("data-k")]=(e.type==="checkbox")?e.checked:e.value;}}
@@ -330,7 +370,7 @@ function render(){
  var s=st.s;
  if(st.mode==="v")return renderV();
  var o='<header><h1>Сценарио '+s.id+' · Мисија '+st.mission+': '+MT[st.mission]+'</h1><p>'+esc(s.shipper)+' · '+s.date+'</p>'+prog()+'</header>';
- o+=tlHtml(s,st.mission<=2);
+ o+=tlHtml(s);
  o+=viewer(s);
  o+='<div class="card mission" id="mis">'+missionHtml()+'</div>';
  o+='<div style="text-align:center"><button class="link" onclick="home()">Почетни екран</button> <button class="link" onclick="tSkip()">Помоћ наставника</button></div>';
@@ -342,7 +382,7 @@ function missionHtml(){
  var s=st.s,m=st.mission,o='<h2><span class="n">'+m+'</span>'+MT[m]+'</h2>';
  if(st.codes[s.id]&&st.codes[s.id][m]){return o+doneHtml();}
  if(m===1){
-  o+='<p>Изброј колете на свакој палети. Погледај палету са стране (број слојева) и одозго (колико колета има у слоју и да ли неко место фали).</p>';
+  o+='<p>Изброј колете на свакој палети. Окрени палету: изброј слојеве са стране, а одозго погледај колико колета има у слоју и да ли неко место фали. Оштећена кутија се броји као колето; оштећења бележиш у мисији 3.</p>';
   s.pallets.forEach(function(p){o+='<div class="row-in"><span class="pn">П'+p.n+'</span><input type="number" inputmode="numeric" data-k="c'+p.n+'" value="'+esc(val("c"+p.n))+'" placeholder="колета"><span class="tlq">ТЛ: '+tlQty(s)+'</span></div>';});
   o+='<h3>Које палете немају број колета као у товарном листу?</h3>'+palCheck("q");
  }
@@ -350,7 +390,7 @@ function missionHtml(){
   o+='<p>За сваку палету отвори „Етикета” и упореди податке са товарним листом: роба, шифра артикла, LOT'+(s.rok?', рок трајања према датуму утовара':'')+(s.temp?', температура робе':'')+'.</p><h3>Које палете се не слажу са товарним листом?</h3>'+palCheck("k");
  }
  if(m===3){
-  o+='<p>Прегледај сваку палету са свих страна и одозго. За сваку палету означи шта је оштећено.</p><p class="small">Изабери палету (П…), погледај је на слици изнад, па означи оштећења за ту палету.</p><div class="chips">';
+  o+='<p>Прегледај сваку палету са свих страна, одозго и палету испод робе. За сваку палету означи шта је оштећено. Оштећења изгледају као сличице на постеру.</p><p class="small">Изабери палету (П…), окрени је на слици изнад, па означи оштећења за ту палету.</p><div class="chips">';
   s.pallets.forEach(function(q,i){o+='<button class="chip'+(i===st.pal?' sel':'')+'" onclick="setPal('+i+')">П'+q.n+'</button>';});
   o+='</div>';
   var p=s.pallets[st.pal];
@@ -360,7 +400,7 @@ function missionHtml(){
   o+='<p class="small">Прегледано: '+s.pallets.map(function(q){return seenDmg(q)?'П'+q.n+' ✔':'П'+q.n+' –';}).join(' · ')+'</p>';
  }
  if(m===4){
-  o+='<p>За сваку палету изабери одлуку по семафору: зелено – утовари; жуто – утовари уз примедбу и записник; црвено – не утоварај.</p>';
+  o+='<p>За сваку палету изабери одлуку по семафору: зелено – утовари; жуто – утовари уз примедбу и записник; црвено – не утоварај. Додирни оштећену кутију на слици да видиш да ли је роба унутра читава.</p>';
   s.pallets.forEach(function(p){var v=val("s"+p.n);o+='<div class="row-in"><span class="pn">П'+p.n+'</span><div class="sem" style="flex:1"><button class="g'+(v==="g"?' sel':'')+'" onclick="sem('+p.n+',\'g\')">Зелено</button><button class="y'+(v==="y"?' sel':'')+'" onclick="sem('+p.n+',\'y\')">Жуто</button><button class="r'+(v==="r"?' sel':'')+'" onclick="sem('+p.n+',\'r\')">Црвено</button></div></div>';});
  }
  if(m===5){
@@ -398,7 +438,7 @@ function check(){
  if(m===1){var wrong=0,empty=0,wl1=[];s.pallets.forEach(function(p){var v=val("c"+p.n);if(v==="")empty++;else if(+v!==actual(s,p)){wrong++;wl1.push(p.n);}});
   var exp=s.pallets.filter(function(p){return qtyBad(s,p);}).map(function(p){return p.n;}),got=setOf("q");
   if(empty){bad="Упиши број колета за сваку палету.";inc=true;}
-  else if(wrong)bad="Број колета није тачан на "+wrong+" палет"+(wrong===1?"и":"е")+". Погледај палету и одозго."+(tr>=2?wrongList(wl1):"");
+  else if(wrong)bad="Број колета није тачан на "+wrong+" палет"+(wrong===1?"и":"е")+". Окрени палету и погледај је одозго."+(tr>=2?wrongList(wl1):"");
   else if(!exp.length&&!val("q0")&&!got.length){bad="Бројеви су тачни. Сада означи палете које се не слажу са товарним листом (или „Ниједна”).";inc=true;}
   else if(!same(exp,got)||(exp.length&&val("q0")))bad="Бројеви колета су тачни, али избор палета није. Упореди свој број са бројем из товарног листа.";}
  if(m===2){var e2=s.pallets.filter(function(p){return contentBad(s,p);}).map(function(p){return p.n;}),g2=setOf("k");
@@ -406,7 +446,7 @@ function check(){
   else if(!same(e2,g2)||(e2.length&&val("k0")))bad="Избор није тачан. Отвори етикету сваке палете и упореди је ред по ред са товарним листом.";}
  if(m===3){var miss=0,wr=0,wl=[];s.pallets.forEach(function(p){if(!seenDmg(p)){miss++;return;}var e=dmgSet(p),al=altSet(p),ok=true;for(var t=1;t<=10;t++){var c=!!val("d"+p.n+"_"+t);if(c!==!!e[t]&&!(c&&al[t]))ok=false;}if(!!val("d"+p.n+"_0")!==!(p.dmg&&p.dmg.length))ok=false;if(!ok){wr++;wl.push(p.n);}});
   if(miss){bad="Ниси означио "+miss+" палет"+(miss===1?"у":"е")+". Изабери сваку палету у реду П… и означи оштећења или „Нема оштећења”.";inc=true;}
-  else if(wr)bad="Нетачно на "+wr+" палет"+(wr===1?"и":"е")+". Погледај палету са свих страна и одозго."+(tr>=2?wrongList(wl):"");}
+  else if(wr)bad="Нетачно на "+wr+" палет"+(wr===1?"и":"е")+". Окрени палету и погледај је са свих страна, одозго и одоздо."+(tr>=2?wrongList(wl):"");}
  if(m===4){var w4=0,e4=0,wl4=[];s.pallets.forEach(function(p){var v=val("s"+p.n);if(!v)e4++;else if(v!==decision(s,p)){w4++;wl4.push(p.n);}});
   if(e4){bad="Изабери одлуку за сваку палету.";inc=true;}else if(w4)bad="Одлука није тачна на "+w4+" палет"+(w4===1?"и":"е")+". Сети се: погрешна роба или количина, цурење, поломљена палета, нестабилан терет и оштећена роба значе црвено."+(tr>=2?wrongList(wl4):"");}
  if(m===5){var L=lists(s),ez=L.y.concat(L.r).sort(function(a,b){return a-b;}),gz=setOf("z"),mo=msgOpts();
@@ -423,7 +463,7 @@ function doneHtml(){var s=st.s,m=st.mission,c=st.codes[s.id][m];
  if(m<5)o+='<button class="btn wide" onclick="next()">Следећа мисија</button>';
  else{o+='<div class="fb good">Сценарио '+s.id+' је завршен. Предај записник наставнику.</div><div class="paper">';for(var i=1;i<=5;i++)o+='<div>Мисија '+i+': <b>'+st.codes[s.id][i]+'</b></div>';o+='</div><button class="btn sec wide" style="margin-top:8px" onclick="home()">Почетни екран</button>';}
  return o;}
-function next(){st.mission++;st.view="front";st.pal=0;lastFb=null;render();}
+function next(){st.mission++;st.view="3d";st.pal=0;lastFb=null;render();}
 function tSkip(){var c=prompt("Шифра наставника:");if(c===null)return;if(c.trim()==="2106"){st.tries[st.s.id+"_"+st.mission]=0;finish("Н");}else alert("Шифра није тачна.");}
 
 /* ---------- Провера А–Г ---------- */
@@ -433,12 +473,143 @@ function renderV(){
  o+='<li><b>Део А.</b> Које оштећење има палета П'+s.partA[0]+', а које палета П'+s.partA[1]+'? Напиши назив оштећења са постера.</li>';
  o+='<li><b>Део Б.</b> Изброј колете на свакој палети. Направи табелу: палета, број из товарног листа, твој број. Које палете се не слажу са товарним листом, по количини или по подацима са етикете?</li>';
  o+='<li><b>Део В.</b> За сваку палету напиши одлуку по семафору (зелено, жуто или црвено) и зашто. Попуни записник за све палете са проблемом. Напиши поруку диспечеру: шта је утоварено, шта иде уз записник и шта није утоварено.</li></ol></div>';
- o+=tlHtml(s,true)+viewer(s);
+ o+=tlHtml(s)+viewer(s);
  o+='<div class="card"><h3>Подаци за заглавље записника</h3><div class="paper"><div>Датум и време утовара: '+s.date+' у '+s.time+'</div><div>Место утовара: '+esc(s.place)+'</div><div>Превозник: '+esc(s.carrier)+'</div><div>Возач: твоје име и презиме</div><div>Регистрација возила: '+s.reg+'</div><div>Наручилац/пошиљалац: '+esc(s.shipper)+'</div></div></div>';
  o+='<div style="text-align:center"><button class="link" onclick="home()">Почетни екран</button></div>';
  h(o);}
 
 home();
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js"}}</script>
+<script type="module">
+/* 3D приказ палете (three.js). Ако WebGL или CDN нису доступни, остаје 2D приказ. */
+import * as THREE from 'three';
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true});}catch(e){renderer=null;}
+if(renderer&&renderer.getContext()){
+const ICON=window.ICON_SVG;
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+renderer.setClearColor(0xF2F4F8,1);
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(34,1,0.05,50);
+let camDist=3.0;
+scene.add(new THREE.HemisphereLight(0xffffff,0xa89878,2.0));
+const dl=new THREE.DirectionalLight(0xffffff,1.4);dl.position.set(2,4,3);scene.add(dl);
+const root=new THREE.Group();scene.add(root);
+const pg=new THREE.Group();root.add(pg);
+const PW=1.2,PD=0.8,PH=0.122,E=0.004;
+const M={wood:new THREE.MeshLambertMaterial({color:0xB9864B}),box:new THREE.MeshLambertMaterial({color:0xE9D3AC}),boxLow:new THREE.MeshLambertMaterial({color:0xCDB083}),
+ film:new THREE.MeshBasicMaterial({color:0x9FCDEB,transparent:true,opacity:0.07,depthWrite:false}),
+ ground:new THREE.MeshLambertMaterial({color:0xD5DAE3}),puddle:new THREE.MeshBasicMaterial({color:0x9BB9D6}),
+ edge:new THREE.LineBasicMaterial({color:0x5E4728}),wedge:new THREE.LineBasicMaterial({color:0x1F2A44})};
+/* текстуре од сличица са постера */
+function svgTex(svg){return new Promise(res=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=600;c.height=420;c.getContext('2d').drawImage(img,0,0,600,420);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;res(t);};img.onerror=()=>res(null);img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);});}
+const ARROW8='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 70" width="400" height="280"><path d="M82 12h12M88 6l6 6-6 6" stroke="#B03A2E" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+/* правоугаоник у сличици (viewBox 100×70) који се поклапа са страном кутије или палете */
+const RECT={1:[18,10,64,48],2:[18,20,64,40],3:[18,14,64,46],4:[8,22,84,28],5:[30,12,40,44],6:[40,10,52,48],7:[22,24,56,38],8:[36,4,44,16],10:[30,2,40,62]};
+const TEX={};
+function labelTex(n){const c=document.createElement('canvas');c.width=256;c.height=128;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,256,128);x.strokeStyle='#1F2A44';x.lineWidth=6;x.strokeRect(3,3,250,122);x.fillStyle='#1F2A44';x.font='bold 54px Arial';x.fillText('П'+n,16,62);x.fillRect(16,80,220,7);x.fillRect(16,98,150,7);for(let i=0;i<14;i++)x.fillRect(150+i*7,20,i%3?3:5,40);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
+
+let pick=[],tapCb=null,curEl=null,curKey='',target=null,animT=0;
+function addBox(w,h,d,x,y,z,mat,edge,ud){const g=new THREE.BoxGeometry(w,h,d);const m=new THREE.Mesh(g,mat);m.position.set(x,y,z);if(edge){const l=new THREE.LineSegments(new THREE.EdgesGeometry(g),edge);m.add(l);}m.userData=ud||{};pg.add(m);return m;}
+function decal(tex,rect,fw,fh,ud){const[rx,ry,rw,rh]=rect;const pw=fw*100/rw,ph=fh*70/rh;const g=new THREE.Group();
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(pw,ph),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,alphaTest:0.02,polygonOffset:true,polygonOffsetFactor:-4}));
+ m.position.set((50-(rx+rw/2))/rw*fw,-(35-(ry+rh/2))/rh*fh,0);m.renderOrder=3;m.userData=ud||{};g.add(m);pick.push(m);return g;}
+function onFace(g,side,b){const{x,y,z,w,h,d}=b;
+ if(side==='front')g.position.set(x,y,z+d/2+E);
+ else if(side==='back'){g.position.set(x,y,z-d/2-E);g.rotation.y=Math.PI;}
+ else if(side==='right'){g.position.set(x+w/2+E,y,z);g.rotation.y=Math.PI/2;}
+ else if(side==='left'){g.position.set(x-w/2-E,y,z);g.rotation.y=-Math.PI/2;}
+ else {g.position.set(x,y+h/2+E,z);g.rotation.x=-Math.PI/2;}
+ pg.add(g);}
+function faceWH(side,b){return side==='left'||side==='right'?[b.d,b.h]:side==='top'?[b.w,b.d]:[b.w,b.h];}
+function clear(){pick=[];while(pg.children.length){const o=pg.children.pop();o.traverse(c=>{if(c.geometry)c.geometry.dispose();if(c.material&&c.material.map&&c.material.map.userData.tmp)c.material.map.dispose();});}}
+
+function build(s,p){
+ clear();
+ const cols=p.cols||s.cols,rows=p.rows||s.rows,layers=p.layers||s.layers;
+ const w=PW/cols,d=PD/rows,h=Math.min(0.24,1.25/layers);
+ const dm=p.dmg||[],has=t=>dm.find(x=>x.t===t);
+ const miss=(r,c)=>(p.miss||[]).some(m=>m[0]===r&&m[1]===c);
+ // подлога и палета
+ const gr=new THREE.Mesh(new THREE.CircleGeometry(1.05,48),M.ground);gr.rotation.x=-Math.PI/2;gr.position.y=-0.002;pg.add(gr);
+ [-0.35,0,0.35].forEach(z=>addBox(PW,0.022,0.1,0,0.011,z,M.wood,M.edge));
+ [-0.5275,0,0.5275].forEach(x=>[-0.35,0,0.35].forEach(z=>addBox(0.145,0.078,0.1,x,0.061,z,M.wood,M.edge)));
+ [-0.3475,-0.17,0,0.17,0.3475].forEach(z=>addBox(PW,0.022,0.105,0,0.111,z,M.wood,M.edge));
+ // кутије
+ const B={},s8=has(8),s9=has(9);
+ const half=Math.floor(layers/2);
+ let pro=null;
+ if(s9){const sd=s9.sides.find(x=>x==='right'||x==='left'||x==='back')||'front';
+  pro={side:sd,r:sd==='back'?rows-1:0,c:sd==='left'?0:cols-1};}
+ for(let L=0;L<layers;L++)for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+  if(L===layers-1&&miss(r,c))continue;
+  let x=-PW/2+w/2+c*w,y=PH+L*h+h/2,z=PD/2-d/2-r*d;
+  if(s8&&L>=half)x+=0.05*(L-half+1);
+  if(pro&&L===layers-1&&r===pro.r&&c===pro.c){if(pro.side==='right')x+=0.13;else if(pro.side==='left')x-=0.13;else if(pro.side==='back')z-=0.13;else z+=0.13;}
+  const m=addBox(w-0.01,h-0.008,d-0.01,x,y,z,L===layers-1?M.box:M.boxLow,M.edge,{box:1});
+  pick.push(m);B[L+'_'+r+'_'+c]={x,y,z,w:w-0.01,h:h-0.008,d:d-0.01,m};
+ }
+ const stackTop=PH+layers*h;
+ // фолија
+ const fl=s8?Math.max(1,half):layers;const fh=fl*h;
+ const film=new THREE.Mesh(new THREE.BoxGeometry(PW+0.012,fh,PD+0.012),M.film);film.position.set(0,PH+fh/2,0);film.renderOrder=1;pg.add(film);
+ // етикета
+ const lb=B[Math.min(1,layers-1)+'_0_0']||B['0_0_0'];
+ if(lb){const t=labelTex(p.n);t.userData.tmp=1;const lm=new THREE.Mesh(new THREE.PlaneGeometry(lb.w*0.62,Math.min(lb.h*0.5,lb.w*0.31)),new THREE.MeshBasicMaterial({map:t,polygonOffset:true,polygonOffsetFactor:-4}));lm.position.set(lb.x-lb.w*0.12,lb.y-lb.h*0.12,lb.z+lb.d/2+E);lm.userData={label:1};pg.add(lm);pick.push(lm);}
+ // оштећења – сличице са постера
+ function pickBox(side,t){const top=layers-1;let L=(t===2||t===7||t===8)?top:(t===3||t===5)?0:Math.min(top,Math.floor(top/2));
+  let cand=[];
+  if(side==='top'){L=top;cand=[[Math.floor(rows/2),Math.floor(cols/2)]];for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)cand.push([r,c]);}
+  else if(side==='front'){const c0=t===8?cols-1:Math.min(1,cols-1);cand=[[0,c0]];for(let c=0;c<cols;c++)cand.push([0,c]);}
+  else if(side==='back'){cand=[[rows-1,Math.max(0,cols-2)]];for(let c=0;c<cols;c++)cand.push([rows-1,c]);}
+  else if(side==='left'){cand=[[Math.min(1,rows-1),0]];for(let r=0;r<rows;r++)cand.push([r,0]);}
+  else {cand=[[Math.min(1,rows-1),cols-1]];for(let r=0;r<rows;r++)cand.push([r,cols-1]);}
+  for(const[r,c]of cand){const b=B[L+'_'+r+'_'+c];if(b)return b;}return null;}
+ dm.forEach(dd=>{const t=dd.t,ud={dmg:t,goods:dd.goods};
+  if(t===4){dd.sides.forEach(sd=>{if(sd==='top')return;const fw=PH*84/28;const b={x:sd==='front'?-0.3:sd==='back'?0.3:0,y:PH/2,z:sd==='left'?-0.15:sd==='right'?0.15:0,w:PW,h:PH,d:PD};onFace(decal(TEX[4],RECT[4],fw,PH,ud),sd,b);});return;}
+  if(t===9){const b=pro&&B[(layers-1)+'_'+pro.r+'_'+pro.c];if(b)b.m.userData=ud;
+   const ex=pro.side==='right'?PW/2:pro.side==='left'?-PW/2:b?b.x:0,ez=pro.side==='back'?-PD/2:(pro.side==='front'?PD/2:(b?b.z:0));
+   const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(ex,0,ez),new THREE.Vector3(ex,stackTop+0.16,ez)]);const ln=new THREE.Line(g,new THREE.LineDashedMaterial({color:0xB03A2E,dashSize:0.04,gapSize:0.03}));ln.computeLineDistances();pg.add(ln);return;}
+  if(t===8){const sd=dd.sides.includes('front')?'front':dd.sides.includes('back')?'back':'front';const b=pickBox(sd,8);if(b){const[fw,fh2]=faceWH(sd,b);onFace(decal(TEX.a8,RECT[8],fw,fh2,ud),sd,b);}
+   for(const k in B){const L=+k.split('_')[0];if(L>=half)B[k].m.userData=ud;}return;}
+  dd.sides.forEach(sd=>{const b=pickBox(sd,t);if(!b)return;b.m.userData=ud;const[fw,fh2]=faceWH(sd,b);onFace(decal(TEX[t],RECT[t],fw,fh2,ud),sd,b);});
+  if(t===5){const sd=dd.sides.find(x=>x!=='top')||'front';const pd=new THREE.Mesh(new THREE.CircleGeometry(0.3,40),M.puddle);pd.rotation.x=-Math.PI/2;pd.scale.set(1.5,0.55,1);
+   const off={front:[0.1,0.001,PD/2+0.14],back:[-0.1,0.001,-PD/2-0.14],right:[PW/2+0.14,0.001,0.05],left:[-PW/2-0.14,0.001,0.05]}[sd];pd.position.set(off[0],off[1],off[2]);if(sd==='left'||sd==='right')pd.rotation.z=Math.PI/2;pg.add(pd);}
+ });
+ pg.position.set(0,-(stackTop)/2-0.02,0);
+}
+/* окретање */
+const Q0=new THREE.Quaternion().setFromEuler(new THREE.Euler(0.42,-0.55,0,'XYZ'));
+const AX={x:new THREE.Vector3(1,0,0),y:new THREE.Vector3(0,1,0),z:new THREE.Vector3(0,0,1)};
+function turnTo(q){target=q.clone();animT=0;}
+function rot(a){const q=new THREE.Quaternion().setFromAxisAngle(AX[a],Math.PI/4);const base=target||root.quaternion;turnTo(q.multiply(base.clone()));}
+function reset(now){camDist=3.0;if(now){root.quaternion.copy(Q0);target=null;}else turnTo(Q0);if(tapCb)tapCb(null);}
+function view(v){if(v==='top')turnTo(new THREE.Quaternion().setFromAxisAngle(AX.x,Math.PI/2));}
+function zoom(k){camDist=Math.min(6,Math.max(1.6,camDist*(k>0?0.85:1.18)));}
+/* додир и превлачење */
+const el=renderer.domElement,pts=new Map();let st0=null,moved=false,pd0=0;
+el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===1){st0=[e.clientX,e.clientY];moved=false;}else{moved=true;const a=[...pts.values()];pd0=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);}target=null;});
+el.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const prev=pts.get(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);
+ if(pts.size===1){const dx=e.clientX-prev[0],dy=e.clientY-prev[1];if(Math.hypot(e.clientX-st0[0],e.clientY-st0[1])>6)moved=true;
+  const qy=new THREE.Quaternion().setFromAxisAngle(AX.y,dx*0.011),qx=new THREE.Quaternion().setFromAxisAngle(AX.x,dy*0.011);root.quaternion.premultiply(qy).premultiply(qx);}
+ else if(pts.size===2){const a=[...pts.values()];const dd=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(pd0>0){camDist=Math.min(6,Math.max(1.6,camDist*pd0/dd));}pd0=dd;}});
+function up(e){if(!pts.has(e.pointerId))return;const single=pts.size===1;pts.delete(e.pointerId);if(single&&!moved)tap(e);}
+el.addEventListener('pointerup',up);el.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);});
+el.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1:-1);},{passive:false});
+const ray=new THREE.Raycaster();
+function tap(e){const r=el.getBoundingClientRect();const v=new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(v,camera);const hit=ray.intersectObjects(pick,false)[0];if(tapCb)tapCb(hit?hit.object.userData:null);}
+/* приказ */
+function fit(){if(!curEl)return;const w=curEl.clientWidth||300,h=Math.round(w*0.92);renderer.setSize(w,h,false);el.style.height=h+'px';camera.aspect=w/h;camera.updateProjectionMatrix();}
+window.addEventListener('resize',fit);
+function mount(container,s,p,cb){tapCb=cb;curEl=container;container.appendChild(el);const k=s.id+'_'+p.n;if(k!==curKey){build(s,p);curKey=k;reset(true);}fit();}
+function loop(){requestAnimationFrame(loop);if(!curEl||!document.body.contains(curEl))return;
+ if(target){animT=Math.min(1,animT+0.12);root.quaternion.slerp(target,animT);if(animT>=1){root.quaternion.copy(target);target=null;}}
+ camera.position.set(0,0,camDist);camera.lookAt(0,0,0);renderer.render(scene,camera);}
+Promise.all(ICON.map(svgTex).concat([svgTex(ARROW8)])).then(arr=>{for(let i=0;i<10;i++)TEX[i+1]=arr[i];TEX.a8=arr[10];
+ window.P3D={ok:true,mount,rot,reset:()=>reset(false),zoom,view,_dbg:{root,camera,get pick(){return pick;},scene,renderer,set:q=>{root.quaternion.copy(q);target=null;},THREE}};loop();if(window.onP3D)window.onP3D();});
+}
 </script>
 </body>
 </html>
