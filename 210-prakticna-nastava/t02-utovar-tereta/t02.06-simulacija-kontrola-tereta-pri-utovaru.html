@@ -90,15 +90,87 @@ details.tl[open] summary:after{content:"▲"}
 .link{background:none;border:none;color:var(--muted);text-decoration:underline;font-size:13px;padding:6px;min-height:36px}
 .hidden{display:none!important}
 footer{font-size:12px;color:var(--muted);text-align:center;padding:4px 40px 18px 0}
-.wrap{padding-right:42px}
+.wrap0{padding-right:0}
+body.sim{overflow:hidden;position:fixed;inset:0}
+body.sim .wrap{max-width:none;padding:0}
 /* товарни лист – бочни панел */
 #tlPanel{position:fixed;top:0;right:0;bottom:0;width:min(92vw,440px);z-index:50;background:#fff;transform:translateX(100%);transition:transform .3s ease;color:#1B1F27}
 #tlPanel.open{transform:translateX(0);box-shadow:-6px 0 24px rgba(0,0,0,.25)}
 #tlPanel .inner{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 12px 24px}
 #tlPanel .ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 #tlPanel .ph b{font-size:18px;color:var(--navy)}
-#tlTab{position:absolute;left:-38px;top:50%;transform:translateY(-50%);width:38px;min-height:128px;border:0;border-radius:12px 0 0 12px;background:var(--navy);color:#fff;font-weight:800;font-size:14px;writing-mode:vertical-rl;text-orientation:mixed;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 0;box-shadow:-3px 0 10px rgba(0,0,0,.2)}
-#tlTab .ar{writing-mode:horizontal-tb;font-size:16px}
+#tlTab{position:absolute;left:-40px;top:50%;transform:translateY(-50%);width:40px;min-height:150px;border:0;border-radius:12px 0 0 12px;background:var(--navy);color:#fff;font-weight:800;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px 0;box-shadow:-3px 0 10px rgba(0,0,0,.2)}
+#tlTab .ar{font-size:30px;line-height:1;font-weight:900}
+#tlTab .tx{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
+/* ---------- екран симулације ---------- */
+.scr{position:fixed;inset:0;--top:58px;--chips:50px;background:#F2F4F8;overflow:hidden}
+.scr .top{position:absolute;left:0;right:0;top:0;height:var(--top);background:var(--navy);color:#fff;display:flex;align-items:center;gap:8px;padding:0 10px}
+.scr .hm{flex:0 0 38px;height:38px;border-radius:10px;border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-size:20px;padding:0}
+.scr .tt{flex:1;min-width:0}
+.scr .tt b{display:block;font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scr .tt small{display:block;font-size:11.5px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scr .prog{margin-top:4px}.scr .prog span{height:5px}
+.pchips{position:absolute;left:0;right:0;top:var(--top);height:var(--chips);display:flex;gap:6px;padding:6px 10px;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.pchips::-webkit-scrollbar{display:none}
+.pchips .chip{flex:0 0 auto;min-width:50px;min-height:38px;padding:2px 10px;font-size:14px}
+.chip.done{border-color:var(--green);color:var(--green)}
+.stage{position:absolute;left:0;right:0;top:calc(var(--top) + var(--chips));bottom:var(--sheet);transition:bottom .25s ease}
+.stage .v3d{position:absolute;inset:0;border:0;border-radius:0}
+.fl{position:absolute;display:flex;gap:6px;z-index:5}
+.fl.tl{top:8px;left:8px}.fl.tr{top:8px;right:48px}
+.fl.bt{left:8px;right:48px;bottom:8px;justify-content:space-between}
+.pill{height:38px;border-radius:19px;background:rgba(255,255,255,.96);border:1.5px solid var(--navy);color:var(--navy);font-weight:800;font-size:13.5px;padding:0 13px;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.pill.blue{background:#4F8FD6;border-color:#4F8FD6;color:#fff}
+.rb{width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;border:0;font-weight:800;font-size:13px;padding:0;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.rb.w{background:#fff;color:var(--navy);border:1.5px solid var(--navy);font-size:16px}
+.tapnote{position:absolute;left:8px;right:48px;bottom:56px;z-index:6}
+.tapnote .note{box-shadow:0 1px 6px rgba(0,0,0,.2);margin:0}
+.lblov{position:absolute;inset:8px 48px 56px 8px;background:#fff;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.25);padding:10px;overflow:auto;z-index:8}
+.lbh{display:flex;justify-content:space-between;align-items:center;gap:6px;color:var(--navy)}
+.v2d{position:absolute;inset:0;padding:6px 48px 6px 8px;overflow:auto}
+.v2d .views{grid-template-columns:repeat(3,1fr)}
+.stage2{background:#fff;border-radius:10px;border:1px solid var(--line)}
+.stage2 svg{display:block;width:100%;height:auto;max-height:50vh}
+.sheet{position:absolute;left:0;right:0;bottom:0;height:var(--sheet);background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -4px 18px rgba(0,0,0,.18);transition:height .25s ease;z-index:20;display:flex;flex-direction:column}
+.handle{flex:0 0 26px;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none}
+.handle span{width:46px;height:5px;border-radius:3px;background:#B8C0CE}
+.sbody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 50px 16px 12px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sh b{color:var(--blue);font-size:16px}
+.sh .tl{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.ins{font-size:14px;color:#2A3140;margin:6px 0}
+.okc{color:var(--green)}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.dot{min-width:48px;min-height:34px;border-radius:17px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:13px;color:var(--navy)}
+.dot.g{background:var(--green);border-color:var(--green);color:#fff}.dot.y{background:var(--amber);border-color:var(--amber)}.dot.r{background:var(--red);border-color:var(--red);color:#fff}
+.help{text-align:center}
+.zap{border:1.5px solid var(--navy);border-radius:10px;padding:8px;background:#FAFBFD;margin:8px 0}
+.zt{text-align:center;font-weight:800;color:var(--navy);font-size:13.5px;line-height:1.25;margin-bottom:6px}
+.zf{display:block;margin:6px 0;font-size:13px;color:var(--muted)}
+.zf span{display:block;margin-bottom:2px}
+.zf input,.zf textarea,.zrow textarea,.zrow select{width:100%;min-height:42px;font:inherit;font-size:15px;padding:6px 8px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:#1B1F27}
+.zrh{font-weight:800;color:var(--navy);margin:10px 0 4px;font-size:14px}
+.zrow{border:1px solid var(--line);border-radius:9px;padding:6px;margin:6px 0;background:#fff}
+.zr1{display:flex;gap:5px;margin-bottom:5px}
+.zr1 select:first-child{flex:0 0 92px}
+.zr1 select{flex:1;min-width:0}
+.zx{flex:0 0 40px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--red);font-weight:800}
+.sendbox{margin-top:10px}
+details.zprev{margin:8px 0}details.zprev summary{font-weight:700;color:var(--blue);min-height:40px;padding:8px 0}
+/* водоравно: слика лево, задатак десно */
+.scr.land{--top:46px;--chips:0px}
+.scr.land .top{right:42%}.scr.land .tt small{display:none}
+.scr.land .pchips{display:none}
+.scr.land .stage{right:42%;bottom:0;top:var(--top)}
+.scr.land .fl.tr,.scr.land .fl.bt,.scr.land .tapnote{right:8px}
+.scr.land .lblov{right:8px}
+.scr.land .sheet{top:0;height:auto;left:58%;border-radius:0;box-shadow:none;border-left:1px solid var(--line)}
+.scr.land .handle{display:none}
+.scr.land .sbody{padding-top:8px}
+.scr.land .sbody:before{content:"";display:block}
+.lchips{display:none}
+.scr.land .lchips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.scr.land .lchips .chip{min-height:36px;min-width:46px;font-size:13.5px}
 #tlShade{position:fixed;inset:0;background:rgba(15,20,35,.25);z-index:45;display:none}
 #tlShade.open{display:block}
 /* 3D */
@@ -111,7 +183,6 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:4px 40px 18px
 </head>
 <body>
 <div class="wrap" id="app"></div>
-<footer>Практична настава · T02.06 Оштећења терета при утовару · подаци у сценаријима су измишљени, за вежбу</footer>
 
 <script>
 "use strict";
@@ -284,135 +355,164 @@ function drawTop(s,p){
  o+='</svg>';return o;}
 
 /* ---------- Стање ---------- */
-var st={mode:null,s:null,mission:1,pal:0,view:"front",tries:{},codes:{},ans:{}};
-function save(){try{localStorage.setItem("t0206",JSON.stringify({codes:st.codes}));}catch(e){}}
-function load(){try{var j=JSON.parse(localStorage.getItem("t0206")||"{}");if(j.codes)st.codes=j.codes;}catch(e){}}
+/* Адреса Google Apps Script веб-апликације која прима записнике (поставља наставник после објаве скрипте). */
+var SEND_URL = "";
+var st={mode:null,s:null,mission:1,pal:0,view:"3d",tries:{},codes:{},ans:{},sheet:"half",tlOpen:false,lbl:false,sent:{}};
+var UID="",SEQ=0;
+function save(){try{localStorage.setItem("t0206",JSON.stringify({codes:st.codes,uid:UID,seq:SEQ,sent:st.sent}));}catch(e){}}
+function load(){try{var j=JSON.parse(localStorage.getItem("t0206")||"{}");if(j.codes)st.codes=j.codes;if(j.uid)UID=j.uid;if(j.seq)SEQ=j.seq;if(j.sent)st.sent=j.sent;}catch(e){}
+ if(!UID){UID=LET[Math.floor(Math.random()*LET.length)]+LET[Math.floor(Math.random()*LET.length)]+String(10+Math.floor(Math.random()*90));save();}}
 load();
-var app=document.getElementById("app");
-var lastKey="";
-function h(html){var k=st.mode+"|"+(st.s?st.s.id:"")+"|"+st.mission;app.innerHTML=html;if(k!==lastKey){window.scrollTo(0,0);lastKey=k;}mount3d();}
+
+var app=document.getElementById("app"),lastKey="";
+function h(html,sim){document.body.classList.toggle("sim",!!sim);app.innerHTML=html;var k=st.mode+"|"+(st.s?st.s.id:"")+"|"+st.mission;if(k!==lastKey){window.scrollTo(0,0);lastKey=k;}if(sim){layout();bindSheet();mount3d();}}
 
 /* ---------- Почетни екран ---------- */
 function home(){
  st.mode=null;
- var o='<header><h1>Возач на рампи: контрола терета при утовару</h1><p>Практична настава · T02.06</p></header>';
+ var o='<div class="wrap0"><header><h1>Возач на рампи: контрола терета при утовару</h1><p>Практична настава · T02.06</p></header>';
  o+='<div class="card"><h2>Вежба (10 сценарија)</h2><p>Изабери сценарио. Број сценарија је твој број у дневнику; ако је већи од 10, одузми 10.</p><div class="grid g5">';
  for(var i=1;i<=10;i++){var dn=st.codes[i]&&st.codes[i][5];o+='<button class="pick'+(dn?' done':'')+'" onclick="startS('+i+')">'+i+'</button>';}
- o+='</div><p class="muted">Пет мисија. После сваке мисије добијаш шифру. Шифру упиши у свеску.</p></div>';
+ o+='</div><p class="muted">Пет корака. После сваког корака добијаш шифру. Шифру упиши у свеску.</p></div>';
  o+='<div class="card"><h2>Провера (самосталан задатак)</h2><p>Изабери варијанту коју ти је дао наставник.</p><div class="grid g4">';
  ["А","Б","В","Г"].forEach(function(v){o+='<button class="pick" onclick="startV(\''+v+'\')">'+v+'</button>';});
- o+='</div><p class="muted">У провери симулација не проверава одговоре. Одговоре пишеш у свеску и на обрасцу записника.</p></div>';
- h(o);}
+ o+='</div><p class="muted">У провери симулација не проверава одговоре. Делове А и Б пишеш у свеску, а записник попуњаваш у апликацији и у свесци.</p></div>';
+ o+='<div class="card"><h2>Твоја шифра ученика</h2><div class="code">'+UID+'</div><p class="muted">Упиши је у свеску. Она се шаље уз сваки твој записник, уместо имена.</p></div>';
+ o+='<footer>Практична настава · T02.06 Оштећења терета при утовару · подаци у сценаријима су измишљени, за вежбу</footer></div>';
+ h(o,false);}
 
-function startS(i){st.mode="s";st.s=SCEN[i-1];st.mission=1;st.pal=0;st.view="3d";st.ans={};st.tlOpen=false;render();}
-function startV(v){st.mode="v";st.s=VAR[v];st.pal=0;st.view="3d";st.tlOpen=false;render();}
+function startS(i){st.mode="s";st.s=SCEN[i-1];st.mission=1;st.pal=0;st.view="3d";st.ans={zn:1};st.tlOpen=false;st.lbl=false;st.sheet="half";lastFb=null;render();}
+function startV(v){st.mode="v";st.s=VAR[v];st.pal=0;st.view="3d";st.ans={zn:1};st.tlOpen=false;st.lbl=false;st.sheet="half";lastFb=null;render();}
 
-/* ---------- Заједнички делови ---------- */
+/* ---------- Распоред екрана ---------- */
+function isLand(){return window.innerWidth>window.innerHeight&&window.innerHeight<600;}
+function sheetPx(){var vh=window.innerHeight;if(st.sheet==="min")return 118;if(st.sheet==="full")return vh-58;return Math.round(vh*0.47);}
+function layout(){var scr=document.getElementById("scr");if(!scr)return;var land=isLand();scr.classList.toggle("land",land);scr.style.setProperty("--sheet",land?"0px":sheetPx()+"px");scr.setAttribute("data-sheet",st.sheet);}
+window.addEventListener("resize",function(){if(document.body.classList.contains("sim"))layout();});
+function setSheet(v){st.sheet=v;layout();}
+function bindSheet(){var hd=document.getElementById("handle"),sh=document.getElementById("sheet"),scr=document.getElementById("scr");if(!hd)return;var y0=null,h0=0,moved=false;
+ hd.onpointerdown=function(e){if(isLand())return;hd.setPointerCapture(e.pointerId);y0=e.clientY;h0=sh.offsetHeight;moved=false;sh.style.transition="none";};
+ hd.onpointermove=function(e){if(y0===null)return;var dy=y0-e.clientY;if(Math.abs(dy)>6)moved=true;if(moved){var hh=Math.max(90,Math.min(window.innerHeight-58,h0+dy));scr.style.setProperty("--sheet",hh+"px");}};
+ hd.onpointerup=function(){if(y0===null)return;sh.style.transition="";var hh=sh.offsetHeight,vh=window.innerHeight;y0=null;
+  if(!moved)st.sheet=st.sheet==="min"?"half":(st.sheet==="half"?"full":"min");else st.sheet=hh<vh*0.3?"min":(hh<vh*0.72?"half":"full");layout();};}
+
+/* ---------- Товарни лист (десно) ---------- */
 function tlHtml(s){
  var op=st.tlOpen?' open':'';
- var o='<div id="tlShade" class="'+op+'" onclick="tlToggle(false)"></div><aside id="tlPanel" class="'+op+'" aria-label="Товарни лист"><button id="tlTab" onclick="tlToggle()" aria-label="Товарни лист"><span class="ar">'+(st.tlOpen?'›':'‹')+'</span>Товарни лист</button><div class="inner"><div class="ph"><b>Товарни лист</b><button class="btn sec" style="min-height:40px;padding:6px 12px" onclick="tlToggle(false)">Затвори ›</button></div><div class="tlb" style="padding:0"><div class="meta">';
+ var o='<div id="tlShade" class="'+op+'" onclick="tlToggle(false)"></div><aside id="tlPanel" class="'+op+'" aria-label="Товарни лист"><button id="tlTab" onclick="tlToggle()" aria-label="Товарни лист"><span class="ar">'+(st.tlOpen?'›':'‹')+'</span><span class="tx">Товарни лист</span></button><div class="inner"><div class="ph"><b>Товарни лист</b><button class="btn sec" style="min-height:40px;padding:6px 12px" onclick="tlToggle(false)">Затвори ›</button></div><div class="tlb" style="padding:0"><div class="meta">';
  o+='<b>Датум и време:</b><span>'+s.date+' у '+s.time+'</span><b>Место утовара:</b><span>'+esc(s.place)+'</span><b>Пошиљалац:</b><span>'+esc(s.shipper)+'</span><b>Превозник:</b><span>'+esc(s.carrier)+'</span><b>Возило:</b><span>'+s.reg+'</span>';
  if(s.temp)o+='<b>Температура:</b><span>'+s.temp.txt+'</span>';
  o+='</div><div class="scroll"><table class="tbl"><tr><th>Палета</th><th>Роба</th><th>Шифра</th><th>Колета</th><th>LOT</th></tr>';
  s.pallets.forEach(function(p){o+='<tr><td>'+p.n+'</td><td>'+esc(s.art)+'</td><td>'+s.sifra+'</td><td>'+tlQty(s)+'</td><td>'+s.lot+'</td></tr>';});
  o+='</table></div><p class="small">Укупно палета: '+s.pallets.length+' · укупно колета: '+(tlQty(s)*s.pallets.length)+'</p></div></div></aside>';
  return o;}
-
 function tlToggle(v){st.tlOpen=(v===undefined)?!st.tlOpen:v;var a=document.getElementById("tlPanel"),b=document.getElementById("tlShade"),t=document.querySelector("#tlTab .ar");if(a){a.classList.toggle("open",st.tlOpen);b.classList.toggle("open",st.tlOpen);t.textContent=st.tlOpen?"›":"‹";}}
-function viewer(s){
- var p=s.pallets[st.pal];
- var o='<div class="card"><div class="chips">';
- s.pallets.forEach(function(q,i){o+='<button class="chip'+(i===st.pal?' sel':'')+'" onclick="setPal('+i+')">П'+q.n+'</button>';});
- var has3d=!!(window.P3D&&window.P3D.ok);
- if(has3d&&st.view!=="label")st.view="3d";
- if(!has3d&&st.view==="3d")st.view="front";
- if(has3d){o+='</div><div class="views" style="grid-template-columns:1fr 1fr"><button class="'+(st.view==="3d"?'sel':'')+'" onclick="setView(\'3d\')">3D палета</button><button class="'+(st.view==="label"?'sel':'')+'" onclick="setView(\'label\')">Етикета</button></div>';}
- else{o+='</div><div class="views">';
- Object.keys(SIDES).forEach(function(k){o+='<button class="'+(st.view===k?'sel':'')+'" onclick="setView(\''+k+'\')">'+SIDES[k]+'</button>';});
- o+='<button class="'+(st.view==="label"?'sel':'')+'" onclick="setView(\'label\')">Етикета</button></div>';}
- if(st.view==="label"){var L=lab(s,p);
-  o+='<div class="label"><div class="row"><b>Палета бр.</b><span>'+p.n+'</span></div><div class="row"><b>Роба</b><span>'+esc(L.art)+'</span></div><div class="row"><b>Шифра артикла</b><span>'+L.sifra+'</span></div><div class="row"><b>Колета</b><span>'+L.qty+'</span></div><div class="row"><b>LOT</b><span>'+L.lot+'</span></div>';
-  if(L.rok)o+='<div class="row"><b>Рок трајања</b><span>'+L.rok+'</span></div>';
-  o+='</div>';
-  if(s.temp)o+='<div class="note">Термометар у роби показује: <b>'+(L.temp>0?'+':'')+String(L.temp).replace("-","−")+' °C</b></div>';
- } else if(st.view==="3d"){
-  o+='<div class="v3d" id="v3d"></div><div class="ctl"><button class="ax" onclick="P3D.rot(\'x\')">↻ X</button><button class="ax" onclick="P3D.rot(\'y\')">↻ Y</button><button class="ax" onclick="P3D.rot(\'z\')">↻ Z</button><button onclick="P3D.reset()">Почетно</button><button onclick="P3D.zoom(1)">＋</button><button onclick="P3D.zoom(-1)">－</button><button style="grid-column:span 2" onclick="P3D.view(\'top\')">Поглед одозго</button></div>';
-  o+='<p class="small" style="margin:6px 0 0">Превуци прстом да окренеш палету. Дугмад ↻ X, ↻ Y, ↻ Z окрећу палету око осе. Додирни кутију да је погледаш изблиза.</p><div id="tapnote"></div>';
+
+/* ---------- Сцена (палета) ---------- */
+function has3d(){return !!(window.P3D&&window.P3D.ok);}
+function labelCard(s,p){var L=lab(s,p);
+ var o='<div class="label"><div class="row"><b>Палета бр.</b><span>'+p.n+'</span></div><div class="row"><b>Роба</b><span>'+esc(L.art)+'</span></div><div class="row"><b>Шифра артикла</b><span>'+L.sifra+'</span></div><div class="row"><b>Колета</b><span>'+L.qty+'</span></div><div class="row"><b>LOT</b><span>'+L.lot+'</span></div>';
+ if(L.rok)o+='<div class="row"><b>Рок трајања</b><span>'+L.rok+'</span></div>';
+ o+='</div>';
+ if(s.temp)o+='<div class="note">Термометар у роби показује: <b>'+(L.temp>0?'+':'')+String(L.temp).replace("-","−")+' °C</b></div>';
+ return o;}
+function stageHtml(s){var p=s.pallets[st.pal],o='';
+ if(has3d()){
+  o+='<div id="v3d" class="v3d"></div>';
+  o+='<div class="fl tl"><button class="pill" onclick="toggleLbl()">Етикета</button></div>';
+  o+='<div class="fl tr"><button class="pill blue hidden" id="cnt" onclick="P3D.clearSel()">Обележено: 0 ✕</button></div>';
+  o+='<div id="tapnote" class="tapnote"></div>';
+  o+='<div class="fl bt"><button class="rb" onclick="P3D.rot(\'x\')" aria-label="Окрени око осе X">↻X</button><button class="rb" onclick="P3D.rot(\'y\')" aria-label="Окрени око осе Y">↻Y</button><button class="rb" onclick="P3D.rot(\'z\')" aria-label="Окрени око осе Z">↻Z</button><button class="rb w" onclick="P3D.reset()" aria-label="Почетни положај">⌂</button><button class="rb w" onclick="P3D.view(\'top\')" aria-label="Поглед одозго">▣</button><button class="rb w" onclick="P3D.zoom(1)" aria-label="Увећај">+</button><button class="rb w" onclick="P3D.zoom(-1)" aria-label="Умањи">−</button></div>';
  } else {
-  o+='<div class="stage">'+(st.view==="top"?drawTop(s,p):drawSide(s,p,st.view))+'</div>';
+  if(st.view==="3d"||st.view==="label")st.view="front";
+  o+='<div class="v2d"><div class="views">';
+  Object.keys(SIDES).forEach(function(k){o+='<button class="'+(st.view===k?'sel':'')+'" onclick="setView(\''+k+'\')">'+SIDES[k]+'</button>';});
+  o+='<button onclick="toggleLbl()">Етикета</button></div><div class="stage2">'+(st.view==="top"?drawTop(s,p):drawSide(s,p,st.view))+'</div>';
   var notes=sideDmg(p,st.view).filter(function(d){return d.goods;});
   if(notes.length)o+='<div class="note">Погледао си кроз оштећење: '+(notes[0].goods==="ok"?'роба унутра је читава.':'<b>роба унутра је оштећена.</b>')+'</div>';
+  o+='</div>';
  }
- o+='<p class="small">Палета П'+p.n+' · '+(st.view==="3d"?'3D':(SIDES[st.view]||'етикета'))+'</p></div>';
+ if(st.lbl)o+='<div class="lblov"><div class="lbh"><b>Етикета палете П'+p.n+'</b><button class="btn sec" style="min-height:38px;padding:4px 12px" onclick="toggleLbl()">✕ Затвори</button></div>'+labelCard(s,p)+'</div>';
  return o;}
+function toggleLbl(){keep();st.lbl=!st.lbl;render();}
+function setView(v){st.view=v;keep();render();}
 function setPal(i){st.pal=i;keep();render();}
-function mount3d(){var el=document.getElementById("v3d");if(el&&window.P3D&&P3D.ok){P3D.mount(el,st.s,st.s.pallets[st.pal],tapNote);}}
+function mount3d(){var el=document.getElementById("v3d");if(el&&has3d()){P3D.mount(el,st.s,st.s.pallets[st.pal],{onTap:tapNote,onCount:selCount});}}
+function selCount(n){var e=document.getElementById("cnt");if(!e)return;e.textContent="Обележено: "+n+" ✕";e.classList.toggle("hidden",!n);}
+var noteT=null;
 function tapNote(info){var e=document.getElementById("tapnote");if(!e)return;
  if(!info){e.innerHTML="";return;}
- if(info.label){setView("label");return;}
+ if(info.label){keep();st.lbl=true;render();return;}
  var t="";
  if(info.goods==="ok")t="Погледао си кроз оштећење: роба унутра је читава.";
  else if(info.goods==="bad")t="Погледао си кроз оштећење: <b>роба унутра је оштећена.</b>";
  else if(info.dmg)t="Овде видиш оштећење. Упореди га са сличицама на постеру.";
- else t="Ова кутија је исправна.";
- e.innerHTML='<div class="note">'+t+'</div>';}
+ if(!t){e.innerHTML="";return;}
+ e.innerHTML='<div class="note">'+t+'</div>';clearTimeout(noteT);noteT=setTimeout(function(){e.innerHTML="";},6000);}
 window.onP3D=function(){if(st.mode){keep();render();}};
-function setView(v){st.view=v;keep();render();}
 /* памћење уноса пре поновног цртања */
 function keep(){var f=document.querySelectorAll("[data-k]");for(var i=0;i<f.length;i++){var e=f[i];st.ans[e.getAttribute("data-k")]=(e.type==="checkbox")?e.checked:e.value;}}
 function val(k){return st.ans[k]===undefined?"":st.ans[k];}
 
-/* ---------- Мисије ---------- */
+/* ---------- Кораци ---------- */
 var MT={1:"Бројање",2:"Етикета и товарни лист",3:"Амбалажа",4:"Семафор",5:"Записник и порука"};
 function prog(){var o='<div class="prog">';for(var m=1;m<=5;m++){var c=(st.codes[st.s.id]&&st.codes[st.s.id][m])?'ok':(m===st.mission?'on':'');o+='<span class="'+c+'"></span>';}return o+'</div>';}
+function palDone(p){var m=st.mission;if(st.mode!=="s")return false;if(m===1)return val("c"+p.n)!=="";if(m===3)return seenDmg(p);if(m===4)return !!val("s"+p.n);return false;}
+function chipsHtml(s){var o='<div class="pchips">';s.pallets.forEach(function(q,i){var d=palDone(q);o+='<button class="chip'+(i===st.pal?' sel':'')+(d&&i!==st.pal?' done':'')+'" onclick="setPal('+i+')">П'+q.n+(d?' ✔':'')+'</button>';});return o+'</div>';}
+function screenHtml(title,sub,progH,sheetInner){
+ var s=st.s,o='<div id="scr" class="scr">';
+ o+='<div class="top"><button class="hm" onclick="home()" aria-label="Почетни екран">⌂</button><div class="tt"><b>'+title+'</b><small>'+sub+'</small>'+progH+'</div></div>';
+ o+=chipsHtml(s);
+ o+='<div class="stage" id="stage">'+stageHtml(s)+'</div>';
+ var lc='<div class="lchips">';s.pallets.forEach(function(q,i){lc+='<button class="chip'+(i===st.pal?' sel':'')+'" onclick="setPal('+i+')">П'+q.n+'</button>';});lc+='</div>';
+ o+='<div class="sheet" id="sheet"><div class="handle" id="handle"><span></span></div><div class="sbody">'+lc+sheetInner+'</div></div>';
+ o+=tlHtml(s)+'</div>';
+ return o;}
 
 function render(){
  var s=st.s;
  if(st.mode==="v")return renderV();
- var o='<header><h1>Сценарио '+s.id+' · Мисија '+st.mission+': '+MT[st.mission]+'</h1><p>'+esc(s.shipper)+' · '+s.date+'</p>'+prog()+'</header>';
- o+=tlHtml(s);
- o+=viewer(s);
- o+='<div class="card mission" id="mis">'+missionHtml()+'</div>';
- o+='<div style="text-align:center"><button class="link" onclick="home()">Почетни екран</button> <button class="link" onclick="tSkip()">Помоћ наставника</button></div>';
- h(o);restoreFb();}
+ var o=screenHtml('Сценарио '+s.id+' · Корак '+st.mission+': '+MT[st.mission],esc(s.shipper)+' · '+s.date,prog(),stepHtml()+'<div class="help"><button class="link" onclick="tSkip()">Помоћ наставника</button></div>');
+ h(o,true);restoreFb();}
 var lastFb=null;
 function restoreFb(){if(lastFb){var e=document.getElementById("fb");if(e){e.className="fb "+lastFb[0];e.innerHTML=lastFb[1];}}}
 
-function missionHtml(){
- var s=st.s,m=st.mission,o='<h2><span class="n">'+m+'</span>'+MT[m]+'</h2>';
+function stepHtml(){
+ var s=st.s,m=st.mission,p=s.pallets[st.pal],N=s.pallets.length;
+ var o='<div class="sh"><b>Корак '+m+' · '+MT[m]+'</b><span class="tl">П'+p.n+' · '+(st.pal+1)+' од '+N+'</span></div>';
  if(st.codes[s.id]&&st.codes[s.id][m]){return o+doneHtml();}
  if(m===1){
-  o+='<p>Изброј колете на свакој палети. Окрени палету: изброј слојеве са стране, а одозго погледај колико колета има у слоју и да ли неко место фали. Оштећена кутија се броји као колето; оштећења бележиш у мисији 3.</p>';
-  s.pallets.forEach(function(p){o+='<div class="row-in"><span class="pn">П'+p.n+'</span><input type="number" inputmode="numeric" data-k="c'+p.n+'" value="'+esc(val("c"+p.n))+'" placeholder="колета"><span class="tlq">ТЛ: '+tlQty(s)+'</span></div>';});
+  o+='<div class="row-in"><span class="pn">П'+p.n+'</span><input type="number" inputmode="numeric" data-k="c'+p.n+'" value="'+esc(val("c"+p.n))+'" placeholder="колета" oninput="chipMark()"><span class="tlq">ТЛ: '+tlQty(s)+'</span></div>';
+  o+='<p class="ins">Окрени палету: изброј слојеве са стране, а одозго колико колета има у слоју и да ли неко место фали. Додиром можеш да обележиш кутије док бројиш. Оштећена кутија се броји као колето.</p>';
+  o+=doneList(function(q){return val("c"+q.n)!==""?val("c"+q.n):null;});
   o+='<h3>Које палете немају број колета као у товарном листу?</h3>'+palCheck("q");
  }
  if(m===2){
-  o+='<p>За сваку палету отвори „Етикета” и упореди податке са товарним листом: роба, шифра артикла, LOT'+(s.rok?', рок трајања према датуму утовара':'')+(s.temp?', температура робе':'')+'.</p><h3>Које палете се не слажу са товарним листом?</h3>'+palCheck("k");
+  o+='<p class="ins">За сваку палету отвори „Етикета” и упореди податке са товарним листом (језичак десно): роба, шифра артикла, LOT'+(s.rok?', рок трајања према датуму утовара':'')+(s.temp?', температура робе':'')+'.</p><h3>Које палете се не слажу са товарним листом?</h3>'+palCheck("k");
  }
  if(m===3){
-  o+='<p>Прегледај сваку палету са свих страна, одозго и палету испод робе. За сваку палету означи шта је оштећено. Оштећења изгледају као сличице на постеру.</p><p class="small">Изабери палету (П…), окрени је на слици изнад, па означи оштећења за ту палету.</p><div class="chips">';
-  s.pallets.forEach(function(q,i){o+='<button class="chip'+(i===st.pal?' sel':'')+'" onclick="setPal('+i+')">П'+q.n+'</button>';});
-  o+='</div>';
-  var p=s.pallets[st.pal];
-  o+='<h3>Палета П'+p.n+'</h3><div class="dm">';
-  for(var t=1;t<=10;t++)o+='<label class="cb"><input type="checkbox" data-k="d'+p.n+'_'+t+'"'+(val("d"+p.n+"_"+t)?' checked':'')+'>'+t+'. '+DMG[t]+'</label>';
-  o+='<label class="cb" style="grid-column:1/-1"><input type="checkbox" data-k="d'+p.n+'_0"'+(val("d"+p.n+"_0")?' checked':'')+'>Нема оштећења</label></div>';
-  o+='<p class="small">Прегледано: '+s.pallets.map(function(q){return seenDmg(q)?'П'+q.n+' ✔':'П'+q.n+' –';}).join(' · ')+'</p>';
+  o+='<div class="dm" style="margin-top:6px">';
+  for(var t=1;t<=10;t++)o+='<label class="cb"><input type="checkbox" data-k="d'+p.n+'_'+t+'"'+(val("d"+p.n+"_"+t)?' checked':'')+' onchange="chipMark()">'+t+'. '+DMG[t]+'</label>';
+  o+='<label class="cb" style="grid-column:1/-1"><input type="checkbox" data-k="d'+p.n+'_0"'+(val("d"+p.n+"_0")?' checked':'')+' onchange="chipMark()">Нема оштећења</label></div>';
+  o+=doneList(function(q){return seenDmg(q)?'✔':null;});
+  o+='<p class="ins">Окрени палету и прегледај све стране, врх и палету испод робе. Оштећења изгледају као сличице на постеру.</p>';
  }
  if(m===4){
-  o+='<p>За сваку палету изабери одлуку по семафору: зелено – утовари; жуто – утовари уз примедбу и записник; црвено – не утоварај. Додирни оштећену кутију на слици да видиш да ли је роба унутра читава.</p>';
-  s.pallets.forEach(function(p){var v=val("s"+p.n);o+='<div class="row-in"><span class="pn">П'+p.n+'</span><div class="sem" style="flex:1"><button class="g'+(v==="g"?' sel':'')+'" onclick="sem('+p.n+',\'g\')">Зелено</button><button class="y'+(v==="y"?' sel':'')+'" onclick="sem('+p.n+',\'y\')">Жуто</button><button class="r'+(v==="r"?' sel':'')+'" onclick="sem('+p.n+',\'r\')">Црвено</button></div></div>';});
+  var v=val("s"+p.n);
+  o+='<div class="row-in"><span class="pn">П'+p.n+'</span><div class="sem" style="flex:1"><button class="g'+(v==="g"?' sel':'')+'" onclick="sem('+p.n+',\'g\')">Зелено</button><button class="y'+(v==="y"?' sel':'')+'" onclick="sem('+p.n+',\'y\')">Жуто</button><button class="r'+(v==="r"?' sel':'')+'" onclick="sem('+p.n+',\'r\')">Црвено</button></div></div>';
+  o+='<div class="dots">';s.pallets.forEach(function(q,i){var x=val("s"+q.n);o+='<button class="dot '+(x||'')+'" onclick="setPal('+i+')">П'+q.n+'</button>';});o+='</div>';
+  o+='<p class="ins">Зелено – утовари; жуто – утовари уз примедбу и записник; црвено – не утоварај. Додирни оштећену кутију на слици да видиш да ли је роба унутра читава.</p>';
  }
  if(m===5){
-  o+='<p><b>1.</b> Попуни руком образац „Записник о уоченом оштећењу робе/терета при утовару”. Подаци за заглавље:</p>';
-  o+='<div class="paper"><div>Датум и време утовара: '+s.date+' у '+s.time+'</div><div>Место утовара: '+esc(s.place)+'</div><div>Превозник: '+esc(s.carrier)+'</div><div>Возач: твоје име и презиме</div><div>Регистрација возила: '+s.reg+'</div><div>Наручилац/пошиљалац: '+esc(s.shipper)+'</div></div>';
-  o+='<p>У табелу записника упиши сваку палету са проблемом: шта, где, колико и узрок ако је познат.</p>';
-  o+='<h3>2. Које палете си уписао у записник?</h3>'+palCheck("z");
-  o+='<h3>3. Коју поруку шаљеш диспечеру?</h3>';
+  o+='<p class="ins">Попуни записник овде и у свесци. Податке за заглавље узми из товарног листа (језичак десно). У табелу упиши сваку палету са проблемом: шта, где, колико и узрок ако је познат.</p>';
+  o+=zapForm();
+  o+='<h3>Коју поруку шаљеш диспечеру?</h3>';
   msgOpts().forEach(function(t,i){var v=val("msg");o+='<button class="opt'+(v===String(i)?' sel':'')+'" onclick="pickMsg('+i+')">'+esc(t.txt)+'</button>';});
  }
  o+='<button class="btn wide" style="margin-top:10px" onclick="check()">Провери</button><div id="fb"></div>';
  return o;}
+function doneList(f){var o='<p class="small">Урађено: ';o+=st.s.pallets.map(function(q){var x=f(q);return x!==null?'<b class="okc">П'+q.n+' '+(x==='✔'?'✔':'('+esc(x)+')')+'</b>':'П'+q.n+' –';}).join(' · ');return o+'</p>';}
+function chipMark(){keep();var c=document.querySelector(".pchips");if(!c)return;var t=document.createElement("div");t.innerHTML=chipsHtml(st.s);c.replaceWith(t.firstChild);}
 
 function seenDmg(p){for(var t=0;t<=10;t++)if(val("d"+p.n+"_"+t))return true;return false;}
 function palCheck(pre){var o='<div class="grid g4">';st.s.pallets.forEach(function(p){o+='<label class="cb"><input type="checkbox" data-k="'+pre+p.n+'"'+(val(pre+p.n)?' checked':'')+'>П'+p.n+'</label>';});o+='</div><label class="cb"><input type="checkbox" data-k="'+pre+'0"'+(val(pre+"0")?' checked':'')+'>Ниједна</label>';return o;}
@@ -428,57 +528,137 @@ function msgOpts(){
  var all="Утовар завршен. Утоварено свих "+s.pallets.length+" палета, без примедби. Крећем на истовар.";
  var sw=L.r.length?"Утовар завршен. Утоварено "+s.pallets.length+" палета. Палете бр. "+seqTxt(L.r)+" имају мања оштећења амбалаже. Нису утоварене палете бр. "+seqTxt(L.y)+".":"Утовар завршен. Утоварено "+loaded.length+" палета. Оштећења нису фотографисана, записник ћу написати после истовара.";
  var a=[{txt:ok,ok:1},{txt:all,ok:0},{txt:sw,ok:0}];
- var sh=s.id==="А"?0:(typeof s.id==="number"?s.id%3:0);
+ var sh=typeof s.id==="number"?s.id%3:0;
  return a.slice(sh).concat(a.slice(0,sh));}
 
+/* ---------- Записник ---------- */
+var ZH=[["dt","Датум и време утовара","нпр. 05.02.2025 у 14:40"],["place","Место утовара",""],["carrier","Превозник (назив)",""],["driver","Возач (измишљено име)","нпр. Марко Марковић"],["reg","Регистрација возила",""],["shipper","Наручилац/пошиљалац",""]];
+var PROB=DMG.slice(0).concat(["Мањак колета","Вишак колета","Погрешна роба или шифра","Други LOT","Истекао рок трајања","Температура изван прописане"]);
+/* PROB[1..10] = оштећења са постера; 11 мањак, 12 вишак, 13 погрешна роба/шифра, 14 LOT, 15 рок, 16 температура */
+function zapForm(){var s=st.s,n=Math.max(1,+val("zn")||1);
+ var o='<div class="zap"><div class="zt">ЗАПИСНИК О УОЧЕНОМ ОШТЕЋЕЊУ РОБЕ/ТЕРЕТА ПРИ УТОВАРУ</div>';
+ ZH.forEach(function(f){o+='<label class="zf"><span>'+f[1]+'</span><input type="text" data-k="zh_'+f[0]+'" value="'+esc(val("zh_"+f[0]))+'" placeholder="'+f[2]+'" autocomplete="off"></label>';});
+ o+='<div class="zrh">Опис уочених оштећења</div>';
+ for(var i=0;i<n;i++){
+  o+='<div class="zrow"><div class="zr1"><select data-k="z_p_'+i+'"><option value="">Палета</option>';
+  s.pallets.forEach(function(p){o+='<option value="'+p.n+'"'+(String(val("z_p_"+i))===String(p.n)?' selected':'')+'>П'+p.n+'</option>';});
+  o+='</select><select data-k="z_t_'+i+'"><option value="">Шта је проблем?</option>';
+  for(var t=1;t<PROB.length;t++)o+='<option value="'+t+'"'+(String(val("z_t_"+i))===String(t)?' selected':'')+'>'+(t<=10?t+'. ':'')+PROB[t]+'</option>';
+  o+='</select><button class="zx" onclick="zDel('+i+')" aria-label="Обриши ред">✕</button></div>';
+  o+='<textarea data-k="z_d_'+i+'" rows="2" placeholder="Опис: где, колико, узрок ако је познат">'+esc(val("z_d_"+i))+'</textarea></div>';}
+ o+='<button class="btn sec wide" onclick="zAdd()">+ Додај ред</button>';
+ o+='<label class="zf"><span>Утоваривач/оператер (измишљено име)</span><input type="text" data-k="zh_loader" value="'+esc(val("zh_loader"))+'" autocomplete="off"></label>';
+ return o+'</div>';}
+function zAdd(){keep();st.ans.zn=Math.max(1,+val("zn")||1)+1;render();}
+function zDel(i){keep();var n=Math.max(1,+val("zn")||1);for(var j=i;j<n-1;j++){["p","t","d"].forEach(function(k){st.ans["z_"+k+"_"+j]=val("z_"+k+"_"+(j+1));});}["p","t","d"].forEach(function(k){delete st.ans["z_"+k+"_"+(n-1)];});st.ans.zn=Math.max(1,n-1);render();}
+function zRows(){var n=Math.max(1,+val("zn")||1),r=[];for(var i=0;i<n;i++){var p=val("z_p_"+i),t=val("z_t_"+i),d=String(val("z_d_"+i)).trim();if(p||t||d)r.push({p:p?+p:null,t:t?+t:null,tTxt:t?PROB[+t]:"",d:d});}return r;}
+function expProbs(s,p){var e=[];(p.dmg||[]).forEach(function(d){e.push({t:d.t,alt:d.alt||[]});});var a=actual(s,p),q=tlQty(s);if(a<q)e.push({t:11,alt:[]});if(a>q)e.push({t:12,alt:[]});var L=lab(s,p);if(L.sifra!==s.sifra)e.push({t:13,alt:[]});if(L.lot!==s.lot)e.push({t:14,alt:[]});if(L.rok&&d2n(L.rok)<d2n(s.date))e.push({t:15,alt:[]});if(s.temp&&(L.temp<s.temp.min||L.temp>s.temp.max))e.push({t:16,alt:[]});return e;}
+var LAT={"А":"A","В":"B","Е":"E","К":"K","М":"M","Н":"H","О":"O","Р":"P","С":"C","Т":"T","Х":"X","У":"Y","Ј":"J","З":"Z","Ш":"Š","Ђ":"Đ","Ж":"Ž","Ч":"Č","Ћ":"Ć"};
+function norm(t){return String(t||"").toUpperCase().replace(/[„“”"'’.,:;()\-–—\s]/g,"");}
+function normReg(t){return norm(t).replace(/./g,function(c){return LAT[c]||c;});}
+function near(a,b){a=norm(a);b=norm(b);if(!a||!b)return false;return a===b||(a.length>=b.length*0.6&&b.indexOf(a)>=0)||(b.length>=a.length*0.6&&a.indexOf(b)>=0);}
+function autoScore(){var s=st.s,rows=zRows(),hd=0,hx={};
+ hx.dt=norm(val("zh_dt")).indexOf(norm(s.date))>=0&&norm(val("zh_dt")).indexOf(norm(s.time))>=0;
+ hx.place=near(val("zh_place"),s.place);hx.carrier=near(val("zh_carrier"),s.carrier);hx.shipper=near(val("zh_shipper"),s.shipper);
+ hx.reg=normReg(val("zh_reg"))===normReg(s.reg);hx.driver=String(val("zh_driver")).trim().length>=3;
+ for(var k in hx)if(hx[k])hd++;
+ var L=lists(s),E=L.y.concat(L.r),G=[];rows.forEach(function(r){if(r.p&&G.indexOf(r.p)<0)G.push(r.p);});
+ var tp=G.filter(function(n){return E.indexOf(n)>=0;}).length,fp=G.length-tp,fn=E.length-tp;
+ var tot=0,ok=0,used={};
+ E.forEach(function(n){var p=s.pallets.filter(function(q){return q.n===n;})[0];expProbs(s,p).forEach(function(e){tot++;var hit=rows.some(function(r,i){var m=r.p===n&&(r.t===e.t||e.alt.indexOf(r.t)>=0);if(m)used[i]=1;return m;});if(hit)ok++;});});
+ var extra=rows.filter(function(r,i){return !used[i];}).length;
+ var dOk=rows.filter(function(r){return r.d.length>=15;}).length;
+ var pal=(tp)/Math.max(1,E.length+fp),pro=ok/Math.max(1,tot+extra),des=rows.length?dOk/rows.length:0;
+ var pct=Math.round(100*(0.2*hd/6+0.3*pal+0.4*pro+0.1*des));
+ return {hdr:hd,hx:hx,palOk:tp,palExp:E.length,palExtra:fp,palMiss:fn,probOk:ok,probTot:tot,probExtra:extra,descOk:dOk,rows:rows.length,pct:pct};}
+
+function wrapText(x,t,maxW){var w=String(t).split(/\s+/),lines=[],cur="";w.forEach(function(word){var tt=cur?cur+" "+word:word;if(x.measureText(tt).width>maxW&&cur){lines.push(cur);cur=word;}else cur=tt;});if(cur)lines.push(cur);return lines.length?lines:[""];}
+function zImage(rec){var c=document.createElement("canvas"),W=1240;c.width=W;c.height=1754;var x=c.getContext("2d");
+ x.fillStyle="#fff";x.fillRect(0,0,W,1754);x.fillStyle="#1F2A44";x.textBaseline="top";
+ x.font="bold 34px Arial";var tl=wrapText(x,"ЗАПИСНИК О УОЧЕНОМ ОШТЕЋЕЊУ РОБЕ/ТЕРЕТА ПРИ УТОВАРУ",1040);var y=70;tl.forEach(function(l){x.textAlign="center";x.fillText(l,W/2,y);y+=44;});x.textAlign="left";y+=24;
+ x.font="26px Arial";
+ ZH.forEach(function(f){x.fillStyle="#5A6478";x.fillText(f[1]+":",90,y);x.fillStyle="#1B1F27";x.fillText(rec.header[f[0]]||"",470,y);x.strokeStyle="#B8C0CE";x.setLineDash([4,4]);x.beginPath();x.moveTo(470,y+34);x.lineTo(1150,y+34);x.stroke();x.setLineDash([]);y+=54;});
+ y+=20;x.font="bold 28px Arial";x.fillStyle="#1F2A44";x.fillText("Опис уочених оштећења",90,y);y+=46;
+ x.fillStyle="#1F2A44";x.fillRect(90,y,1060,46);x.fillStyle="#fff";x.font="bold 24px Arial";x.fillText("Бр. палете",104,y+11);x.fillText("Опис оштећења",330,y+11);y+=46;
+ x.font="24px Arial";
+ var rows=rec.rows.length?rec.rows:[{p:"",tTxt:"",d:""}];
+ rows.forEach(function(r){var lines=wrapText(x,(r.tTxt?r.tTxt+(r.d?" – ":""):"")+r.d,790);var rh=Math.max(48,lines.length*32+16);x.strokeStyle="#9AA4B5";x.strokeRect(90,y,220,rh);x.strokeRect(310,y,840,rh);x.fillStyle="#1B1F27";x.fillText(r.p?"П"+r.p:"",104,y+12);lines.forEach(function(l,i){x.fillText(l,326,y+12+i*32);});y+=rh;});
+ y+=36;x.font="26px Arial";x.fillStyle="#5A6478";x.fillText("Потписи:",90,y);y+=44;x.fillStyle="#1B1F27";
+ x.fillText("Возач: "+(rec.header.driver||""),90,y);x.fillText("Утоваривач/оператер: "+(rec.header.loader||""),620,y);y+=60;
+ if(rec.msg){x.font="bold 26px Arial";x.fillStyle="#1F2A44";x.fillText("Порука диспечеру:",90,y);y+=40;x.font="24px Arial";x.fillStyle="#1B1F27";wrapText(x,rec.msg,1060).forEach(function(l){x.fillText(l,90,y);y+=32;});}
+ x.font="20px Arial";x.fillStyle="#5A6478";x.fillText("Ученик: "+rec.uid+" · записник бр. "+rec.seq+" · "+(rec.mode==="v"?"провера, варијанта ":"вежба, сценарио ")+rec.sid+" · "+rec.when+" · T02.06",90,1690);
+ return c.toDataURL("image/png");}
+function nowTxt(){var d=new Date();function z(n){return String(n).padStart(2,"0");}return z(d.getDate())+"."+z(d.getMonth()+1)+"."+d.getFullYear()+" "+z(d.getHours())+":"+z(d.getMinutes());}
+function sendHtml(){var s=st.s,k=st.mode+s.id,list=st.sent[k]||[];
+ var o='<div class="sendbox"><button class="btn wide" id="sendBtn" onclick="sendZ()">Пошаљи записник наставнику</button><div id="sendfb">'+(list.length?'<div class="fb good">Послато: записник бр. '+list.join(", ")+'</div>':'')+'</div>';
+ if(list.length)o+='<button class="btn sec wide" style="margin-top:6px" onclick="newZ()">Нови записник</button>';
+ return o+'<p class="small">Шифра ученика: <b>'+UID+'</b>. Упиши је у свеску.</p></div>';}
+function newZ(){if(!confirm("Почети нови, празан записник?"))return;Object.keys(st.ans).forEach(function(k){if(/^z(h_|_|msg|n)/.test(k))delete st.ans[k];});st.ans.zn=1;render();}
+function sendZ(){keep();var s=st.s,fbx=document.getElementById("sendfb"),btn=document.getElementById("sendBtn");
+ var rows=zRows();if(!rows.length){fbx.innerHTML='<div class="fb bad">Упиши бар један ред у записник.</div>';return;}
+ if(!SEND_URL){fbx.innerHTML='<div class="fb bad">Слање још није подешено. Покажи записник наставнику.</div>';return;}
+ var hdr={};ZH.forEach(function(f){hdr[f[0]]=String(val("zh_"+f[0])).trim();});hdr.loader=String(val("zh_loader")).trim();
+ var msg=st.mode==="v"?String(val("zmsg")).trim():(val("msg")!==""?msgOpts()[+val("msg")].txt:"");
+ var rec={unit:"T02.06",uid:UID,seq:SEQ+1,mode:st.mode,sid:String(s.id),when:nowTxt(),rid:UID+"-"+Date.now(),header:hdr,rows:rows,msg:msg,auto:autoScore(),stepCodes:st.mode==="s"?(st.codes[s.id]||{}):{}};
+ rec.image=zImage(rec).split(",")[1];
+ btn.disabled=true;fbx.innerHTML='<div class="fb">Шаљем…</div>';
+ function ok(){SEQ=rec.seq;var k=st.mode+s.id;st.sent[k]=(st.sent[k]||[]).concat([rec.seq]);save();keep();render();}
+ function fail(){btn.disabled=false;fbx.innerHTML='<div class="fb bad">Записник није послат. Провери интернет и покушај поново.</div>';}
+ var body=JSON.stringify(rec);
+ fetch(SEND_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:body}).then(function(r){return r.json();}).then(function(j){if(j&&j.ok)ok();else fail();})
+ .catch(function(){fetch(SEND_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:body}).then(ok).catch(fail);});}
+
+/* ---------- Провера корака ---------- */
 function setOf(pre){var a=[];st.s.pallets.forEach(function(p){if(val(pre+p.n))a.push(p.n);});return a;}
 function same(a,b){if(a.length!==b.length)return false;for(var i=0;i<a.length;i++)if(a[i]!==b[i])return false;return true;}
 function check(){
  keep();var s=st.s,m=st.mission,bad=null,inc=false,tr=st.tries[s.id+"_"+m]||0;
- if(m===1){var wrong=0,empty=0,wl1=[];s.pallets.forEach(function(p){var v=val("c"+p.n);if(v==="")empty++;else if(+v!==actual(s,p)){wrong++;wl1.push(p.n);}});
+ if(m===1){var wrong=0,empty=0,wl1=[],el=[];s.pallets.forEach(function(p){var v=val("c"+p.n);if(v===""){empty++;el.push(p.n);}else if(+v!==actual(s,p)){wrong++;wl1.push(p.n);}});
   var exp=s.pallets.filter(function(p){return qtyBad(s,p);}).map(function(p){return p.n;}),got=setOf("q");
-  if(empty){bad="Упиши број колета за сваку палету.";inc=true;}
+  if(empty){bad="Упиши број колета за сваку палету. Недостаје: П"+el.join(", П")+".";inc=true;}
   else if(wrong)bad="Број колета није тачан на "+wrong+" палет"+(wrong===1?"и":"е")+". Окрени палету и погледај је одозго."+(tr>=2?wrongList(wl1):"");
   else if(!exp.length&&!val("q0")&&!got.length){bad="Бројеви су тачни. Сада означи палете које се не слажу са товарним листом (или „Ниједна”).";inc=true;}
   else if(!same(exp,got)||(exp.length&&val("q0")))bad="Бројеви колета су тачни, али избор палета није. Упореди свој број са бројем из товарног листа.";}
  if(m===2){var e2=s.pallets.filter(function(p){return contentBad(s,p);}).map(function(p){return p.n;}),g2=setOf("k");
   if(!g2.length&&!val("k0")){bad="Означи палете које се не слажу (или „Ниједна”).";inc=true;}
   else if(!same(e2,g2)||(e2.length&&val("k0")))bad="Избор није тачан. Отвори етикету сваке палете и упореди је ред по ред са товарним листом.";}
- if(m===3){var miss=0,wr=0,wl=[];s.pallets.forEach(function(p){if(!seenDmg(p)){miss++;return;}var e=dmgSet(p),al=altSet(p),ok=true;for(var t=1;t<=10;t++){var c=!!val("d"+p.n+"_"+t);if(c!==!!e[t]&&!(c&&al[t]))ok=false;}if(!!val("d"+p.n+"_0")!==!(p.dmg&&p.dmg.length))ok=false;if(!ok){wr++;wl.push(p.n);}});
-  if(miss){bad="Ниси означио "+miss+" палет"+(miss===1?"у":"е")+". Изабери сваку палету у реду П… и означи оштећења или „Нема оштећења”.";inc=true;}
+ if(m===3){var miss=0,wr=0,wl=[],ml=[];s.pallets.forEach(function(p){if(!seenDmg(p)){miss++;ml.push(p.n);return;}var e=dmgSet(p),al=altSet(p),ok=true;for(var t=1;t<=10;t++){var c=!!val("d"+p.n+"_"+t);if(c!==!!e[t]&&!(c&&al[t]))ok=false;}if(!!val("d"+p.n+"_0")!==!(p.dmg&&p.dmg.length))ok=false;if(!ok){wr++;wl.push(p.n);}});
+  if(miss){bad="Ниси означио палет"+(miss===1?"у":"е")+" П"+ml.join(", П")+". Изабери палету горе и означи оштећења или „Нема оштећења”.";inc=true;}
   else if(wr)bad="Нетачно на "+wr+" палет"+(wr===1?"и":"е")+". Окрени палету и погледај је са свих страна, одозго и одоздо."+(tr>=2?wrongList(wl):"");}
- if(m===4){var w4=0,e4=0,wl4=[];s.pallets.forEach(function(p){var v=val("s"+p.n);if(!v)e4++;else if(v!==decision(s,p)){w4++;wl4.push(p.n);}});
-  if(e4){bad="Изабери одлуку за сваку палету.";inc=true;}else if(w4)bad="Одлука није тачна на "+w4+" палет"+(w4===1?"и":"е")+". Сети се: погрешна роба или количина, цурење, поломљена палета, нестабилан терет и оштећена роба значе црвено."+(tr>=2?wrongList(wl4):"");}
- if(m===5){var L=lists(s),ez=L.y.concat(L.r).sort(function(a,b){return a-b;}),gz=setOf("z"),mo=msgOpts();
-  if(!same(ez,gz))bad="У записник иду све палете са проблемом: и жуте и црвене.";
+ if(m===4){var w4=0,e4=0,wl4=[],el4=[];s.pallets.forEach(function(p){var v=val("s"+p.n);if(!v){e4++;el4.push(p.n);}else if(v!==decision(s,p)){w4++;wl4.push(p.n);}});
+  if(e4){bad="Изабери одлуку за сваку палету. Недостаје: П"+el4.join(", П")+".";inc=true;}else if(w4)bad="Одлука није тачна на "+w4+" палет"+(w4===1?"и":"е")+". Сети се: погрешна роба или количина, цурење, поломљена палета, нестабилан терет и оштећена роба значе црвено."+(tr>=2?wrongList(wl4):"");}
+ if(m===5){var L=lists(s),ez=L.y.concat(L.r).sort(function(a,b){return a-b;}),gz=[],mo=msgOpts();zRows().forEach(function(r){if(r.p&&gz.indexOf(r.p)<0)gz.push(r.p);});gz.sort(function(a,b){return a-b;});
+  if(!zRows().length){bad="Упиши у записник палете са проблемом.";inc=true;}
+  else if(!same(ez,gz))bad="У записник иду све палете са проблемом, и жуте и црвене, и ниједна друга.";
   else if(val("msg")===""||!mo[+val("msg")].ok)bad="Изабери поруку која тачно каже шта је утоварено, шта иде уз записник и шта није утоварено.";}
  var k=s.id+"_"+m;if(!inc)st.tries[k]=(st.tries[k]||0)+1;
- if(bad){lastFb=["bad",bad];var e=document.getElementById("fb");e.className="fb bad";e.innerHTML=bad;return;}
+ if(bad){lastFb=["bad",bad];var e=document.getElementById("fb");e.className="fb bad";e.innerHTML=bad;if(st.sheet==="min")setSheet("half");e.scrollIntoView({block:"nearest"});return;}
  finish("");}
 function finish(suf){var s=st.s,m=st.mission,k=s.id+"_"+m;
  if(!st.codes[s.id])st.codes[s.id]={};
  st.codes[s.id][m]=mcode(s.id,m)+"-"+(suf||(st.tries[k]||1));save();lastFb=null;render();}
 function doneHtml(){var s=st.s,m=st.mission,c=st.codes[s.id][m];
- var o='<div class="fb good">Мисија је решена. Упиши шифру у свеску: сценарио '+s.id+', мисија '+m+'.</div><div class="code">'+c+'</div><p class="small">Број после цртице је број покушаја.</p>';
- if(m<5)o+='<button class="btn wide" onclick="next()">Следећа мисија</button>';
- else{o+='<div class="fb good">Сценарио '+s.id+' је завршен. Предај записник наставнику.</div><div class="paper">';for(var i=1;i<=5;i++)o+='<div>Мисија '+i+': <b>'+st.codes[s.id][i]+'</b></div>';o+='</div><button class="btn sec wide" style="margin-top:8px" onclick="home()">Почетни екран</button>';}
+ var o='<div class="fb good">Корак је решен. Упиши шифру у свеску: сценарио '+s.id+', корак '+m+'.</div><div class="code">'+c+'</div><p class="small">Број после цртице је број покушаја.</p>';
+ if(m<5)o+='<button class="btn wide" onclick="next()">Следећи корак</button>';
+ else{o+='<div class="fb good">Сценарио '+s.id+' је завршен. Пошаљи записник наставнику.</div>'+sendHtml()+'<details class="zprev"><summary>Твој записник</summary>'+zapForm()+'</details><div class="paper">';for(var i=1;i<=5;i++)o+='<div>Корак '+i+': <b>'+st.codes[s.id][i]+'</b></div>';o+='</div><button class="btn sec wide" style="margin-top:8px" onclick="home()">Почетни екран</button>';}
  return o;}
-function next(){st.mission++;st.view="3d";st.pal=0;lastFb=null;render();}
+function next(){st.mission++;st.view="3d";st.pal=0;st.lbl=false;st.sheet=st.mission===5?"full":"half";lastFb=null;render();}
 function tSkip(){var c=prompt("Шифра наставника:");if(c===null)return;if(c.trim()==="2106"){st.tries[st.s.id+"_"+st.mission]=0;finish("Н");}else alert("Шифра није тачна.");}
 
 /* ---------- Провера А–Г ---------- */
 function renderV(){
- var s=st.s,o='<header><h1>Провера · варијанта '+s.id+'</h1><p>'+esc(s.shipper)+' · '+s.date+'</p></header>';
- o+='<div class="card"><h2>Задатак</h2><p>Ти си возач. Пре потписа товарног листа провери терет. Одговоре пиши у свеску, а записник на обрасцу.</p><ol class="task">';
+ var s=st.s,o='<div class="sh"><b>Провера · варијанта '+s.id+'</b><span class="tl">П'+s.pallets[st.pal].n+'</span></div>';
+ o+='<p class="ins">Ти си возач. Пре потписа товарног листа провери терет. Делове А и Б пиши у свеску. Записник попуни овде и у свесци.</p><ol class="task">';
  o+='<li><b>Део А.</b> Које оштећење има палета П'+s.partA[0]+', а које палета П'+s.partA[1]+'? Напиши назив оштећења са постера.</li>';
  o+='<li><b>Део Б.</b> Изброј колете на свакој палети. Направи табелу: палета, број из товарног листа, твој број. Које палете се не слажу са товарним листом, по количини или по подацима са етикете?</li>';
- o+='<li><b>Део В.</b> За сваку палету напиши одлуку по семафору (зелено, жуто или црвено) и зашто. Попуни записник за све палете са проблемом. Напиши поруку диспечеру: шта је утоварено, шта иде уз записник и шта није утоварено.</li></ol></div>';
- o+=tlHtml(s)+viewer(s);
- o+='<div class="card"><h3>Подаци за заглавље записника</h3><div class="paper"><div>Датум и време утовара: '+s.date+' у '+s.time+'</div><div>Место утовара: '+esc(s.place)+'</div><div>Превозник: '+esc(s.carrier)+'</div><div>Возач: твоје име и презиме</div><div>Регистрација возила: '+s.reg+'</div><div>Наручилац/пошиљалац: '+esc(s.shipper)+'</div></div></div>';
- o+='<div style="text-align:center"><button class="link" onclick="home()">Почетни екран</button></div>';
- h(o);}
+ o+='<li><b>Део В.</b> За сваку палету одлучи по семафору (зелено, жуто или црвено) и запиши зашто. Попуни записник за све палете са проблемом и напиши поруку диспечеру.</li></ol>';
+ o+=zapForm();
+ o+='<label class="zf"><span>Порука диспечеру: шта је утоварено, шта иде уз записник, шта није утоварено</span><textarea data-k="zmsg" rows="4">'+esc(val("zmsg"))+'</textarea></label>';
+ o+=sendHtml();
+ h(screenHtml('Провера · варијанта '+s.id,esc(s.shipper)+' · '+s.date,'',o),true);}
 
 home();
+
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js"}}</script>
 <script type="module">
@@ -493,13 +673,13 @@ renderer.setClearColor(0xF2F4F8,1);
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(34,1,0.05,50);
-let camDist=3.0;
+let zf=1,R0=1;
 scene.add(new THREE.HemisphereLight(0xffffff,0xa89878,2.0));
 const dl=new THREE.DirectionalLight(0xffffff,1.4);dl.position.set(2,4,3);scene.add(dl);
 const root=new THREE.Group();scene.add(root);
 const pg=new THREE.Group();root.add(pg);
 const PW=1.2,PD=0.8,PH=0.122,E=0.004;
-const M={wood:new THREE.MeshLambertMaterial({color:0xB9864B}),box:new THREE.MeshLambertMaterial({color:0xE9D3AC}),boxLow:new THREE.MeshLambertMaterial({color:0xCDB083}),
+const M={wood:new THREE.MeshLambertMaterial({color:0xB9864B}),box:new THREE.MeshLambertMaterial({color:0xE9D3AC}),boxLow:new THREE.MeshLambertMaterial({color:0xCDB083}),sel:new THREE.MeshLambertMaterial({color:0x4F8FD6}),
  film:new THREE.MeshBasicMaterial({color:0x9FCDEB,transparent:true,opacity:0.07,depthWrite:false}),
  ground:new THREE.MeshLambertMaterial({color:0xD5DAE3}),puddle:new THREE.MeshBasicMaterial({color:0x9BB9D6}),
  edge:new THREE.LineBasicMaterial({color:0x5E4728}),wedge:new THREE.LineBasicMaterial({color:0x1F2A44})};
@@ -511,7 +691,7 @@ const RECT={1:[18,10,64,48],2:[18,20,64,40],3:[18,14,64,46],4:[8,22,84,28],5:[30
 const TEX={};
 function labelTex(n){const c=document.createElement('canvas');c.width=256;c.height=128;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,256,128);x.strokeStyle='#1F2A44';x.lineWidth=6;x.strokeRect(3,3,250,122);x.fillStyle='#1F2A44';x.font='bold 54px Arial';x.fillText('П'+n,16,62);x.fillRect(16,80,220,7);x.fillRect(16,98,150,7);for(let i=0;i<14;i++)x.fillRect(150+i*7,20,i%3?3:5,40);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
 
-let pick=[],tapCb=null,curEl=null,curKey='',target=null,animT=0;
+let pick=[],H={},curEl=null,curKey='',target=null,animT=0;const SEL={};
 function addBox(w,h,d,x,y,z,mat,edge,ud){const g=new THREE.BoxGeometry(w,h,d);const m=new THREE.Mesh(g,mat);m.position.set(x,y,z);if(edge){const l=new THREE.LineSegments(new THREE.EdgesGeometry(g),edge);m.add(l);}m.userData=ud||{};pg.add(m);return m;}
 function decal(tex,rect,fw,fh,ud){const[rx,ry,rw,rh]=rect;const pw=fw*100/rw,ph=fh*70/rh;const g=new THREE.Group();
  const m=new THREE.Mesh(new THREE.PlaneGeometry(pw,ph),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,alphaTest:0.02,polygonOffset:true,polygonOffsetFactor:-4}));
@@ -548,7 +728,7 @@ function build(s,p){
   let x=-PW/2+w/2+c*w,y=PH+L*h+h/2,z=PD/2-d/2-r*d;
   if(s8&&L>=half)x+=0.05*(L-half+1);
   if(pro&&L===layers-1&&r===pro.r&&c===pro.c){if(pro.side==='right')x+=0.13;else if(pro.side==='left')x-=0.13;else if(pro.side==='back')z-=0.13;else z+=0.13;}
-  const m=addBox(w-0.01,h-0.008,d-0.01,x,y,z,L===layers-1?M.box:M.boxLow,M.edge,{box:1});
+  const bm=L===layers-1?M.box:M.boxLow;const m=addBox(w-0.01,h-0.008,d-0.01,x,y,z,bm,M.edge,{box:1,id:L+'_'+r+'_'+c,base:bm});
   pick.push(m);B[L+'_'+r+'_'+c]={x,y,z,w:w-0.01,h:h-0.008,d:d-0.01,m};
  }
  const stackTop=PH+layers*h;
@@ -569,46 +749,57 @@ function build(s,p){
   for(const[r,c]of cand){const b=B[L+'_'+r+'_'+c];if(b)return b;}return null;}
  dm.forEach(dd=>{const t=dd.t,ud={dmg:t,goods:dd.goods};
   if(t===4){dd.sides.forEach(sd=>{if(sd==='top')return;const fw=PH*84/28;const b={x:sd==='front'?-0.3:sd==='back'?0.3:0,y:PH/2,z:sd==='left'?-0.15:sd==='right'?0.15:0,w:PW,h:PH,d:PD};onFace(decal(TEX[4],RECT[4],fw,PH,ud),sd,b);});return;}
-  if(t===9){const b=pro&&B[(layers-1)+'_'+pro.r+'_'+pro.c];if(b)b.m.userData=ud;
+  if(t===9){const b=pro&&B[(layers-1)+'_'+pro.r+'_'+pro.c];if(b)Object.assign(b.m.userData,ud);
    const ex=pro.side==='right'?PW/2:pro.side==='left'?-PW/2:b?b.x:0,ez=pro.side==='back'?-PD/2:(pro.side==='front'?PD/2:(b?b.z:0));
    const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(ex,0,ez),new THREE.Vector3(ex,stackTop+0.16,ez)]);const ln=new THREE.Line(g,new THREE.LineDashedMaterial({color:0xB03A2E,dashSize:0.04,gapSize:0.03}));ln.computeLineDistances();pg.add(ln);return;}
-  if(t===8){const sd=dd.sides.includes('front')?'front':dd.sides.includes('back')?'back':'front';const b=pickBox(sd,8);if(b){const[fw,fh2]=faceWH(sd,b);onFace(decal(TEX.a8,RECT[8],fw,fh2,ud),sd,b);}
-   for(const k in B){const L=+k.split('_')[0];if(L>=half)B[k].m.userData=ud;}return;}
-  dd.sides.forEach(sd=>{const b=pickBox(sd,t);if(!b)return;b.m.userData=ud;const[fw,fh2]=faceWH(sd,b);onFace(decal(TEX[t],RECT[t],fw,fh2,ud),sd,b);});
+  if(t===8){const sd=dd.sides.includes('front')?'front':dd.sides.includes('back')?'back':'front';const b=pickBox(sd,8);if(b){const[fw,fh2]=faceWH(sd,b);onFace(decal(TEX.a8,RECT[8],fw,fh2,Object.assign({boxMesh:b.m},ud)),sd,b);}
+   for(const k in B){const L=+k.split('_')[0];if(L>=half)Object.assign(B[k].m.userData,ud);}return;}
+  dd.sides.forEach(sd=>{const b=pickBox(sd,t);if(!b)return;Object.assign(b.m.userData,ud);const[fw,fh2]=faceWH(sd,b);onFace(decal(TEX[t],RECT[t],fw,fh2,Object.assign({boxMesh:b.m},ud)),sd,b);});
   if(t===5){const sd=dd.sides.find(x=>x!=='top')||'front';const pd=new THREE.Mesh(new THREE.CircleGeometry(0.3,40),M.puddle);pd.rotation.x=-Math.PI/2;pd.scale.set(1.5,0.55,1);
    const off={front:[0.1,0.001,PD/2+0.14],back:[-0.1,0.001,-PD/2-0.14],right:[PW/2+0.14,0.001,0.05],left:[-PW/2-0.14,0.001,0.05]}[sd];pd.position.set(off[0],off[1],off[2]);if(sd==='left'||sd==='right')pd.rotation.z=Math.PI/2;pg.add(pd);}
  });
  pg.position.set(0,-(stackTop)/2-0.02,0);
+ R0=Math.sqrt(0.75*0.75+0.5*0.5+(stackTop/2+0.05)*(stackTop/2+0.05));
+ applySel();
 }
 /* окретање */
 const Q0=new THREE.Quaternion().setFromEuler(new THREE.Euler(0.42,-0.55,0,'XYZ'));
 const AX={x:new THREE.Vector3(1,0,0),y:new THREE.Vector3(0,1,0),z:new THREE.Vector3(0,0,1)};
 function turnTo(q){target=q.clone();animT=0;}
 function rot(a){const q=new THREE.Quaternion().setFromAxisAngle(AX[a],Math.PI/4);const base=target||root.quaternion;turnTo(q.multiply(base.clone()));}
-function reset(now){camDist=3.0;if(now){root.quaternion.copy(Q0);target=null;}else turnTo(Q0);if(tapCb)tapCb(null);}
+function reset(now){zf=1;if(now){root.quaternion.copy(Q0);target=null;}else turnTo(Q0);if(H.onTap)H.onTap(null);}
 function view(v){if(v==='top')turnTo(new THREE.Quaternion().setFromAxisAngle(AX.x,Math.PI/2));}
-function zoom(k){camDist=Math.min(6,Math.max(1.6,camDist*(k>0?0.85:1.18)));}
+function zoom(k){zf=Math.min(2.2,Math.max(0.45,zf*(k>0?0.85:1.18)));}
 /* додир и превлачење */
 const el=renderer.domElement,pts=new Map();let st0=null,moved=false,pd0=0;
 el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===1){st0=[e.clientX,e.clientY];moved=false;}else{moved=true;const a=[...pts.values()];pd0=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);}target=null;});
 el.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const prev=pts.get(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);
  if(pts.size===1){const dx=e.clientX-prev[0],dy=e.clientY-prev[1];if(Math.hypot(e.clientX-st0[0],e.clientY-st0[1])>6)moved=true;
   const qy=new THREE.Quaternion().setFromAxisAngle(AX.y,dx*0.011),qx=new THREE.Quaternion().setFromAxisAngle(AX.x,dy*0.011);root.quaternion.premultiply(qy).premultiply(qx);}
- else if(pts.size===2){const a=[...pts.values()];const dd=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(pd0>0){camDist=Math.min(6,Math.max(1.6,camDist*pd0/dd));}pd0=dd;}});
+ else if(pts.size===2){const a=[...pts.values()];const dd=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(pd0>0){zf=Math.min(2.2,Math.max(0.45,zf*pd0/dd));}pd0=dd;}});
 function up(e){if(!pts.has(e.pointerId))return;const single=pts.size===1;pts.delete(e.pointerId);if(single&&!moved)tap(e);}
 el.addEventListener('pointerup',up);el.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);});
 el.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1:-1);},{passive:false});
 const ray=new THREE.Raycaster();
-function tap(e){const r=el.getBoundingClientRect();const v=new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(v,camera);const hit=ray.intersectObjects(pick,false)[0];if(tapCb)tapCb(hit?hit.object.userData:null);}
+function selSet(){return SEL[curKey]||(SEL[curKey]=new Set());}
+function applySel(){const S=selSet();pick.forEach(o=>{if(o.userData.box&&o.userData.id)o.material=S.has(o.userData.id)?M.sel:o.userData.base;});if(H.onCount)H.onCount(S.size);}
+function clearSel(){selSet().clear();applySel();}
+function tap(e){const r=el.getBoundingClientRect();const v=new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(v,camera);const hit=ray.intersectObjects(pick,false)[0];
+ if(!hit){if(H.onTap)H.onTap(null);return;}
+ const u=hit.object.userData;if(u.label){if(H.onTap)H.onTap(u);return;}
+ const bx=u.box?hit.object:u.boxMesh;
+ if(bx&&bx.userData.id){const S=selSet(),id=bx.userData.id;if(S.has(id))S.delete(id);else S.add(id);applySel();}
+ if(H.onTap)H.onTap(bx?bx.userData:u);}
 /* приказ */
-function fit(){if(!curEl)return;const w=curEl.clientWidth||300,h=Math.round(w*0.92);renderer.setSize(w,h,false);el.style.height=h+'px';camera.aspect=w/h;camera.updateProjectionMatrix();}
-window.addEventListener('resize',fit);
-function mount(container,s,p,cb){tapCb=cb;curEl=container;container.appendChild(el);const k=s.id+'_'+p.n;if(k!==curKey){build(s,p);curKey=k;reset(true);}fit();}
+function fit(){if(!curEl)return;const w=Math.max(50,curEl.clientWidth||300),h=Math.max(50,curEl.clientHeight||Math.round(w*0.92));renderer.setSize(w,h,false);el.style.width=w+'px';el.style.height=h+'px';camera.aspect=w/h;camera.updateProjectionMatrix();}
+const ro=('ResizeObserver' in window)?new ResizeObserver(()=>fit()):null;window.addEventListener('resize',fit);
+function camDist(){const vf=camera.fov*Math.PI/180,hf=2*Math.atan(Math.tan(vf/2)*camera.aspect);return R0/Math.sin(Math.min(vf,hf)/2)*0.86*zf;}
+function mount(container,s,p,hd){H=hd||{};if(ro&&curEl)ro.unobserve(curEl);curEl=container;container.appendChild(el);if(ro)ro.observe(container);const k=s.mode+'_'+s.id+'_'+p.n;if(k!==curKey){curKey=k;build(s,p);reset(true);}else applySel();fit();}
 function loop(){requestAnimationFrame(loop);if(!curEl||!document.body.contains(curEl))return;
  if(target){animT=Math.min(1,animT+0.12);root.quaternion.slerp(target,animT);if(animT>=1){root.quaternion.copy(target);target=null;}}
- camera.position.set(0,0,camDist);camera.lookAt(0,0,0);renderer.render(scene,camera);}
+ camera.position.set(0,0,camDist());camera.lookAt(0,0,0);renderer.render(scene,camera);}
 Promise.all(ICON.map(svgTex).concat([svgTex(ARROW8)])).then(arr=>{for(let i=0;i<10;i++)TEX[i+1]=arr[i];TEX.a8=arr[10];
- window.P3D={ok:true,mount,rot,reset:()=>reset(false),zoom,view,_dbg:{root,camera,get pick(){return pick;},scene,renderer,set:q=>{root.quaternion.copy(q);target=null;},THREE}};loop();if(window.onP3D)window.onP3D();});
+ window.P3D={ok:true,mount,rot,reset:()=>reset(false),zoom,view,clearSel,_dbg:{root,camera,get pick(){return pick;},scene,renderer,set:q=>{root.quaternion.copy(q);target=null;},THREE}};loop();if(window.onP3D)window.onP3D();});
 }
 </script>
 </body>
