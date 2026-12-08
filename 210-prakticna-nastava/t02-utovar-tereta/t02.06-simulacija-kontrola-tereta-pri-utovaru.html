@@ -394,7 +394,7 @@ function drawTop(s,p){
 
 /* ---------- Стање ---------- */
 /* Адреса Google Apps Script веб-апликације која прима записнике (поставља наставник после објаве скрипте). */
-var SEND_URL = "";
+var SEND_URL = "https://script.google.com/macros/s/AKfycbzpoidhM5PY039r-7clbG2miqNSXJLx4dXvLmSVIVhqCGTeF9RTdaN4DWJNdAZ74KjaQg/exec";
 var st={mode:null,s:null,mission:1,pal:0,view:"3d",tries:{},codes:{},ans:{},sheet:"half",tlOpen:false,lbl:false,sent:{}};
 var UID="",SEQ=0;
 function save(){try{localStorage.setItem("t0206",JSON.stringify({codes:st.codes,uid:UID,seq:SEQ,sent:st.sent}));}catch(e){}}
