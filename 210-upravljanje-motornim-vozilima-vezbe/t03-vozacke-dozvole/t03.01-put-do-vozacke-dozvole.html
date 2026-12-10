@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>T03.01 Пут до возачке дозволе: школа и ауто-школа</title>
+<style>
+:root{color-scheme:light;--plava:#1F3A5F;--plava2:#2E5A8C;--svetla:#E8EEF6;--zelena:#1E7B4A;--zelena2:#DDF2E6;--crvena:#B3261E;--crvena2:#FBE3E1;--zuta:#F2B33D;--zuta2:#FFF4DA;--siva:#5A6478;--tekst:#1B1F27;--poz:#EEF1F6}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--poz);color:var(--tekst);line-height:1.5;font-size:17px}
+.wrap{max-width:680px;margin:0 auto;padding:0 12px 24px}
+header.top{background:var(--plava);color:#fff;padding:16px 14px 14px;border-radius:0 0 16px 16px;margin:0 -12px 0}
+header.top h1{margin:0 0 4px;font-size:21px;line-height:1.25}
+header.top p{margin:0;font-size:13px;opacity:.85}
+nav.tabs{position:sticky;top:0;z-index:5;display:flex;gap:8px;background:var(--poz);padding:10px 0}
+nav.tabs button{flex:1;font-size:17px;font-weight:700;padding:12px 8px;border-radius:12px;border:2px solid var(--plava);background:#fff;color:var(--plava);cursor:pointer}
+nav.tabs button[aria-selected="true"]{background:var(--plava);color:#fff}
+section.card{background:#fff;color:var(--tekst);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+h2{margin:0 0 10px;font-size:19px;color:var(--plava);line-height:1.3}
+h3{margin:12px 0 6px;font-size:17px;color:var(--plava)}
+.clan{font-size:12px;color:var(--siva);margin-top:8px}
+.hidden{display:none!important}
+/* услови */
+.uslovi{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.uslov{background:var(--svetla);border-radius:12px;padding:10px;display:flex;gap:8px;align-items:flex-start;font-size:15px;line-height:1.35}
+.uslov .ik{flex:0 0 34px;height:34px;border-radius:50%;background:var(--plava);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px}
+/* ток */
+.tok{list-style:none;margin:0;padding:0;position:relative}
+.tok li{position:relative;padding:0 0 14px 46px;font-size:16px}
+.tok li:before{content:"";position:absolute;left:16px;top:30px;bottom:0;width:3px;background:#C9D4E3}
+.tok li:last-child:before{display:none}
+.tok .br{position:absolute;left:0;top:0;width:35px;height:35px;border-radius:50%;background:var(--plava2);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.tok .br.isp{background:var(--zuta);color:#1B1F27}
+.tok .br.kraj{background:var(--zelena)}
+.tok b{display:block;font-size:17px}
+.napomena{background:var(--zuta2);border-left:5px solid var(--zuta);border-radius:8px;padding:8px 10px;font-size:15px;margin-top:6px}
+/* старост */
+.lestvica{display:flex;flex-direction:column;gap:6px}
+.red{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:center}
+.god{background:var(--plava);color:#fff;border-radius:10px;text-align:center;font-weight:800;padding:6px 0;font-size:16px}
+.kat{display:flex;flex-wrap:wrap;gap:6px}
+.kat span{background:var(--svetla);border-radius:8px;padding:4px 8px;font-size:15px;font-weight:700;color:var(--plava)}
+.kat span.uc{background:var(--zelena2);color:var(--zelena);border:2px solid var(--zelena)}
+.kat span small{font-weight:400;color:var(--tekst)}
+.legenda{font-size:14px;margin-top:8px;display:flex;gap:6px;align-items:center}
+.legenda i{display:inline-block;width:18px;height:18px;border-radius:5px;background:var(--zelena2);border:2px solid var(--zelena)}
+/* поређење */
+.poredi{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;line-height:1.35}
+.poredi th{background:var(--plava);color:#fff;padding:8px 6px;text-align:left;font-size:15px}
+.poredi th:first-child{border-radius:10px 0 0 0}.poredi th:last-child{border-radius:0 10px 0 0}
+.poredi td{padding:8px 6px;border-bottom:1px solid #DDE3EC;vertical-align:top}
+.poredi td:first-child{font-weight:700;color:var(--plava);width:28%}
+.poredi td.sk{background:#F2F8F4}
+.isto{background:var(--svetla);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:15px}
+.isto ul{margin:4px 0 0;padding-left:20px}
+/* пробна */
+.probna{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pr{border-radius:12px;padding:10px;font-size:15px;line-height:1.35}
+.pr.traje{background:var(--zelena2)}
+.pr.zab{background:var(--crvena2)}
+.pr b{display:block;font-size:20px}
+.zabrane{margin:8px 0 0;padding-left:20px;font-size:15px}
+/* игрица */
+.napredak{display:flex;gap:6px;margin:0 0 10px}
+.napredak span{flex:1;height:10px;border-radius:5px;background:#D5DDE8}
+.napredak span.ok{background:var(--zelena)}
+.napredak span.sad{background:var(--zuta)}
+.misija h2 small{display:block;font-size:13px;color:var(--siva);font-weight:600}
+.upustvo{font-size:16px;margin:0 0 10px}
+.opcije{display:flex;flex-direction:column;gap:8px}
+button.op{font:inherit;font-size:16px;text-align:left;padding:12px;border-radius:12px;border:2px solid #C3CEDD;background:#fff;color:var(--tekst);cursor:pointer;line-height:1.35}
+button.op.izabran{border-color:var(--plava);background:var(--svetla);font-weight:700}
+button.op.tacno{border-color:var(--zelena);background:var(--zelena2)}
+button.op.netacno{border-color:var(--crvena);background:var(--crvena2)}
+button.op:disabled{cursor:default;opacity:1}
+button.glavno{font:inherit;font-size:17px;font-weight:700;width:100%;padding:14px;border-radius:12px;border:0;background:var(--plava);color:#fff;cursor:pointer;margin-top:12px}
+button.glavno.sek{background:#fff;color:var(--plava);border:2px solid var(--plava)}
+.poruka{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:16px}
+.poruka.ok{background:var(--zelena2);color:#0F4D2C}
+.poruka.ne{background:var(--crvena2);color:#7A1712}
+.poruka.info{background:var(--zuta2);color:#5A3E00}
+.redosled{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;min-height:20px}
+.redosled div{background:var(--zelena2);border:2px solid var(--zelena);border-radius:10px;padding:8px 10px;font-weight:700;font-size:15px}
+.izjava{background:var(--svetla);border-radius:12px;padding:12px;font-size:17px;font-weight:600;margin-bottom:10px;min-height:76px}
+.tri{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.tri button{font:inherit;font-size:15px;font-weight:700;padding:12px 4px;border-radius:12px;border:2px solid var(--plava);background:#fff;color:var(--plava);cursor:pointer}
+.brojac{font-size:14px;color:var(--siva);margin-bottom:6px}
+.sifra{margin-top:12px;background:var(--plava);color:#fff;border-radius:14px;padding:14px;text-align:center}
+.sifra p{margin:0 0 4px;font-size:15px}
+.sifra strong{display:block;font-size:30px;letter-spacing:3px}
+.likovi{font-size:15px;color:var(--siva);margin:0 0 8px}
+.varijante{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.varijante button{font:inherit;font-size:20px;font-weight:800;padding:12px 0;border-radius:12px;border:2px solid var(--plava);background:#fff;color:var(--plava);cursor:pointer}
+.varijante button[aria-pressed="true"]{background:var(--plava);color:#fff}
+.zadatak{background:var(--svetla);border-radius:12px;padding:12px;font-size:16px}
+.zadatak .lik{background:#fff;border-radius:10px;padding:10px;margin-bottom:10px;border-left:5px solid var(--plava2)}
+.zadatak ol{margin:0;padding-left:0;list-style:none}
+.zadatak li{margin-bottom:10px}
+.zadatak li b.d{display:inline-block;background:var(--plava);color:#fff;border-radius:6px;padding:0 8px;margin-right:4px}
+footer{font-size:12px;color:var(--siva);padding:6px 2px 16px;line-height:1.45}
+@keyframes tres{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tres{animation:tres .25s 2}
+@media (max-width:400px){.uslovi,.probna{grid-template-columns:1fr}.poredi{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Пут до возачке дозволе: школа и ауто-школа</h1>
+<p>T03.01 · Управљање моторним возилима – вежбе · II разред · Возач моторних возила</p>
+</header>
+
+<nav class="tabs" role="tablist">
+<button id="t-info" role="tab" aria-selected="true" aria-controls="p-info">Инфографик</button>
+<button id="t-igra" role="tab" aria-selected="false" aria-controls="p-igra">Игрица</button>
+</nav>
+
+<!-- ============ ИНФОГРАФИК ============ -->
+<main id="p-info" role="tabpanel">
+
+<section class="card">
+<h2>1. Ко сме да управља возилом</h2>
+<p style="margin:0 0 10px;font-size:16px">Моторним возилом <b>самостално</b> управља само возач који испуњава прописане услове и има <b>возачку дозволу</b> за категорију тог возила. Возачку дозволу издаје лицу које испуњава свих шест услова:</p>
+<div class="uslovi">
+<div class="uslov"><span class="ik">1</span><span><b>Старосни услов</b> за категорију</span></div>
+<div class="uslov"><span class="ik">2</span><span><b>Здравствена способност</b> за управљање возилом</span></div>
+<div class="uslov"><span class="ik">3</span><span><b>Пребивалиште</b> у Србији или одобрен боравак најмање 6 месеци</span></div>
+<div class="uslov"><span class="ik">4</span><span>Положен <b>возачки испит</b> за ту категорију</span></div>
+<div class="uslov"><span class="ik">5</span><span>Положен <b>испит из прве помоћи</b></span></div>
+<div class="uslov"><span class="ik">6</span><span><b>Нема забрану</b> управљања моторним возилом</span></div>
+</div>
+<p class="clan">Закон о безбедности саобраћаја на путевима, чл. 178 и 179.</p>
+</section>
+
+<section class="card">
+<h2>2. Оспособљавање кандидата за возаче, корак по корак</h2>
+<ol class="tok">
+<li><span class="br">1</span><b>Теоријска обука</b>Може да почне најраније 12 месеци пре него што кандидат напуни године за категорију.</li>
+<li><span class="br isp">2</span><b>Теоријски испит</b>Полаже се после завршене теоријске обуке.</li>
+<li><span class="br">3</span><b>Практична обука у управљању возилом</b>Почиње тек после положеног теоријског испита. Кандидат вози само под надзором инструктора вожње.</li>
+<li><span class="br isp">4</span><b>Практични испит</b>Полаже се после завршене практичне обуке. Испитна комисија има два члана.</li>
+<li><span class="br kraj">✓</span><b>Возачка дозвола</b>Издаје је организациона јединица Министарства унутрашњих послова надлежна према пребивалишту.</li>
+</ol>
+<div class="napomena"><b>Возачки испит</b> = теоријски испит + практични испит. Поред тога, кандидат мора да заврши обуку из <b>прве помоћи</b> и положи испит из прве помоћи.</div>
+<p class="clan">ЗОБС, чл. 183, 206, 212, 216, 217, 232, 235, 236 и 241.</p>
+</section>
+
+<section class="card">
+<h2>3. Најмање године за категорију</h2>
+<div class="lestvica">
+<div class="red"><span class="god">16</span><div class="kat"><span>AM</span><span>A1</span><span>F</span></div></div>
+<div class="red"><span class="god">17</span><div class="kat"><span>B <small>(до 18 година само уз пратњу)</small></span></div></div>
+<div class="red"><span class="god">18</span><div class="kat"><span>A2</span><span>B1</span><span>C1</span><span>C1E</span><span class="uc">C, CE <small>ученик</small></span></div></div>
+<div class="red"><span class="god">21</span><div class="kat"><span>C</span><span>CE</span><span>D1</span><span>D1E</span></div></div>
+<div class="red"><span class="god">24</span><div class="kat"><span>D</span><span>DE</span><span>A</span></div></div>
+</div>
+<div class="legenda"><i></i> Ученик образовног профила возач моторних возила стиче C и CE са навршених 18 година.</div>
+<div class="napomena">Ко има <b>сертификат о стручној компетентности</b> (почетна квалификација), може да стекне C и CE са 18, а D са 21 годином. Пре категорија C1, C, D1 и D кандидат мора да има категорију B. <b>Наш пут: B → C → CE.</b></div>
+<p class="clan">ЗОБС, чл. 180 и 181.</p>
+</section>
+
+<section class="card">
+<h2>4. Школа или ауто-школа: поређење</h2>
+<table class="poredi">
+<thead><tr><th></th><th>Средња стручна школа</th><th>Ауто-школа</th></tr></thead>
+<tbody>
+<tr><td>Ко оспособљава</td><td class="sk">Средња стручна школа која образује возаче моторних возила</td><td>Привредно друштво (ауто-школа)</td></tr>
+<tr><td>Кога</td><td class="sk">Ученике профила возач моторних возила, у оквиру редовног наставног плана и програма</td><td>Свако лице које жели да постане возач</td></tr>
+<tr><td>Категорије C и CE</td><td class="sk"><b>18 година</b>; CE се може добити са 18 година после завршене школе</td><td><b>21 година</b>, или 18 година уз сертификат о стручној компетентности</td></tr>
+<tr><td>Пробна дозвола за B</td><td class="sk"><b>1 година</b>, ако је ученик положио испит за C или CE</td><td><b>2 године</b> (испит са 19 и више година) или <b>до 21. године</b> (испит пре 19)</td></tr>
+</tbody>
+</table>
+<div class="isto"><b>Исто за оба пута:</b>
+<ul>
+<li>теоријска обука, практична обука и возачки испит;</li>
+<li>исти возачки испит пред испитном комисијом (теоријски и практични);</li>
+<li>практична обука тек после положеног теоријског испита;</li>
+<li>испит из прве помоћи;</li>
+<li>категорија B пре категорије C.</li>
+</ul></div>
+<p class="clan">ЗОБС, чл. 180, 181, 182, 206, 207 и 232.</p>
+</section>
+
+<section class="card">
+<h2>5. Пробна возачка дозвола</h2>
+<p style="margin:0 0 10px;font-size:16px">Добија је ко <b>први пут</b> положи возачки испит за категорију A1, A2, A, B1 или B.</p>
+<div class="probna">
+<div class="pr traje">Важи<b>2 године</b>ако је испит положен са 19 или више година</div>
+<div class="pr traje">Важи<b>до 21. године</b>ако је испит положен пре 19. године</div>
+</div>
+<h3>Возач са пробном дозволом не сме да:</h3>
+<ul class="zabrane">
+<li>вози под дејством алкохола или психоактивних супстанци (ни у најмањој количини);</li>
+<li>вози од 23 до 6 часова;</li>
+<li>вози брже од 110 km/h на аутопуту, 90 km/h на мотопуту и 90% дозвољене брзине на осталим путевима;</li>
+<li>користи мобилни телефон без уређаја за слободне руке;</li>
+<li>сам вози возило категорије B снаге мотора веће од 80 kW.</li>
+</ul>
+<div class="napomena">Возач <b>млађи од 18 година</b> са дозволом за B вози само уз пратњу возача који има возачку дозволу најмање 5 година; у возилу су највише 3 особе, рачунајући и пратиоца.</div>
+<p class="clan">ЗОБС, чл. 182.</p>
+</section>
+
+<footer><b>Литература:</b> Закон о безбедности саобраћаја на путевима („Службени гласник РС”, бр. 41/2009 … 76/2023 и 19/2025).</footer>
+</main>
+
+<!-- ============ ИГРИЦА ============ -->
+<main id="p-igra" role="tabpanel" class="hidden">
+<section class="card">
+<h2>Два пута до волана</h2>
+<p class="likovi">Четири мисије. После сваке решене мисије добијаш <b>шифру</b>: упиши је у свеску. На крају те чека самосталан задатак.</p>
+<div class="napredak" id="napredak"><span></span><span></span><span></span><span></span><span></span></div>
+</section>
+
+<!-- Мисија 1 -->
+<section class="card misija" id="m1">
+<h2><small>Мисија 1 од 4</small>Шта је услов за возачку дозволу?</h2>
+<p class="upustvo">Додирни <b>све</b> тачне услове, па притисни „Провери”.</p>
+<div class="opcije" id="m1-op"></div>
+<button class="glavno" id="m1-prov">Провери</button>
+<div id="m1-por"></div>
+</section>
+
+<!-- Мисија 2 -->
+<section class="card misija hidden" id="m2">
+<h2><small>Мисија 2 од 4</small>Сложи редослед оспособљавања</h2>
+<p class="upustvo">Додируј кораке редом, од првог до последњег.</p>
+<div class="redosled" id="m2-niz"></div>
+<div class="opcije" id="m2-op"></div>
+<div id="m2-por"></div>
+</section>
+
+<!-- Мисија 3 -->
+<section class="card misija hidden" id="m3">
+<h2><small>Мисија 3 од 4</small>Школа, ауто-школа или обе?</h2>
+<p class="upustvo">За сваку тврдњу изабери на који пут се односи.</p>
+<div class="brojac" id="m3-br"></div>
+<div class="izjava" id="m3-iz"></div>
+<div class="tri"><button data-o="S">Школа</button><button data-o="A">Ауто-школа</button><button data-o="O">Обе</button></div>
+<div id="m3-por"></div>
+</section>
+
+<!-- Мисија 4 -->
+<section class="card misija hidden" id="m4">
+<h2><small>Мисија 4 од 4</small>Ко је у праву?</h2>
+<p class="upustvo">Прочитај ситуацију и изабери тачан одговор.</p>
+<div class="brojac" id="m4-br"></div>
+<div class="izjava" id="m4-iz"></div>
+<div class="opcije" id="m4-op"></div>
+<div id="m4-por"></div>
+</section>
+
+<!-- Самосталан задатак -->
+<section class="card hidden" id="m5">
+<h2>Самосталан задатак</h2>
+<p class="upustvo">Изабери варијанту коју ти је одредио наставник. Одговоре пиши у свеску, у три дела: <b>А</b>, <b>Б</b> и <b>В</b>.</p>
+<div class="varijante" id="var"><button data-v="0">А</button><button data-v="1">Б</button><button data-v="2">В</button><button data-v="3">Г</button></div>
+<div class="zadatak hidden" id="zad"></div>
+</section>
+
+<footer>Подаци у задацима (имена, године) измишљени су за потребе вежбе; правила су из Закона о безбедности саобраћаја на путевима.</footer>
+</main>
+</div>
+
+<script>
+(function(){
+"use strict";
+function $(id){return document.getElementById(id);}
+function mesaj(el,tip,html){el.innerHTML='<div class="poruka '+tip+'">'+html+'</div>';}
+function promesaj(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function tresi(el){el.classList.remove('tres');void el.offsetWidth;el.classList.add('tres');}
+
+/* картице */
+var tI=$('t-info'),tG=$('t-igra'),pI=$('p-info'),pG=$('p-igra');
+function tab(igra){tI.setAttribute('aria-selected',!igra);tG.setAttribute('aria-selected',igra);pI.classList.toggle('hidden',igra);pG.classList.toggle('hidden',!igra);window.scrollTo(0,0);}
+tI.onclick=function(){tab(false);};tG.onclick=function(){tab(true);};
+
+/* шифре */
+var SIFRE=['ВОЛАН','ИСПИТ','ПУТ','ДОЗВОЛА'];
+var napr=$('napredak').children;
+function stanje(n){for(var i=0;i<napr.length;i++){napr[i].className=i<n?'ok':(i===n?'sad':'');}}
+stanje(0);
+function sifra(n,cont,dalje){
+  var d=document.createElement('div');d.className='sifra';
+  d.innerHTML='<p>Мисија решена! Шифра за свеску:</p><strong>'+SIFRE[n]+'</strong>';
+  cont.appendChild(d);
+  var b=document.createElement('button');b.className='glavno';b.textContent=n<3?'Следећа мисија':'На самосталан задатак';
+  b.onclick=function(){b.disabled=true;stanje(n+1);var s=$(dalje);s.classList.remove('hidden');s.scrollIntoView({behavior:'smooth',block:'start'});};
+  cont.appendChild(b);
+}
+
+/* ===== Мисија 1 ===== */
+var M1=[
+ {t:'Навршене године прописане за категорију',ok:1},
+ {t:'Здравствена способност за управљање возилом',ok:1},
+ {t:'Пребивалиште у Србији или одобрен боравак најмање 6 месеци',ok:1},
+ {t:'Положен возачки испит за ту категорију',ok:1},
+ {t:'Положен испит из прве помоћи',ok:1},
+ {t:'Да лицу није изречена забрана управљања моторним возилом',ok:1},
+ {t:'Сопствено регистровано возило',ok:0},
+ {t:'Завршена средња школа',ok:0}
+];
+var m1op=$('m1-op'),m1b=[];
+promesaj(M1.slice()).forEach(function(u){
+  var b=document.createElement('button');b.className='op';b.textContent=u.t;b._ok=u.ok;
+  b.onclick=function(){b.classList.toggle('izabran');};
+  m1op.appendChild(b);m1b.push(b);
+});
+$('m1-prov').onclick=function(){
+  var pog=0,fale=0;
+  m1b.forEach(function(b){var iz=b.classList.contains('izabran');if(iz&&!b._ok)pog++;if(!iz&&b._ok)fale++;});
+  if(pog===0&&fale===0){
+    m1b.forEach(function(b){b.disabled=true;if(b._ok)b.classList.add('tacno');});
+    this.classList.add('hidden');mesaj($('m1-por'),'ok','Тачно! Шест услова из члана 179.');sifra(0,$('m1-por'),'m2');
+  }else{
+    var t=[];if(pog)t.push('изабрао си '+pog+' који није услов');if(fale)t.push('недостаје још '+fale+' услова');
+    mesaj($('m1-por'),'ne','Није још тачно: '+t.join(', ')+'. Погледај одељак 1 инфографика.');tresi(m1op);
+  }
+};
+
+/* ===== Мисија 2 ===== */
+var M2=['Теоријска обука','Теоријски испит','Практична обука уз инструктора вожње','Практични испит','Издавање возачке дозволе'];
+var m2k=0,m2op=$('m2-op'),m2niz=$('m2-niz');
+promesaj(M2.map(function(t,i){return {t:t,i:i};})).forEach(function(k){
+  var b=document.createElement('button');b.className='op';b.textContent=k.t;
+  b.onclick=function(){
+    if(k.i===m2k){
+      var d=document.createElement('div');d.textContent=(m2k+1)+'. '+k.t;m2niz.appendChild(d);b.remove();m2k++;$('m2-por').innerHTML='';
+      if(m2k===M2.length){mesaj($('m2-por'),'ok','Тачно! Практична обука почиње тек после положеног теоријског испита.');sifra(1,$('m2-por'),'m3');}
+    }else{
+      b.classList.add('netacno');tresi(b);setTimeout(function(){b.classList.remove('netacno');},600);
+      mesaj($('m2-por'),'ne','То није '+(m2k+1)+'. корак. Шта мора да буде готово пре тога?');
+    }
+  };
+  m2op.appendChild(b);
+});
+
+/* ===== Мисија 3 ===== */
+var M3=[
+ {t:'Оспособљавање изводи привредно друштво.',o:'A',z:'Ауто-школа је привредно друштво (чл. 207).'},
+ {t:'Оспособљавање је део редовног наставног плана и програма.',o:'S',z:'Ученике за возаче оспособљава средња стручна школа у оквиру наставног плана (чл. 207).'},
+ {t:'Категорија C са навршених 18 година, без сертификата о стручној компетентности.',o:'S',z:'То важи за ученика профила возач моторних возила (чл. 180).'},
+ {t:'Без сертификата о стручној компетентности категорија C тек са 21 годином.',o:'A',z:'Општи старосни услов за C је 21 година (чл. 180).'},
+ {t:'Практична обука почиње тек после положеног теоријског испита.',o:'O',z:'Правило важи за сваког кандидата (чл. 216).'},
+ {t:'Возачки испит има теоријски и практични део.',o:'O',z:'Испит је исти за све кандидате (чл. 232).'},
+ {t:'Пробна дозвола за B важи једну годину, јер је кандидат положио испит за C.',o:'S',z:'Изузетак за ученике који су положили испит за C или CE (чл. 182).'},
+ {t:'Пре категорије C мора се стећи категорија B.',o:'O',z:'Услов важи на оба пута (чл. 181).'},
+ {t:'Кандидат мора да положи испит из прве помоћи.',o:'O',z:'То је један од шест услова за дозволу (чл. 179).'}
+];
+var NAZ={S:'Школа',A:'Ауто-школа',O:'Обе'};
+var m3red=promesaj(M3.slice()),m3i=0,m3gr=0,m3gotovo=false;
+function m3pokazi(){$('m3-br').textContent='Тврдња '+(m3i+1)+' од '+m3red.length;$('m3-iz').textContent=m3red[m3i].t;}
+m3pokazi();
+Array.prototype.forEach.call(document.querySelectorAll('#m3 .tri button'),function(b){
+  b.onclick=function(){
+    if(m3gotovo)return;
+    var s=m3red[m3i];
+    if(b.dataset.o===s.o){
+      mesaj($('m3-por'),'ok','Тачно: '+NAZ[s.o]+'. '+s.z);m3i++;
+      if(m3i===m3red.length){m3gotovo=true;$('m3-br').textContent='Све тврдње су разврстане.';$('m3-iz').textContent='Браво!';sifra(2,$('m3-por'),'m4');}
+      else m3pokazi();
+    }else{
+      m3gr++;mesaj($('m3-por'),'ne','Није тачно. Покушај поново; погледај одељак 4 инфографика.');tresi($('m3-iz'));
+    }
+  };
+});
+
+/* ===== Мисија 4 ===== */
+var M4=[
+ {s:'Петар има 17 година и управо је добио возачку дозволу за категорију B. Може ли сам да вози до школе?',
+  o:['Може, јер има возачку дозволу.','Не може; до 18. године вози само уз пратњу возача који има дозволу најмање 5 година.','Може, али само ван насеља.'],t:1},
+ {s:'Јелена има 19 година, похађа ауто-школу и нема сертификат о стручној компетентности. Када најраније може да добије категорију C?',
+  o:['Одмах, са 19 година.','Са навршене 21 године.','Са навршене 24 године.'],t:1},
+ {s:'Марко је ученик профила возач моторних возила, има 18 година и категорију B. Може ли да добије категорију C?',
+  o:['Може, ученик тог профила стиче C са навршених 18 година.','Не може пре 21. године.','Може тек када заврши школу.'],t:0},
+ {s:'Ивана је први пут положила испит за категорију B са 20 година. Колико важи њена пробна дозвола?',
+  o:['Једну годину.','Две године.','До 21. године.'],t:1},
+ {s:'Немања је први пут положио испит за категорију B са 18 година у ауто-школи. До када важи његова пробна дозвола?',
+  o:['До навршене 21. године.','Две године.','Пет година.'],t:0},
+ {s:'Возач са пробном дозволом враћа се кући у 23.30. Шта закон каже?',
+  o:['Сме да вози, ако не прекорачи брзину.','Не сме да вози између 23 и 6 часова.','Сме да вози само по аутопуту.'],t:1}
+];
+var m4i=0,m4op=$('m4-op');
+function m4pokazi(){
+  var q=M4[m4i];$('m4-br').textContent='Ситуација '+(m4i+1)+' од '+M4.length;$('m4-iz').textContent=q.s;m4op.innerHTML='';
+  q.o.forEach(function(t,k){
+    var b=document.createElement('button');b.className='op';b.textContent=t;
+    b.onclick=function(){
+      if(k===q.t){
+        b.classList.add('tacno');Array.prototype.forEach.call(m4op.children,function(x){x.disabled=true;});
+        mesaj($('m4-por'),'ok','Тачно!');
+        setTimeout(function(){m4i++;$('m4-por').innerHTML='';if(m4i<M4.length)m4pokazi();else{$('m4-br').textContent='Све ситуације су решене.';$('m4-iz').textContent='Браво!';m4op.innerHTML='';mesaj($('m4-por'),'ok','Тачно!');sifra(3,$('m4-por'),'m5');}},900);
+      }else{b.classList.add('netacno');b.disabled=true;mesaj($('m4-por'),'ne','Није тачно. Покушај поново.');}
+    };
+    m4op.appendChild(b);
+  });
+}
+m4pokazi();
+
+/* ===== Самосталан задатак ===== */
+var V=[
+ {lik:'<b>Лука</b> је ученик профила возач моторних возила. Категорију B добио је са 17 година, а испит за категорију C положио је са навршених 18 година, у трећем разреду.',
+  a:'Наброј шест услова које Лука мора да испуни да би добио возачку дозволу за категорију C.',
+  b:'Колико важи Лукина пробна дозвола за категорију B? Са колико година може да добије категорију CE и под којим условом?',
+  v:'Да је Лука исту обуку похађао у ауто-школи, без сертификата о стручној компетентности, са колико година би могао да добије категорију C? Наведи две разлике између ова два пута.'},
+ {lik:'<b>Ана</b> има 20 година и завршила је гимназију. Обуку за категорију B похађа у ауто-школи. Испит за B положила је први пут са 20 година.',
+  a:'Наведи редом кораке оспособљавања кроз које Ана пролази до возачке дозволе.',
+  b:'Колико важи Анина пробна дозвола и колико ће година имати када истекне? Са колико година Ана може да добије категорију C ако нема сертификат о стручној компетентности?',
+  v:'Ана жели да вози камион што пре. Упореди два начина: да чека 21. годину или да прво стекне сертификат о стручној компетентности. Који услов мора да испуни у оба случаја пре категорије C?'},
+ {lik:'<b>Стефан</b> има 18 година и ради у продавници. Испит за категорију B положио је први пут са 18 година у ауто-школи и сада хоће да вози и камион.',
+  a:'Које услове, поред положеног возачког испита, Стефан мора да испуни да би добио возачку дозволу?',
+  b:'До када важи Стефанова пробна дозвола? Колико је то година од дана када је положио испит са 18 година? Са колико година може да добије категорију C без сертификата о стручној компетентности?',
+  v:'Да се Стефан уписао у средњу школу за профил возач моторних возила, шта би се променило у вези са категоријом C и трајањем пробне дозволе за B? Образложи.'},
+ {lik:'<b>Милица</b> је ученица трећег разреда профила возач моторних возила. Има 18 година, категорију B и положила је испит за категорију C. Желела би и категорију CE.',
+  a:'Које две целине има возачки испит и који испит, поред возачког, мора да положи сваки кандидат?',
+  b:'Када Милица може да добије категорију CE? Колико важи њена пробна дозвола за B, ако је испит за C положила као ученица?',
+  v:'Милицина другарица Јована (18 година) иде у гимназију и жели категорију CE. Упореди Милицин и Јованин пут до категорије CE: шта Јована мора да има или да сачека? Наведи два аргумента.'}
+];
+var zad=$('zad');
+Array.prototype.forEach.call(document.querySelectorAll('#var button'),function(b){
+  b.onclick=function(){
+    Array.prototype.forEach.call(document.querySelectorAll('#var button'),function(x){x.setAttribute('aria-pressed','false');});
+    b.setAttribute('aria-pressed','true');
+    var v=V[+b.dataset.v],n='АБВГ'.charAt(+b.dataset.v);
+    zad.innerHTML='<div class="lik"><b>Варијанта '+n+'.</b> '+v.lik+'</div><ol>'+
+      '<li><b class="d">А</b> '+v.a+'</li><li><b class="d">Б</b> '+v.b+'</li><li><b class="d">В</b> '+v.v+'</li></ol>'+
+      '<p style="margin:6px 0 0;font-size:14px;color:#5A6478">Одговоре пиши у свеску. За сваки одговор наведи и правило на које се ослањаш.</p>';
+    zad.classList.remove('hidden');
+  };
+});
+})();
+</script>
+</body>
+</html>
