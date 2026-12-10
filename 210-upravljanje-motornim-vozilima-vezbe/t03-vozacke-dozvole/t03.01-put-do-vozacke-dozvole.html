@@ -23,47 +23,53 @@ h2{margin:0 0 10px;font-size:19px;color:var(--plava);line-height:1.3}
 h3{margin:12px 0 6px;font-size:17px;color:var(--plava)}
 .clan{font-size:12px;color:var(--siva);margin-top:8px}
 .hidden{display:none!important}
-/* услови */
-.uslovi{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.uslov{background:var(--svetla);border-radius:12px;padding:10px;display:flex;gap:8px;align-items:flex-start;font-size:15px;line-height:1.35}
-.uslov .ik{flex:0 0 34px;height:34px;border-radius:50%;background:var(--plava);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px}
-/* ток */
-.tok{list-style:none;margin:0;padding:0;position:relative}
-.tok li{position:relative;padding:0 0 14px 46px;font-size:16px}
-.tok li:before{content:"";position:absolute;left:16px;top:30px;bottom:0;width:3px;background:#C9D4E3}
-.tok li:last-child:before{display:none}
-.tok .br{position:absolute;left:0;top:0;width:35px;height:35px;border-radius:50%;background:var(--plava2);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
-.tok .br.isp{background:var(--zuta);color:#1B1F27}
-.tok .br.kraj{background:var(--zelena)}
-.tok b{display:block;font-size:17px}
-.napomena{background:var(--zuta2);border-left:5px solid var(--zuta);border-radius:8px;padding:8px 10px;font-size:15px;margin-top:6px}
-/* старост */
-.lestvica{display:flex;flex-direction:column;gap:6px}
-.red{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:center}
-.god{background:var(--plava);color:#fff;border-radius:10px;text-align:center;font-weight:800;padding:6px 0;font-size:16px}
-.kat{display:flex;flex-wrap:wrap;gap:6px}
-.kat span{background:var(--svetla);border-radius:8px;padding:4px 8px;font-size:15px;font-weight:700;color:var(--plava)}
-.kat span.uc{background:var(--zelena2);color:var(--zelena);border:2px solid var(--zelena)}
-.kat span small{font-weight:400;color:var(--tekst)}
-.legenda{font-size:14px;margin-top:8px;display:flex;gap:6px;align-items:center}
-.legenda i{display:inline-block;width:18px;height:18px;border-radius:5px;background:var(--zelena2);border:2px solid var(--zelena)}
-/* поређење */
-.poredi{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;line-height:1.35}
-.poredi th{background:var(--plava);color:#fff;padding:8px 6px;text-align:left;font-size:15px}
-.poredi th:first-child{border-radius:10px 0 0 0}.poredi th:last-child{border-radius:0 10px 0 0}
-.poredi td{padding:8px 6px;border-bottom:1px solid #DDE3EC;vertical-align:top}
-.poredi td:first-child{font-weight:700;color:var(--plava);width:28%}
-.poredi td.sk{background:#F2F8F4}
-.isto{background:var(--svetla);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:15px}
-.isto ul{margin:4px 0 0;padding-left:20px}
-/* пробна */
-.probna{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.pr{border-radius:12px;padding:10px;font-size:15px;line-height:1.35}
-.pr.traje{background:var(--zelena2)}
-.pr.zab{background:var(--crvena2)}
-.pr b{display:block;font-size:20px}
-.zabrane{margin:8px 0 0;padding-left:20px;font-size:15px}
-/* игрица */
+/* инфографик */
+svg.i{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.ic6{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ic6 div{background:var(--svetla);border-radius:12px;padding:10px 4px 8px;text-align:center;font-size:14px;font-weight:700;line-height:1.2;color:var(--plava)}
+.ic6 svg.i{width:36px;height:36px;display:block;margin:0 auto 6px}
+.ic6 div.cr svg{color:var(--crvena)}
+.ic6 div.ze svg{color:var(--zelena)}
+.lanac{display:flex;align-items:flex-start;justify-content:space-between}
+.lanac .k{flex:1 1 0;min-width:0;text-align:center;font-size:12px;font-weight:700;line-height:1.2;color:var(--plava)}
+.lanac .k span{display:flex;width:48px;height:48px;margin:0 auto 4px;border-radius:50%;background:var(--plava2);color:#fff;align-items:center;justify-content:center}
+.lanac .k.isp span{background:var(--zuta);color:#1B1F27}
+.lanac .k.kr span{background:var(--zelena)}
+.lanac .k svg.i{width:26px;height:26px}
+.lanac .s{flex:0 0 10px;text-align:center;color:#9AA8BC;font-weight:800;padding-top:12px;font-size:16px}
+.traka{display:flex;align-items:center;gap:8px;background:var(--zuta2);border-radius:10px;padding:8px 10px;font-size:14px;margin-top:10px;line-height:1.3}
+.traka svg.i{width:26px;height:26px;color:var(--crvena)}
+.god5{display:flex;flex-direction:column;gap:6px}
+.gr{display:grid;grid-template-columns:44px 40px 1fr;gap:8px;align-items:center;background:var(--svetla);border-radius:12px;padding:6px 8px}
+.gr b.g{background:var(--plava);color:#fff;border-radius:9px;text-align:center;font-size:17px;padding:4px 0}
+.gr svg.i{width:36px;height:36px;color:var(--plava)}
+.gr .t{font-size:15px;line-height:1.25}
+.gr .t b{color:var(--plava);font-size:16px}
+.gr.uc{background:var(--zelena2);border:2px solid var(--zelena)}
+.gr.uc b.g{background:var(--zelena)}
+.gr.uc svg.i,.gr.uc .t b{color:var(--zelena)}
+.dva{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.put{border-radius:14px;padding:10px 8px;font-size:14px;line-height:1.3}
+.put.s{background:var(--zelena2);border:2px solid var(--zelena)}
+.put.a{background:var(--svetla);border:2px solid var(--plava2)}
+.put h3{margin:0 0 8px;font-size:16px;display:flex;align-items:center;gap:6px}
+.put.s h3{color:var(--zelena)}.put.a h3{color:var(--plava)}
+.put h3 svg.i{width:32px;height:32px}
+.put .st{background:#fff;border-radius:9px;padding:6px 8px;margin-bottom:6px}
+.put .st small{display:block;color:var(--siva);font-size:12px;font-weight:600}
+.put .st b{font-size:17px}
+.isto2{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.isto2 span{display:flex;align-items:center;gap:5px;background:var(--svetla);border-radius:20px;padding:4px 10px 4px 6px;font-size:13px;font-weight:700;color:var(--plava)}
+.isto2 svg.i{width:20px;height:20px}
+.isto2 .n{background:none;padding-left:0;color:var(--tekst)}
+.trajanje{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.trajanje div{background:var(--zelena2);border-radius:12px;padding:8px;text-align:center;font-size:13px;line-height:1.25}
+.trajanje b{display:block;font-size:22px;color:var(--zelena)}
+.zab4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.zab4 div{display:flex;align-items:center;gap:8px;background:var(--crvena2);border-radius:12px;padding:8px;font-size:14px;font-weight:700;line-height:1.2;color:#7A1712}
+.zab4 svg.i{width:32px;height:32px;color:var(--crvena)}
+.clan{font-size:12px;color:var(--siva);margin-top:8px}
+/* активност */
 .napredak{display:flex;gap:6px;margin:0 0 10px}
 .napredak span{flex:1;height:10px;border-radius:5px;background:#D5DDE8}
 .napredak span.ok{background:var(--zelena)}
@@ -115,98 +121,117 @@ footer{font-size:12px;color:var(--siva);padding:6px 2px 16px;line-height:1.45}
 
 <nav class="tabs" role="tablist">
 <button id="t-info" role="tab" aria-selected="true" aria-controls="p-info">Инфографик</button>
-<button id="t-igra" role="tab" aria-selected="false" aria-controls="p-igra">Игрица</button>
+<button id="t-igra" role="tab" aria-selected="false" aria-controls="p-igra">Активност</button>
 </nav>
 
 <!-- ============ ИНФОГРАФИК ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-kal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3"/></symbol>
+<symbol id="i-srce" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/><path d="M7.5 12h2.5l1-2 2 4 1-2h2.5"/></symbol>
+<symbol id="i-kuca" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
+<symbol id="i-volan" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 14.5V21M9.6 11.2L3.4 9.6M14.4 11.2l6.2-1.6"/></symbol>
+<symbol id="i-krst" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 7.5v9M7.5 12h9"/></symbol>
+<symbol id="i-stit" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+<symbol id="i-knjiga" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14"/><path d="M8 7h8M8 11h6"/></symbol>
+<symbol id="i-test" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 9l1.5 1.5 3-3M8.5 15l1.5 1.5 3-3"/></symbol>
+<symbol id="i-zastava" viewBox="0 0 24 24"><path d="M5 21V4h12l-2.5 4 2.5 4H5"/></symbol>
+<symbol id="i-kartica" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><circle cx="8" cy="12" r="2.2"/><path d="M13 10h5M13 14h4"/></symbol>
+<symbol id="i-motor" viewBox="0 0 24 24"><circle cx="5" cy="16" r="3.5"/><circle cx="19" cy="16" r="3.5"/><path d="M5 16l4-6h5l5 6M9 10L8 7H5.5M14 10l1.5-3H18"/></symbol>
+<symbol id="i-auto" viewBox="0 0 24 24"><path d="M2.5 16.5v-4l2.5-1 2.5-4h8l3 4 3 1v4z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></symbol>
+<symbol id="i-kamion" viewBox="0 0 24 24"><rect x="2" y="5" width="12" height="10" rx="1"/><path d="M14 8.5h4l3.5 3.5v3H14z"/><circle cx="6" cy="17" r="2"/><circle cx="17.5" cy="17" r="2"/></symbol>
+<symbol id="i-bus" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="14" rx="2"/><path d="M3 10.5h18M9 3.5v7M15 3.5v7"/><circle cx="7.5" cy="19" r="1.8"/><circle cx="16.5" cy="19" r="1.8"/></symbol>
+<symbol id="i-skola" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5M22 9v6"/></symbol>
+<symbol id="i-as" viewBox="0 0 24 24"><path d="M2.5 18v-4l2.5-1 2.5-4h8l3 4 3 1v4z"/><circle cx="7" cy="18.5" r="1.8"/><circle cx="17" cy="18.5" r="1.8"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M12 7v2"/></symbol>
+<symbol id="i-casa" viewBox="0 0 24 24"><path d="M7 3h10l-1 8a4 4 0 0 1-8 0z"/><path d="M12 15v5M8.5 20h7M3 3l18 18"/></symbol>
+<symbol id="i-mesec" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+<symbol id="i-brzina" viewBox="0 0 24 24"><path d="M3.5 17a8.5 8.5 0 1 1 17 0"/><path d="M12 17l4.5-5"/><circle cx="12" cy="17" r="1.3"/></symbol>
+<symbol id="i-tel" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2M3 3l18 18"/></symbol>
+<symbol id="i-ljudi" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="8" r="3"/><path d="M2.5 20c0-3 2.5-5 5.5-5s5.5 2 5.5 5M11 20c0-3 2.5-5 5.5-5s5 2 5 5"/></symbol>
+</svg>
 <main id="p-info" role="tabpanel">
 
 <section class="card">
-<h2>1. Ко сме да управља возилом</h2>
-<p style="margin:0 0 10px;font-size:16px">Моторним возилом <b>самостално</b> управља само возач који испуњава прописане услове и има <b>возачку дозволу</b> за категорију тог возила. Возачку дозволу издаје лицу које испуњава свих шест услова:</p>
-<div class="uslovi">
-<div class="uslov"><span class="ik">1</span><span><b>Старосни услов</b> за категорију</span></div>
-<div class="uslov"><span class="ik">2</span><span><b>Здравствена способност</b> за управљање возилом</span></div>
-<div class="uslov"><span class="ik">3</span><span><b>Пребивалиште</b> у Србији или одобрен боравак најмање 6 месеци</span></div>
-<div class="uslov"><span class="ik">4</span><span>Положен <b>возачки испит</b> за ту категорију</span></div>
-<div class="uslov"><span class="ik">5</span><span>Положен <b>испит из прве помоћи</b></span></div>
-<div class="uslov"><span class="ik">6</span><span><b>Нема забрану</b> управљања моторним возилом</span></div>
+<h2>1. Шест услова за возачку дозволу</h2>
+<div class="ic6">
+<div><svg class="i"><use href="#i-kal"/></svg>Године</div>
+<div class="cr"><svg class="i"><use href="#i-srce"/></svg>Здравље</div>
+<div><svg class="i"><use href="#i-kuca"/></svg>Пребивалиште</div>
+<div><svg class="i"><use href="#i-volan"/></svg>Возачки испит</div>
+<div class="cr"><svg class="i"><use href="#i-krst"/></svg>Прва помоћ</div>
+<div class="ze"><svg class="i"><use href="#i-stit"/></svg>Без забране</div>
 </div>
-<p class="clan">Закон о безбедности саобраћаја на путевима, чл. 178 и 179.</p>
+<p class="clan">ЗОБС, чл. 178 и 179</p>
 </section>
 
 <section class="card">
-<h2>2. Оспособљавање кандидата за возаче, корак по корак</h2>
-<ol class="tok">
-<li><span class="br">1</span><b>Теоријска обука</b>Може да почне најраније 12 месеци пре него што кандидат напуни године за категорију.</li>
-<li><span class="br isp">2</span><b>Теоријски испит</b>Полаже се после завршене теоријске обуке.</li>
-<li><span class="br">3</span><b>Практична обука у управљању возилом</b>Почиње тек после положеног теоријског испита. Кандидат вози само под надзором инструктора вожње.</li>
-<li><span class="br isp">4</span><b>Практични испит</b>Полаже се после завршене практичне обуке. Испитна комисија има два члана.</li>
-<li><span class="br kraj">✓</span><b>Возачка дозвола</b>Издаје је организациона јединица Министарства унутрашњих послова надлежна према пребивалишту.</li>
-</ol>
-<div class="napomena"><b>Возачки испит</b> = теоријски испит + практични испит. Поред тога, кандидат мора да заврши обуку из <b>прве помоћи</b> и положи испит из прве помоћи.</div>
-<p class="clan">ЗОБС, чл. 183, 206, 212, 216, 217, 232, 235, 236 и 241.</p>
-</section>
-
-<section class="card">
-<h2>3. Најмање године за категорију</h2>
-<div class="lestvica">
-<div class="red"><span class="god">16</span><div class="kat"><span>AM</span><span>A1</span><span>F</span></div></div>
-<div class="red"><span class="god">17</span><div class="kat"><span>B <small>(до 18 година само уз пратњу)</small></span></div></div>
-<div class="red"><span class="god">18</span><div class="kat"><span>A2</span><span>B1</span><span>C1</span><span>C1E</span><span class="uc">C, CE <small>ученик</small></span></div></div>
-<div class="red"><span class="god">21</span><div class="kat"><span>C</span><span>CE</span><span>D1</span><span>D1E</span></div></div>
-<div class="red"><span class="god">24</span><div class="kat"><span>D</span><span>DE</span><span>A</span></div></div>
+<h2>2. Пут до дозволе</h2>
+<div class="lanac">
+<div class="k"><span><svg class="i"><use href="#i-knjiga"/></svg></span>Теорија</div><div class="s">›</div>
+<div class="k isp"><span><svg class="i"><use href="#i-test"/></svg></span>Испит из теорије</div><div class="s">›</div>
+<div class="k"><span><svg class="i"><use href="#i-volan"/></svg></span>Вожња</div><div class="s">›</div>
+<div class="k isp"><span><svg class="i"><use href="#i-zastava"/></svg></span>Испит из вожње</div><div class="s">›</div>
+<div class="k kr"><span><svg class="i"><use href="#i-kartica"/></svg></span>Дозвола</div>
 </div>
-<div class="legenda"><i></i> Ученик образовног профила возач моторних возила стиче C и CE са навршених 18 година.</div>
-<div class="napomena">Ко има <b>сертификат о стручној компетентности</b> (почетна квалификација), може да стекне C и CE са 18, а D са 21 годином. Пре категорија C1, C, D1 и D кандидат мора да има категорију B. <b>Наш пут: B → C → CE.</b></div>
-<p class="clan">ЗОБС, чл. 180 и 181.</p>
+<div class="traka"><svg class="i"><use href="#i-krst"/></svg><span><b>+ испит из прве помоћи.</b> Вожња тек после положеног испита из теорије, само уз инструктора.</span></div>
+<p class="clan">ЗОБС, чл. 206, 216, 217, 232 и 241</p>
 </section>
 
 <section class="card">
-<h2>4. Школа или ауто-школа: поређење</h2>
-<table class="poredi">
-<thead><tr><th></th><th>Средња стручна школа</th><th>Ауто-школа</th></tr></thead>
-<tbody>
-<tr><td>Ко оспособљава</td><td class="sk">Средња стручна школа која образује возаче моторних возила</td><td>Привредно друштво (ауто-школа)</td></tr>
-<tr><td>Кога</td><td class="sk">Ученике профила возач моторних возила, у оквиру редовног наставног плана и програма</td><td>Свако лице које жели да постане возач</td></tr>
-<tr><td>Категорије C и CE</td><td class="sk"><b>18 година</b>; CE се може добити са 18 година после завршене школе</td><td><b>21 година</b>, или 18 година уз сертификат о стручној компетентности</td></tr>
-<tr><td>Пробна дозвола за B</td><td class="sk"><b>1 година</b>, ако је ученик положио испит за C или CE</td><td><b>2 године</b> (испит са 19 и више година) или <b>до 21. године</b> (испит пре 19)</td></tr>
-</tbody>
-</table>
-<div class="isto"><b>Исто за оба пута:</b>
-<ul>
-<li>теоријска обука, практична обука и возачки испит;</li>
-<li>исти возачки испит пред испитном комисијом (теоријски и практични);</li>
-<li>практична обука тек после положеног теоријског испита;</li>
-<li>испит из прве помоћи;</li>
-<li>категорија B пре категорије C.</li>
-</ul></div>
-<p class="clan">ЗОБС, чл. 180, 181, 182, 206, 207 и 232.</p>
+<h2>3. Од колико година?</h2>
+<div class="god5">
+<div class="gr"><b class="g">16</b><svg class="i"><use href="#i-motor"/></svg><span class="t"><b>AM, A1</b> мопед, мотоцикл</span></div>
+<div class="gr"><b class="g">17</b><svg class="i"><use href="#i-auto"/></svg><span class="t"><b>B</b> до 18 само уз пратњу</span></div>
+<div class="gr uc"><b class="g">18</b><svg class="i"><use href="#i-kamion"/></svg><span class="t"><b>C, CE</b> ученик профила возач</span></div>
+<div class="gr"><b class="g">21</b><svg class="i"><use href="#i-kamion"/></svg><span class="t"><b>C, CE</b> остали (18 уз сертификат)</span></div>
+<div class="gr"><b class="g">24</b><svg class="i"><use href="#i-bus"/></svg><span class="t"><b>D</b> аутобус (21 уз сертификат)</span></div>
+</div>
+<div class="traka" style="background:var(--svetla)"><svg class="i" style="color:var(--plava)"><use href="#i-auto"/></svg><span>Прво <b>B</b>, па <b>C</b>. Наш пут: <b>B → C → CE</b>.</span></div>
+<p class="clan">ЗОБС, чл. 180 и 181; сертификат = сертификат о стручној компетентности</p>
+</section>
+
+<section class="card">
+<h2>4. Школа или ауто-школа?</h2>
+<div class="dva">
+<div class="put s"><h3><svg class="i"><use href="#i-skola"/></svg>Школа</h3>
+<div class="st"><small>Ко обучава</small>школа, по наставном плану</div>
+<div class="st"><small>C и CE</small><b>18</b> година</div>
+<div class="st"><small>Пробна B</small><b>1</b> година (после испита за C)</div>
+</div>
+<div class="put a"><h3><svg class="i"><use href="#i-as"/></svg>Ауто-школа</h3>
+<div class="st"><small>Ко обучава</small>привредно друштво</div>
+<div class="st"><small>C и CE</small><b>21</b> (18 уз сертификат)</div>
+<div class="st"><small>Пробна B</small><b>2</b> год. / до 21.</div>
+</div>
+</div>
+<div class="isto2"><span class="n"><b>Исто:</b></span>
+<span><svg class="i"><use href="#i-knjiga"/></svg>обука</span>
+<span><svg class="i"><use href="#i-test"/></svg>исти испит</span>
+<span><svg class="i"><use href="#i-krst"/></svg>прва помоћ</span>
+<span><svg class="i"><use href="#i-auto"/></svg>B пре C</span>
+</div>
+<p class="clan">ЗОБС, чл. 180, 181, 182, 207 и 232</p>
 </section>
 
 <section class="card">
 <h2>5. Пробна возачка дозвола</h2>
-<p style="margin:0 0 10px;font-size:16px">Добија је ко <b>први пут</b> положи возачки испит за категорију A1, A2, A, B1 или B.</p>
-<div class="probna">
-<div class="pr traje">Важи<b>2 године</b>ако је испит положен са 19 или више година</div>
-<div class="pr traje">Важи<b>до 21. године</b>ако је испит положен пре 19. године</div>
+<div class="trajanje">
+<div><b>2 године</b>испит са 19 и више</div>
+<div><b>до 21.</b>испит пре 19. године</div>
 </div>
-<h3>Возач са пробном дозволом не сме да:</h3>
-<ul class="zabrane">
-<li>вози под дејством алкохола или психоактивних супстанци (ни у најмањој количини);</li>
-<li>вози од 23 до 6 часова;</li>
-<li>вози брже од 110 km/h на аутопуту, 90 km/h на мотопуту и 90% дозвољене брзине на осталим путевима;</li>
-<li>користи мобилни телефон без уређаја за слободне руке;</li>
-<li>сам вози возило категорије B снаге мотора веће од 80 kW.</li>
-</ul>
-<div class="napomena">Возач <b>млађи од 18 година</b> са дозволом за B вози само уз пратњу возача који има возачку дозволу најмање 5 година; у возилу су највише 3 особе, рачунајући и пратиоца.</div>
-<p class="clan">ЗОБС, чл. 182.</p>
+<div class="zab4">
+<div><svg class="i"><use href="#i-casa"/></svg>0,0 алкохола</div>
+<div><svg class="i"><use href="#i-mesec"/></svg>не од 23 до 6 ч</div>
+<div><svg class="i"><use href="#i-brzina"/></svg>110 · 90 · 90%</div>
+<div><svg class="i"><use href="#i-tel"/></svg>без телефона у руци</div>
+</div>
+<div class="traka" style="background:var(--svetla)"><svg class="i" style="color:var(--plava)"><use href="#i-ljudi"/></svg><span><b>Млађи од 18:</b> само уз пратиоца са дозволом најмање 5 година.</span></div>
+<p class="clan">ЗОБС, чл. 182; 110 km/h аутопут, 90 km/h мотопут, 90% дозвољене брзине на осталим путевима</p>
 </section>
 
 <footer><b>Литература:</b> Закон о безбедности саобраћаја на путевима („Службени гласник РС”, бр. 41/2009 … 76/2023 и 19/2025).</footer>
 </main>
 
-<!-- ============ ИГРИЦА ============ -->
+<!-- ============ АКТИВНОСТ ============ -->
 <main id="p-igra" role="tabpanel" class="hidden">
 <section class="card">
 <h2>Два пута до волана</h2>
