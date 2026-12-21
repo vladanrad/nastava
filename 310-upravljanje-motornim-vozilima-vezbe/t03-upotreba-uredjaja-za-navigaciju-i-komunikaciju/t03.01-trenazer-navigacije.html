@@ -91,6 +91,10 @@ button,input{font-family:inherit;color-scheme:light}
 .blinkind{position:absolute;left:50%;width:150px;margin-left:-75px;z-index:3;display:flex;justify-content:space-between;pointer-events:none;font-size:26px;font-weight:900;color:transparent}
 .blinkind.L::before{content:"◀";color:#F29900;animation:bl2 .8s steps(2) infinite}.blinkind.R::after{content:"▶";color:#F29900;animation:bl2 .8s steps(2) infinite;margin-left:auto}
 @keyframes bl2{50%{opacity:.15}}
+.cur.fast{background:#C5221F;color:#FFFFFF}.cur.fast small{color:#FFE3E0}
+.msg .tx{margin-top:6px;padding-top:6px;border-top:1px solid #E3E6EA}
+.msg .row{display:flex;gap:8px;align-items:center}
+.msg .row b{flex:1}
 .cur .lim{position:absolute;right:-30px;top:2px;width:26px;height:26px;border-radius:50%;border:3px solid #D93025;background:#FFFFFF;font-size:11px;display:flex;align-items:center;justify-content:center;color:#1B1F27}
 .how{display:flex;flex-direction:column;gap:4px;font-size:14px;margin:6px 0;background:#F6F8FA;border-radius:10px;padding:8px 10px}
 .how b{display:inline-block;min-width:44px;color:#1F2A44}
@@ -178,7 +182,7 @@ button,input{font-family:inherit;color-scheme:light}
 <div class="msg" id="msg"></div>
 <div class="ctlp" id="nintro"></div>
 <div class="ctlp" id="ctl" style="display:none">
-<div class="eta"><div><div class="a" id="ea"></div><div class="b" id="eb"></div></div><div class="small" style="text-align:right;margin-left:auto;margin-right:8px">Грешке: <b id="ee">0</b></div><button class="xbtn" id="nexit" aria-label="Изађи">✕</button></div>
+<div class="eta"><div><div class="a" id="ea"></div><div class="b" id="eb"></div></div><div class="small" style="text-align:right;margin-left:auto;margin-right:8px">Негативни поени: <b id="ee">0</b></div><button class="xbtn" id="nexit" aria-label="Изађи">✕</button></div>
 <div class="ctlrow"><button class="cb2 sig" id="bl">◀<small>показивач</small></button><button class="cb2 brk" id="bbrk">▼<small>кочница</small></button><button class="cb2 gas" id="bgas">▲<small>гас (држи)</small></button><button class="cb2 sig" id="br">▶<small>показивач</small></button></div>
 </div>
 </section>
@@ -437,8 +441,8 @@ function manList(){
   var x=rt[i],e=GE[x.e],len=(x.end!=null?x.end:e.l)-(i==N.ri?N.s:0);acc+=Math.max(0,len);
   if(i==rt.length-1){out.push({k:'dest',at:acc,ico:'F',txt:'Одредиште: '+N.destName,spk:'Стижете на одредиште',dist:acc});break}
   var y=rt[i+1],n=endNode(x.e,x.dir),d=norm(outAng(y.e,n)-inAng(x.e,x.dir)),ce=e.c,ne=GE[y.e].c,side=d>0?'десно':'лево',dirc=d>0?'R':'L',m=null;
-  var name=GE[y.e].n;if(!name){for(var j=i+1;j<rt.length;j++){if(GE[rt[j].e].n){name=GE[rt[j].e].n;break}}}
-  if(ce=='hw'&&ne=='ramp')m={ico:'K'+dirc,need:dirc,txt:'Излаз '+side+': '+(name||''),spk:'излаз '+side+(name?', '+name:'')};
+  var name=GE[y.e].n,name2=name;if(!name2){for(var j=i+1;j<rt.length;j++){if(GE[rt[j].e].n){name2=GE[rt[j].e].n;break}}}
+  if(ce=='hw'&&ne=='ramp')m={ico:'K'+dirc,need:dirc,txt:'Излаз '+side+': '+(name2||''),spk:'излаз '+side+(name2?', '+name2:'')};
   else if(ce!='hw'&&ce!='ramp'&&ne=='ramp')m=Math.abs(d)<55?{ico:'K'+dirc,need:dirc,txt:'Држите се '+side+' ка A1',spk:'држите се '+side+' ка ауто-путу А1'}:{ico:dirc,need:dirc,txt:'Скрените '+side+' ка A1',spk:'скрените '+side+' ка ауто-путу А1'};
   else if(ce=='ramp'&&ne=='hw')m={ico:'S',need:null,txt:'Укључите се на ауто-пут A1',spk:'укључите се на ауто-пут А1'};
   else if(Math.abs(d)>=35)m={ico:dirc,need:dirc,txt:'Скрените '+side+(name?' · '+name:''),spk:'скрените '+side+(name?', '+name:'')};
@@ -461,10 +465,12 @@ function step(dt){
  if(!N.started||N.hold)return;
  var gas=keys.up,brk=keys.down,lim=limitHere(),e=GE[N.e];
  var toNode=e.l-N.s;
- if(N.intent&&toNode<40)lim=Math.min(lim,20);
- if(gas)N.v=Math.min(lim,N.v+14*dt);else N.v=Math.max(0,N.v-7*dt);
- if(N.v>lim)N.v=Math.max(lim,N.v-20*dt);
+ var vmax=Math.min(110,lim+40);
+ if(gas)N.v=Math.min(vmax,N.v+14*dt);else N.v=Math.max(0,N.v-7*dt);
+ if(N.v>vmax)N.v=Math.max(vmax,N.v-20*dt);
  if(brk)N.v=Math.max(0,N.v-40*dt);
+ if(N.v>lim+3){N.over=(N.over||0)+dt;N.under=0;if(N.over>3.5&&!N.flags.spd){N.flags.spd=1;N.err++;toast('Прекорачење брзине: ограничење је '+lim+' km/h, а ти возиш '+Math.round(N.v)+' km/h. −1 поен','bad');say('Прекорачили сте дозвољену брзину.')}}
+ else{N.over=0;N.under=(N.under||0)+dt;if(N.under>3)N.flags.spd=0}
  if(N.wait){N.v=0;if(N.intent)atNode()}
  var ds=N.v/3.6*3*dt;
  N.s+=ds;N.clock+=dt*3/60;
@@ -482,17 +488,17 @@ function step(dt){
 }
 function atNode(){
  var n=endNode(N.e,N.dir),inA=inAng(N.e,N.dir),cand=ADJ[n].filter(function(ei){return ei!=N.e}),pick=null;
- var useI=N.intent&&(N.armNode==null||N.armNode==n||cand.length<2);var IN=useI?N.intent:null;
+ var useI=!!N.intent&&(N.armNode==null||N.armNode==n);var IN=useI?N.intent:null;
  if(!cand.length){N.e=N.e;N.dir=-N.dir;N.s=0;N.v=0;toast('Крај пута: возило се окреће.','info');if(N.cfg.deadEnd)N.cfg.deadEnd(N,n);reroute();return}
  var arr=cand.map(function(ei){return {ei:ei,d:norm(outAng(ei,n)-inA)}});
  if(IN=='L'){var l=arr.filter(function(c){return c.d<-8}).sort(function(a,b){return Math.abs(a.d+90)-Math.abs(b.d+90)});pick=l[0]||null}
  else if(IN=='R'){var r=arr.filter(function(c){return c.d>8}).sort(function(a,b){return Math.abs(a.d-90)-Math.abs(b.d-90)});pick=r[0]||null}
  if(!pick){var st=arr.filter(function(c){return Math.abs(c.d)<=40}).sort(function(a,b){return Math.abs(a.d)-Math.abs(b.d)});pick=st[0]||null}
  if(!pick&&arr.length==1)pick=arr[0];
- if(!pick&&N.intent&&!useI){var l2=arr.filter(function(c){return N.intent=='L'?c.d<-8:c.d>8}).sort(function(a,b){return Math.abs(Math.abs(a.d)-90)-Math.abs(Math.abs(b.d)-90)});pick=l2[0]||null;useI=!!pick}
  if(!pick){N.wait=true;N.v=0;N.s=GE[N.e].l;if(!N.flags.waitMsg){N.flags.waitMsg=1;toast('Раскрсница: укључи показивач ◀ или ▶ и притисни гас.','info');say('Укључите показивач правца.')}return}
  N.wait=false;N.flags.waitMsg=0;
  var ne=GE[pick.ei],ndir=ne.a==n?1:-1;
+ if(Math.abs(pick.d)>35&&N.v>32){N.err++;toast('Скретање превеликом брзином ('+Math.round(N.v)+' km/h). Пре скретања успори. −1 поен','bad');say('Пребрзо скрећете.')}
  if(useI&&cand.length>1)setIntent(null);
  // ограничења
  if(ne.h&&N.P.h>=ne.h){N.err++;N.v=0;N.dir=-N.dir;N.s=0;toast('Возило је високо '+String(N.P.h).replace('.',',')+' m и не може испод надвожњака од 3,8 m. Враћаш се.','bad');say('Пажња! Возило не може да прође испод надвожњака.');reroute();return}
@@ -500,12 +506,12 @@ function atNode(){
  if(ne.m&&N.P.m>ne.m){N.err++;toast('Прекршај: мост носи највише 7,5 t, а твоје возило има '+String(N.P.m).replace('.',',')+' t.','bad');say('Прекршај. Возило је претешко за овај мост.')}
  if(ne.ban&&N.cfg.banTrap&&!N.flags.banHit){N.flags.banHit=1;N.err++;toast('Прекршај: ушао си у улицу у којој је забрањен саобраћај теретних возила.','bad');say('Прекршај. Забрана саобраћаја за теретна возила.')}
  // да ли је на рути
- var rt=N.rt;
+ var rt=N.rt;N.rtPrev=rt;N.riPrev=N.ri;
  if(rt&&rt[N.ri+1]&&rt[N.ri+1].e==N.e&&rt[N.ri+1].dir==N.dir){N.ri++;$('rlayer').innerHTML=drawRoute(routePts(rt.slice(N.ri),0));return}
  if(N.cfg.offRoute&&N.cfg.offRoute(N,n,prevE)===false){reroute();return}
  N.err++;setIntent(null);toast('Скренули сте са руте. Рачунам нову руту.','bad');say('Скренули сте са руте. Рачунам нову руту.');N.rer=2;reroute();
 }
-function setIntent(d){if(N){N.intent=d;N.armNode=null;if(d){var ms=manList();for(var i=0;i<ms.length;i++){if(ms[i].need==d&&ms[i].dist<=280){N.armNode=ms[i].node;break}if(ms[i].need)break}}}$('bl').classList.toggle('on',d=='L');$('br').classList.toggle('on',d=='R');$('blink').className='blinkind'+(d?' '+d:'')}
+function setIntent(d){if(N){N.intent=d;N.armNode=null;if(d){var ms=manList();if(ms[0]&&ms[0].need==d&&ms[0].dist<=70)N.armNode=ms[0].node}}$('bl').classList.toggle('on',d=='L');$('br').classList.toggle('on',d=='R');$('blink').className='blinkind'+(d?' '+d:'')}
 function frame(){
  var P=vPt(GE[N.e],N.dir,N.s);
  N.vh=N.vh==null?P.a:angLerp(N.vh,P.a,0.22);
@@ -514,7 +520,7 @@ function frame(){
  $('cam').setAttribute('transform','translate(500,1450) scale(2.4) rotate('+rot.toFixed(2)+') translate('+(-P.x).toFixed(1)+','+(-P.y).toFixed(1)+')');
  $('chev').style.transform='translateX(-50%) rotate('+norm(N.vh-N.ch).toFixed(1)+'deg)';
  var poi=document.querySelectorAll('#olayer .poi');for(var i=0;i<poi.length;i++){var g=poi[i];g.firstChild.setAttribute('transform','translate('+g.getAttribute('data-x')+','+g.getAttribute('data-y')+') rotate('+(-rot).toFixed(1)+')')}
- $('cur').innerHTML=Math.round(N.v)+'<small>km/h</small><span class="lim">'+limitHere()+'</span>';
+ $('cur').innerHTML=Math.round(N.v)+'<small>km/h</small><span class="lim">'+limitHere()+'</span>';$('cur').classList.toggle('fast',N.v>limitHere()+3);
  var e=GE[N.e];$('street').textContent=(N.cfg.street&&N.cfg.street(N))||e.n||({hw:'Ауто-пут A1',ramp:'прикључак',res:'улица',svc:'приступни пут',sec:'улица',pri:'улица'})[e.c];
  var m=nextMan();
  if(N.rer>0){N.rer-=1/60;ban('RE','Рачунам нову руту…','','re')}
@@ -529,8 +535,16 @@ function frame(){
  $('chevp').setAttribute('fill',N.gps?'#1A73E8':'#9AA0A6');
 }
 function ban(ico,d,s,cls){var b=$('ban');b.className='ban'+(cls?' '+cls:'');$('bico').innerHTML=ICON[ico]||'';$('bd').textContent=d;$('bs').innerHTML=esc(s)}
+function message(from,text,opts){opts=opts||{};N.msgOpen=false;
+ $('msg').innerHTML='<div class="h">💬 Порука · '+esc(from)+'</div><div class="row"><b>Нова порука</b><button class="link" id="mopen">Отвори</button><button class="link" id="mclose" style="color:#5F6368">✕</button></div><div class="tx" id="mtx" style="display:none">'+text+'</div>';
+ $('msg').classList.add('on');
+ $('mclose').onclick=function(){$('msg').classList.remove('on')};
+ $('mopen').onclick=function(){if(N.msgOpen)return;N.msgOpen=true;$('mtx').style.display='block';$('mopen').style.display='none';
+  if(N.v>1){N.err++;toast('Читаш поруку у вожњи: −1 поен. Поруке читај тек када се безбедно зауставиш.','bad');say('Не читајте поруке у вожњи.')}
+  if(opts.onOpen)opts.onOpen(N.v>1)};
+}
 var toastT=null;function toast(t,k){var el=$('toast');el.textContent=t;el.className='toast on '+(k||'');clearTimeout(toastT);toastT=setTimeout(function(){el.className='toast'},4200)}
-function finish(){N.ended=true;N.v=0;$('cur').innerHTML='0<small>km/h</small>';say('Стигли сте на одредиште.');ban('F','Стигли сте',N.destName,'');setTimeout(function(){cancelAnimationFrame(raf);N.cfg.onEnd(N.err)},1400)}
+function finish(){N.ended=true;$('msg').classList.remove('on');N.v=0;$('cur').innerHTML='0<small>km/h</small>';say('Стигли сте на одредиште.');ban('F','Стигли сте',N.destName,'');setTimeout(function(){cancelAnimationFrame(raf);N.cfg.onEnd(N.err)},1400)}
 // команде
 function bindHold(id,k){var b=$(id);function on(ev){ev.preventDefault();keys[k]=true;b.classList.add('down');unlockVoice()}function off(ev){keys[k]=false;b.classList.remove('down')}
  b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off);b.addEventListener('contextmenu',function(e){e.preventDefault()})}
@@ -539,14 +553,14 @@ $('bl').addEventListener('pointerdown',function(e){e.preventDefault();setIntent(
 $('br').addEventListener('pointerdown',function(e){e.preventDefault();setIntent(N&&N.intent=='R'?null:'R')});
 document.addEventListener('keydown',function(e){if(!N||!$('nav').classList.contains('on'))return;if(e.key=='ArrowUp'){keys.up=true;e.preventDefault()}if(e.key=='ArrowDown'){keys.down=true;e.preventDefault()}if(e.key=='ArrowLeft'&&!e.repeat)setIntent(N.intent=='L'?null:'L');if(e.key=='ArrowRight'&&!e.repeat)setIntent(N.intent=='R'?null:'R')});
 document.addEventListener('keyup',function(e){if(e.key=='ArrowUp')keys.up=false;if(e.key=='ArrowDown')keys.down=false});
-$('nexit').onclick=function(){if(N){N.ended=true}cancelAnimationFrame(raf);keys={};home()};
+$('nexit').onclick=function(){$('msg').classList.remove('on');if(N){N.ended=true}cancelAnimationFrame(raf);keys={};home()};
 
 /* ---------- екрани ---------- */
 function show(id){[].forEach.call(document.querySelectorAll('.scr'),function(s){s.classList.toggle('on',s.id==id)});window.scrollTo(0,0);if(id!='nav'){cancelAnimationFrame(raf)}}
 function prog(el,n){var h='';for(var i=1;i<=5;i++)h+='<i class="'+(i<n?'d':(i==n?'a':''))+'"></i>';$(el).innerHTML=h}
 var TITLES={1:'Подеси уређај пре поласка',2:'Изабери руту',3:'Вожња по инструкцијама',4:'Знак или навигација?',5:'Неочекивано у вожњи'};
 function home(){
- if(N){N.ended=true}cancelAnimationFrame(raf);keys={};curVeh=VEH.main;
+ $('msg').classList.remove('on');if(N){N.ended=true}cancelAnimationFrame(raf);keys={};curVeh=VEH.main;
  var h='';for(var n=1;n<=5;n++){var t=ST.t[n];h+='<button class="home-card'+(t?' done':'')+'" data-n="'+n+'"><span class="n">'+(t?'✓':n)+'</span><span><b>Радни задатак '+n+'</b>'+TITLES[n]+'</span><span class="c">'+(t?t.code:'')+'</span></button>'}
  $('list').innerHTML=h;
  [].forEach.call($('list').querySelectorAll('.home-card'),function(b){b.onclick=function(){run(+b.getAttribute('data-n'))}});
@@ -557,12 +571,12 @@ $('hv').onclick=function(){variantPick()};
 var curVeh=VEH.main;
 $('vehbtn').onclick=function(){openDoc(orderDoc(curVeh,DEST[0].n));if(N&&$('nav').classList.contains('on'))keys={}};
 $('vtest').onclick=function(){unlockVoice();say('За 200 m: Скрените десно у Индустријску','За 200 метара, скрените десно у Индустријску')};
-$('help').onclick=function(){openDoc('<h3>Упутство</h3><ol style="padding-left:20px;font-size:15px"><li>Ради радне задатке редом, од 1 до 5.</li><li>Подаци о возилу су увек на дугмету <b>🚚 Подаци о возилу</b> са десне стране екрана.</li><li>У вожњи: <b>▲</b> држи за гас, <b>▼</b> кочница.</li><li>Пре раскрснице укључи показивач правца <b>◀</b> или <b>▶</b>. Возило на раскрсници скреће на ту страну. Без показивача иде право.</li><li>Прати зелену траку и глас: „За 200 m скрените десно”.</li><li>Ако скренеш погрешно, навигација рачуна нову руту, а грешка се броји.</li><li>После сваког задатка у свеску препиши <b>шифру</b> и одговор.</li></ol><button class="btn" id="dclose">Затвори</button>')};
+$('help').onclick=function(){openDoc('<h3>Упутство</h3><ol style="padding-left:20px;font-size:15px"><li>Ради радне задатке редом, од 1 до 5.</li><li>Подаци о возилу су увек на дугмету <b>🚚 Подаци о возилу</b> са десне стране екрана.</li><li>У вожњи: <b>▲</b> држи за гас, <b>▼</b> кочница.</li><li>Пре раскрснице укључи показивач правца <b>◀</b> или <b>▶</b>. Возило на раскрсници скреће на ту страну. Без показивача иде право.</li><li>Прати зелену траку и глас: „За 200 m скрените десно”.</li><li>Можеш да скренеш у било коју улицу, да возиш брже од ограничења и да читаш поруке у вожњи, али за погрешно скретање, прекорачење брзине, пребрзо скретање, прекршај и читање порука у вожњи добијаш <b>негативне поене</b>.</li><li>После сваког задатка у свеску препиши <b>шифру</b> и одговор.</li></ol><button class="btn" id="dclose">Затвори</button>')};
 function run(n){({1:t1,2:t2,3:t3,4:t4,5:t5})[n]()}
 function doneTask(n,err,extra){
  var c=code(n,err);ST.t[n]={code:c,err:err};save();
  prog('pp',n+1);$('pm').textContent='Радни задатак '+n+' од 5';$('pt').textContent='Задатак завршен';
- $('pb').innerHTML='<div class="res"><span>Грешке</span><b>'+err+'</b></div>'+(extra||'')+'<div class="code"><div>Шифра задатка</div><div class="c">'+c+'</div><div style="color:#F2F5EE;font-size:13.5px;margin-top:4px">Препиши шифру у свеску</div></div><div class="task">'+NOTE[n]+'</div>'+(n<5?'<button class="btn" id="nx">Радни задатак '+(n+1)+' →</button>':'<button class="btn" id="nx">Самосталан задатак →</button>')+'<button class="btn sec" id="hm">Почетни екран</button>';
+ $('pb').innerHTML='<div class="res"><span>Негативни поени</span><b>'+err+'</b></div>'+(extra||'')+'<div class="code"><div>Шифра задатка</div><div class="c">'+c+'</div><div style="color:#F2F5EE;font-size:13.5px;margin-top:4px">Препиши шифру у свеску</div></div><div class="task">'+NOTE[n]+'</div>'+(n<5?'<button class="btn" id="nx">Радни задатак '+(n+1)+' →</button>':'<button class="btn" id="nx">Самосталан задатак →</button>')+'<button class="btn sec" id="hm">Почетни екран</button>';
  show('page');$('nx').onclick=function(){n<5?run(n+1):variantPick()};$('hm').onclick=home;
 }
 var NOTE={1:'У свеску напиши: које податке о возилу уносиш у навигацију и зашто.',2:'У свеску напиши једном реченицом: зашто најкраћа рута није увек исправна за камион.',3:'У свеску напиши: зашто инструкцију треба чути и прочитати на време, а не у последњем тренутку.',4:'У свеску напиши једном реченицом: зашто знак има предност над навигацијом.',5:'У свеску напиши: шта радиш са навигацијом када у вожњи стигне нова адреса.'};
@@ -642,16 +656,20 @@ function t1(){curVeh=VEH.main;formScreen({m:'Радни задатак 1 од 5'
 var WHY={A:'Стари мост носи највише 7,5 t. Твоје возило има укупну масу 40 t и не сме на мост.',B:'Испод надвожњака могу возила ниже од 3,8 m. Твоје возило је високо 4,0 m и не може да прође.',C:'Ауто-путем нема ограничења висине ни масе за твоје возило. Рута је дужа, али је дозвољена и безбедна.'};
 function t2(){curVeh=VEH.main;routeScreen({tag:'Радни задатак 2 од 5 · '+TITLES[2],info:'Возило: тегљач 40 t, висина 4,0 m. Навигација нуди три руте. Изабери ону којом твоје возило сме да прође.',ok:'C',why:WHY,cb:function(){doneTask(2,RS.err)}})}
 var MAIN={m:40,h:4.0};
+function banSigns(){var out='',seen={};GE.forEach(function(e){if(!e.ban)return;[[e.a,1],[e.b,-1]].forEach(function(x){var n=x[0];if(seen[n])return;var other=ADJ[n].some(function(ei){return !GE[ei].ban});if(!other)return;seen[n]=1;
+ var p=vPt(e,x[1],14),a=(p.a+90)*Math.PI/180,sx=p.x+Math.cos(a)*14,sy=p.y+Math.sin(a)*14;out+='<g class="poi" data-x="'+sx.toFixed(1)+'" data-y="'+sy.toFixed(1)+'"><g transform="translate('+sx.toFixed(1)+','+sy.toFixed(1)+')">'+truckSign(9)+'</g></g>'})});return out}
 function t3(){curVeh=VEH.main;
  startNav({tag:'Радни задатак 3 од 5',intro:'Вози до Магацина „Север”. Слушај и читај инструкције. Пре раскрснице укључи показивач на страну на коју скрећеш.',
   start:[330,2088],startName:'Терминал „Југ”',head:-90,dest:{pt:[1800,433],on:'Магацин „Север”',n:'Магацин „Север”'},P:MAIN,
+  tick:function(N){var P=vPt(GE[N.e],N.dir,N.s);if(!N.flags.m3&&P.x>1300&&P.y>1900){N.flags.m3=1;beep();message('Марко (колега)','Ћао! Где си сада? Јави кад стигнеш у магацин 👍')}},
   onEnd:function(e){doneTask(3,e)}})}
 function t4(){curVeh=VEH.main;
  startNav({tag:'Радни задатак 4 од 5',intro:'Нови истовар: Складиште „Лучка”, Лучка 40. Возиш Булеваром ослобођења ка северу. Прати навигацију, али пази и на саобраћајне знаке.',
   start:[911,1900],startName:'Булевар ослобођења',head:-90,dest:{pt:[1500,1560],on:'Лучка',n:'Складиште „Лучка”'},P:MAIN,banTrap:1,
-  extra:'<g class="poi" data-x="934" data-y="1583"><g transform="translate(934,1583)">'+truckSign(9)+'</g></g>',
-  offRoute:function(N,n,prevE){var isBan=ADJ[n].some(function(ei){return GE[ei].ban});
-   if(isBan&&!N.flags.banOk){N.flags.banOk=1;N.P.ban=true;if(GE[N.e].n=='Булевар ослобођења'){toast('Исправно: поштовао си знак. Навигација рачуна нову руту.','good');say('Рачунам нову руту.');N.rer=2;return false}}},
+  tick:function(N){var P=vPt(GE[N.e],N.dir,N.s);if(!N.flags.m4&&P.y<1790){N.flags.m4=1;beep();message('Диспечер „Брод транс”','Складиште „Лучка” ради до 11 h. Улаз за камионе је из Лучке.')}},
+  extra:banSigns(),
+  offRoute:function(N,n,prevE){var nx=N.rtPrev&&N.rtPrev[N.riPrev+1];
+   if(nx&&GE[nx.e].ban&&!GE[N.e].ban){N.P.ban=true;toast('Исправно: поштовао си знак. Навигација рачуна нову руту.','good');say('Рачунам нову руту.');N.rer=2;return false}},
   onEnd:function(e){doneTask(4,e)}})}
 function t5(){curVeh=VEH.main;
  var restEnd=[2330,-168];
@@ -668,18 +686,15 @@ function t5(){curVeh=VEH.main;
   },
   hint:function(N){if(!N.flags.msg||N.flags.rest)return '';var e=GE[N.e],P=vPt(e,N.dir,N.s);if(e.c!='hw'||P.y<-80)return '';return '🅿 Одмориште Градина · излаз десно за '+fmtD(P.y+80)},
   offRoute:function(N,n,prevE){var e=GE[N.e];if(e.c=='ramp'&&Math.hypot(e.p[e.p.length-1][0]-restEnd[0],e.p[e.p.length-1][1]-restEnd[1])<5){N.flags.rest=1;N.dest=nearestOnEdges(restEnd,function(x){return x===e});N.destPt=vPt(e,1,N.dest.t);N.destName='Одмориште Градина';
-    toast(N.flags.msg?'Исправно: возиш до одморишта да безбедно прочиташ поруку.':'Излазиш на одмориште.','good');return false}},
+    toast(N.flags.msg?'Исправно: возиш до одморишта да се безбедно зауставиш и унесеш адресу.':'Излазиш на одмориште.','good');return false}},
   beforeFinish:function(N){if(N.flags.rest)return true;
    N.err++;toast('Пропустио си одмориште. Враћаш се испред излаза.','bad');say('Пропустили сте одмориште.');
    var st=nearestOnEdges([2166,140],function(x){return x.c=='hw'}),e=GE[st.e];N.e=st.e;N.dir=Math.abs(norm(vPt(e,1,st.t).a+90))<90?1:-1;N.s=N.dir>0?st.t:e.l-st.t;N.v=40;N.flags.msg=1;showMsg();reroute();return false},
   onEnd:function(e){restPage(e)}});
- function showMsg(){$('msg').innerHTML='<div class="h">💬 Порука · Диспечер „Брод транс”</div><b>Нова порука</b> <button class="link" id="mopen" style="float:right">Отвори</button>';$('msg').classList.add('on');
-  $('mopen').onclick=function(){if(N.v>1){if(!N.flags.mread){N.flags.mread=1;N.err++}toast('Не читај поруке у вожњи. Прво се безбедно заустави (одмориште).','bad');say('Не рукујте телефоном у вожњи.');return}
-   if(!N.flags.rest){toast('Заустави се на безбедном месту: одмориште је испред тебе.','info');return}
-   toast('Порука ће се отворити када стигнеш на паркинг.','info')}}
+ function showMsg(){message('Диспечер „Брод транс”','<b>Промена истовара:</b> Логистички центар „Исток”, Источна 5. Унеси нову адресу и потврди пријем.')}
  function restPage(e){$('msg').classList.remove('on');
   $('pm').textContent='Радни задатак 5 од 5';$('pt').textContent='Возило је паркирано';prog('pp',5);
-  var h='<div class="task">Паркирао си се на Одморишту Градина. Сада отвори поруку и унеси нову адресу.</div><div class="res" style="display:block"><div class="small">💬 Диспечер „Брод транс”</div>Промена истовара: <b>Логистички центар „Исток”, Источна 5</b>. Потврди пријем.</div><div class="lbl">НОВО ОДРЕДИШТЕ</div>';
+  var h='<div class="task">Паркирао си се на Одморишту Градина. Сада безбедно прочитај поруку и унеси нову адресу.</div><div class="res" style="display:block"><div class="small">💬 Диспечер „Брод транс”</div>Промена истовара: <b>Логистички центар „Исток”, Источна 5</b>. Потврди пријем.</div><div class="lbl">НОВО ОДРЕДИШТЕ</div>';
   DEST5.forEach(function(d,i){h+='<button class="opt" data-i="'+i+'">📍 '+esc(d.n)+'</button>'});
   $('pb').innerHTML=h+'<div id="d5"></div>';show('page');
   [].forEach.call($('pb').querySelectorAll('.opt'),function(b){b.onclick=function(){var d=DEST5[+b.getAttribute('data-i')];if(!d.ok){e++;$('d5').innerHTML='<div class="fb no">✗ Адреса се не слаже са поруком. Провери назив и улицу.</div>';return}
@@ -715,7 +730,7 @@ function variant(L){
    $('hm').onclick=home};
  }
 }
-window.__t={N:function(){return N},man:function(){return N?nextMan():null},pos:function(){return N?vPt(GE[N.e],N.dir,N.s):null}};
+window.__t={N:function(){return N},man:function(){return N?nextMan():null},pos:function(){return N?vPt(GE[N.e],N.dir,N.s):null},lim:function(){return N?limitHere():0}};
 home();
 })();
 </script>
