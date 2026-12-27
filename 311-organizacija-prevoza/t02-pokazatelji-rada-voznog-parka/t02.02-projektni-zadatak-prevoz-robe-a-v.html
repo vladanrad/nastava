@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="sr-Cyrl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>T02.02 Пројектни задатак – превоз робе А–В</title>
+<title>T02.02 Пројектни задаци – превоз робе</title>
 <style>
 *{box-sizing:border-box} html{-webkit-text-size-adjust:100%}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f6f7f9;color:#1d2430;line-height:1.5;font-size:16px}
@@ -35,7 +35,23 @@ details{margin:8px 0} summary{cursor:pointer;font-weight:700;color:#2563eb}
 footer{max-width:820px;margin:0 auto;padding:4px 16px 40px;color:#5b6474;font-size:13px}
 
 body{padding-bottom:86px}
+.view{display:none}.view.on{display:block}
+.top{position:sticky;top:0;z-index:90;background:#0b1530;display:flex;align-items:center;gap:10px;padding:8px 12px;color:#fff}
+.top a{color:#14213d;background:#fbbf24;text-decoration:none;font-weight:800;font-size:15px;border-radius:8px;padding:8px 12px;white-space:nowrap}
+.top span{font-size:14px;font-weight:700;opacity:.9}
+.card{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid #dde1e7;border-left:6px solid #2563eb;border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.card h2{margin:0 0 4px;font-size:18px;color:#14213d}.card p{margin:0 0 8px;font-size:15px}
+.card.soon{border-left-color:#cbd5e1;background:#f3f5f8;color:#5b6474}.card.soon h2{color:#5b6474}
+.card.done{border-left-color:#16a34a}
+.bar{height:9px;background:#e6e9ee;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#16a34a}
+.cnt{font-size:13.5px;color:#5b6474;margin-top:5px}
+.lnk a{display:block;padding:11px 0;border-bottom:1px solid #e6e9ee;font-weight:700;color:#1d4ed8;text-decoration:none}.lnk a:last-child{border-bottom:0}
+.step{margin:18px 0 2px;padding:8px 10px;background:#eff6ff;border-radius:8px;color:#14213d}
+.back{display:block;text-align:center;margin:4px 0 16px;padding:13px;font-size:16px;font-weight:700;border-radius:10px;background:#14213d;color:#fff;text-decoration:none}
 .stage{display:none}.stage.on{display:block}
+.ck.ok{background:none;border-left:0;border-radius:0;margin:0;padding:10px 0}
+.view td:first-child{word-break:normal;overflow-wrap:break-word}
+#v2 table td:first-child{width:46%}
 .lead{font-size:16.5px}
 .txt{background:#fff;border:1px dashed #94a3b8;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:15px}
 .txt p{margin:6px 0 0}
@@ -69,7 +85,14 @@ svg.pic{width:100%;height:auto;display:block;margin:10px 0}
 .next{display:block;width:100%;margin:16px 0 4px;padding:13px;font-size:16px;font-weight:700;border:0;border-radius:10px;background:#2563eb;color:#fff}
 .stinfo{font-size:13.5px;color:#5b6474;margin:0 0 6px}
 </style></head><body>
-<header><div class="c">T02.02 · Организација превоза · одељење 311</div><h1>Пројектни задатак: превоз робе од А до В</h1>
+<div class="view on" id="v0"><header><div class="c">T02.02 · Организација превоза · одељење 311</div><h1>Пројектни задаци: превоз робе</h1>
+<p>Изабери задатак. Напредак се памти на овом телефону.</p></header><main>
+<a class="card" href="#z1"><h2>Задатак 1: Превоз 7 200 t од А до В</h2><p>Кроз седам етапа, уз објашњење сваког новог појма. Почни одавде.</p><div class="bar"><i></i></div><div class="cnt"></div></a>
+<a class="card" href="#z2"><h2>Задатак 2: Превоз 6 200 t и повратни терет</h2><p>Краћа верзија: радиш самостално и провераваш сваки корак.</p><div class="bar"><i></i></div><div class="cnt"></div></a>
+<div class="card soon"><h2>Задатак 3</h2><p style="margin:0">У припреми.</p></div>
+<div class="box lnk"><h2>Помоћ</h2><a href="t02.01-pokazatelji-rada-voznog-parka-materijal-za-ucenje.html">Сиже: све формуле и ознаке</a><a href="t02.01-radni-list-pokazatelji-rada-voznog-parka.html">Радни лист: задаци за увежбавање</a></div>
+</main></div>
+<div class="view" id="v1"><div class="top"><a href="#pocetna">← Почетна</a><span>Задатак 1</span></div><header><h1>Превоз робе од А до В</h1>
 <p>Корак по корак до броја камиона. Формуле су и у <a href="t02.01-pokazatelji-rada-voznog-parka-materijal-za-ucenje.html" style="color:#fbbf24">сижеу</a>.</p></header>
 <main><section class="stage" id="e1"><div class="box"><h2>Етапа 1: Разумем задатак</h2><p class="stinfo"></p>
 <p class="lead">Ти си <b>организатор превоза</b> у транспортном предузећу. Шеф ти је дао посао: да израчунаш колико камиона треба да се роба превезе на време. Кроз седам етапа научићеш све што ти за то треба.</p>
@@ -210,7 +233,74 @@ svg.pic{width:100%;height:auto;display:block;margin:10px 0}
 <div class="key">Поступак је увек исти: <b>Q1 → to1 и to2 → Zo, Zo1 и Zo2 → AHr → Ar → Ai → Uuk и AK</b>.</div>
 <div class="var"><h3>Варијанта 1</h3><p>Удаљеност је 45 km уместо 60 km. Све остало је исто.</p><p class="muted">Пре рачунања погоди: да ли ће требати више или мање камиона?</p><details><summary>Погледај одговор на погађање</summary><p>Мање камиона – обрти су краћи.</p></details><div class="ck" data-id="w1Ar" data-v="10" data-t="0.01" data-k="v"><label for="i_w1Ar">Ar =</label><div class="row"><input id="i_w1Ar" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u">камиона</span><button type="button">Провери</button></div><div class="msg" aria-live="polite"></div></div><div class="ck" data-id="w1Ai" data-v="12" data-t="0.01" data-k="v"><label for="i_w1Ai">Ai =</label><div class="row"><input id="i_w1Ai" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u">камиона</span><button type="button">Провери</button></div><div class="msg" aria-live="polite"></div></div><div class="ck" data-id="w1U" data-v="468000" data-t="2340.0" data-k="v"><label for="i_w1U">Uuk =</label><div class="row"><input id="i_w1U" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u">tkm</span><button type="button">Провери</button></div><div class="msg" aria-live="polite"></div></div><div class="ck" data-id="w1AK" data-v="90000" data-t="450.0" data-k="v"><label for="i_w1AK">AK =</label><div class="row"><input id="i_w1AK" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u">km</span><button type="button">Провери</button></div><div class="msg" aria-live="polite"></div></div></div><div class="var"><h3>Варијанта 2</h3><p>Маса палете је 250 kg уместо 200 kg. Све остало је исто.</p><p class="muted">Пре рачунања погоди: да ли ће требати више или мање камиона?</p><details><summary>Погледај одговор на погађање</summary><p>Мање камиона – свака вожња носи више робе, па треба мање обрта.</p></details><div class="ck" data-id="w2Ar" data-v="10" data-t="0.01" data-k="v"><label for="i_w2Ar">Ar =</label><div class="row"><input id="i_w2Ar" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u">камиона</span><button type="button">Провери</button></div><div class="msg" aria-live="polite"></div></div><div class="ck" data-id="w2Ai" data-v="12" data-t="0.01" data-k="v"><label for="i_w2Ai">Ai =</label><div class="row"><input id="i_w2Ai" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u">камиона</span><button type="button">Провери</button></div><div class="msg" aria-live="polite"></div></div><div class="ck" data-id="w2U" data-v="624000" data-t="3120.0" data-k="v"><label for="i_w2U">Uuk =</label><div class="row"><input id="i_w2U" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u">tkm</span><button type="button">Провери</button></div><div class="msg" aria-live="polite"></div></div><div class="ck" data-id="w2AK" data-v="96000" data-t="480.0" data-k="v"><label for="i_w2AK">AK =</label><div class="row"><input id="i_w2AK" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u">km</span><button type="button">Провери</button></div><div class="msg" aria-live="polite"></div></div></div><div class="var"><h3>Варијанта 3</h3><p>У повратку треба превести 4 800 t уместо 3 200 t. Све остало је исто.</p><p class="muted">Пре рачунања погоди: да ли ће требати више или мање камиона?</p><details><summary>Погледај одговор на погађање</summary><p>Више камиона – у више обрта камион има терет и у повратку, а ти обрти трају дуже.</p></details><div class="ck" data-id="w3Ar" data-v="12" data-t="0.01" data-k="v"><label for="i_w3Ar">Ar =</label><div class="row"><input id="i_w3Ar" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u">камиона</span><button type="button">Провери</button></div><div class="msg" aria-live="polite"></div></div><div class="ck" data-id="w3Ai" data-v="14" data-t="0.01" data-k="v"><label for="i_w3Ai">Ai =</label><div class="row"><input id="i_w3Ai" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u">камиона</span><button type="button">Провери</button></div><div class="msg" aria-live="polite"></div></div><div class="ck" data-id="w3U" data-v="720000" data-t="3600.0" data-k="v"><label for="i_w3U">Uuk =</label><div class="row"><input id="i_w3U" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u">tkm</span><button type="button">Провери</button></div><div class="msg" aria-live="polite"></div></div><div class="ck" data-id="w3AK" data-v="120000" data-t="600.0" data-k="v"><label for="i_w3AK">AK =</label><div class="row"><input id="i_w3AK" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u">km</span><button type="button">Провери</button></div><div class="msg" aria-live="polite"></div></div></div><div class="var"><h3>Варијанта 4</h3><p>Радно време је 10 h уместо 8 h. Све остало је исто.</p><p class="muted">Пре рачунања погоди: да ли ће требати више или мање камиона?</p><details><summary>Погледај одговор на погађање</summary><p>Мање камиона – сваки камион даје више часова рада дневно.</p></details><div class="ck" data-id="w4Ar" data-v="9" data-t="0.01" data-k="v"><label for="i_w4Ar">Ar =</label><div class="row"><input id="i_w4Ar" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u">камиона</span><button type="button">Провери</button></div><div class="msg" aria-live="polite"></div></div><div class="ck" data-id="w4Ai" data-v="10" data-t="0.01" data-k="v"><label for="i_w4Ai">Ai =</label><div class="row"><input id="i_w4Ai" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u">камиона</span><button type="button">Провери</button></div><div class="msg" aria-live="polite"></div></div><div class="ck" data-id="w4U" data-v="624000" data-t="3120.0" data-k="v"><label for="i_w4U">Uuk =</label><div class="row"><input id="i_w4U" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u">tkm</span><button type="button">Провери</button></div><div class="msg" aria-live="polite"></div></div><div class="ck" data-id="w4AK" data-v="120000" data-t="600.0" data-k="v"><label for="i_w4AK">AK =</label><div class="row"><input id="i_w4AK" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u">km</span><button type="button">Провери</button></div><div class="msg" aria-live="polite"></div></div></div>
 <div class="how"><b>Како да проверим сам?</b> После сваке варијанте упореди резултат са главним задатком (Ar = 11). Ако си погодио да треба мање камиона, а добио више – тражи грешку.</div>
-</div></section></main><nav class="bnav" aria-label="Етапе"><button type="button"><b>1</b>Задатак</button><button type="button"><b>2</b>Терет</button><button type="button"><b>3</b>Обрт</button><button type="button"><b>4</b>Дан</button><button type="button"><b>5</b>Парк</button><button type="button"><b>6</b>Решење</button><button type="button"><b>7</b>Шта ако</button></nav><script>
+</div></section><a class="back" href="#pocetna">← Назад на све задатке</a></main></div>
+<div class="view" id="v2"><div class="top"><a href="#pocetna">← Почетна</a><span>Задатак 2</span></div><main><div class="box"><h2>Задатак 2: Превоз 6 200 t и повратни терет</h2><p class="stinfo"></p>
+<p class="lead">Поступак већ знаш из задатка 1. Сада радиш <b>самостално</b>: рачунај у свесци, а овде провери сваки корак.</p>
+<div class="txt"><b>Задатак</b><p>У периоду од 120 дана, од којих је 96 радних, треба превезти 6 200 t робе на палетама из места А у место В.
+Удаљеност између места је 50 km. Користе се камиони носивости 20 t, чији је сандук димензија A · B · C = 7 · 2,42 · 2,5 m.
+Радно време је 9 h, а коефицијент искоришћења возног парка 0,95.
+Палете су димензија a · b · c = 0,7 · 0,4 · 1 m и слажу се у једном реду, а маса једне палете је 300 kg.
+Утовар палета траје 40 min по возилу, а истовар 5 min по тони.
+У повратку треба превести 4 200 t робе чија је специфична запреминска тежина 0,4 t/m³.
+Утовар те робе траје 70 min по возилу, а истовар 8 min по тони.
+Остале дангубе су tos = 40 min по обрту, а саобраћајна брзина Vs = 23 km/h.
+Израчунати Ar, Ai, ρ, δ, Uuk и AK.</p></div>
+<details><summary>Подсетник: формуле</summary><div class="f"><div class="fx">Q1 = n · mp ;   Q1 = V · s (највише q)<br>γ = <span class="fr"><span>Q1</span><span>q</span></span></div></div><div class="f"><div class="fx">two = <span class="fr"><span>2 · Kt1</span><span>Vs</span></span> ;   to = two + tui + tos</div></div><div class="f"><div class="fx">Zo = <span class="fr"><span>QA</span><span>Q1A</span></span> ;   Zo2 = <span class="fr"><span>QB</span><span>Q1B</span></span><br>Zo1 = Zo − Zo2</div></div><div class="f"><div class="fx">AHr = Zo1 · to1 + Zo2 · to2</div></div><div class="f"><div class="fx">Ar = <span class="fr"><span>AHr</span><span>Hr · Dr</span></span> ;   Ai = <span class="fr"><span>Ar</span><span>α</span></span></div></div><div class="f"><div class="fx">Uuk = (QA + QB) · Kt1<br>AK = Zo · 2 · Kt1</div></div><div class="f"><div class="fx">ρ = <span class="fr"><span>Hr</span><span>24</span></span> ;   δ = <span class="fr"><span>Zo · two</span><span>AHr</span></span></div></div></details>
+<div class="key"><b>Пре рачунања</b> испиши у свесци шта је дато и шта се тражи, са ознакама и јединицама.</div>
+
+<div class="step"><b>1. Колико робе носи један камион?</b></div>
+<div class="ck" data-id="z2n" data-v="60" data-t="0.01" data-k="p"><label for="i_z2n">Колико палета стане у сандук?</label><div class="row"><input id="i_z2n" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u"></span><button type="button">Провери</button></div><div class="msg" aria-live="polite"></div><div class=hint>Савет: испробај оба положаја палете и сваки број заокружи наниже.</div></div>
+<div class="ck" data-id="z2QA" data-v="18.0" data-t="0.09" data-k="p"><label for="i_z2QA">Терет у одласку, Q1A:</label><div class="row"><input id="i_z2QA" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u">t</span><button type="button">Провери</button></div><div class="msg" aria-live="polite"></div></div>
+<div class="ck" data-id="z2gA" data-v="0.9" data-t="0.006" data-k="p"><label for="i_z2gA">Статички коефицијент у одласку, γ1:</label><div class="row"><input id="i_z2gA" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u"></span><button type="button">Провери</button></div><div class="msg" aria-live="polite"></div></div>
+<div class="ck" data-id="z2QB" data-v="16.939999999999998" data-t="0.07" data-k="p"><label for="i_z2QB">Терет у повратку, Q1B:</label><div class="row"><input id="i_z2QB" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u">t</span><button type="button">Провери</button></div><div class="msg" aria-live="polite"></div><div class=hint>Савет: запремина сандука · 0,4 t/m³. Упореди са носивошћу.</div></div>
+<div class="ck" data-id="z2gB" data-v="0.8469999999999999" data-t="0.006" data-k="p"><label for="i_z2gB">Статички коефицијент у повратку, γ2:</label><div class="row"><input id="i_z2gB" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u"></span><button type="button">Провери</button></div><div class="msg" aria-live="polite"></div></div>
+
+<div class="step"><b>2. Колико траје обрт?</b></div>
+<div class="ck" data-id="z2two" data-v="4.3478260869565215" data-t="0.03" data-k="p"><label for="i_z2two">Време вожње two:</label><div class="row"><input id="i_z2two" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u">h</span><button type="button">Провери</button></div><div class="msg" aria-live="polite"></div></div>
+<div class="ck" data-id="z2u1" data-v="2.1666666666666665" data-t="0.04" data-k="p"><label for="i_z2u1">Утовар + истовар палета:</label><div class="row"><input id="i_z2u1" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u">h</span><button type="button">Провери</button></div><div class="msg" aria-live="polite"></div><div class=hint>Савет: утовар је по возилу, а истовар по тони.</div></div>
+<div class="ck" data-id="z2u2" data-v="3.425333333333333" data-t="0.04" data-k="p"><label for="i_z2u2">Утовар + истовар повратне робе:</label><div class="row"><input id="i_z2u2" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u">h</span><button type="button">Провери</button></div><div class="msg" aria-live="polite"></div><div class=hint>Савет: не заборави утовар од 70 min.</div></div>
+<div class="ck" data-id="z2to1" data-v="7.1811594202898545" data-t="0.06" data-k="p"><label for="i_z2to1">Обрт са празним повратком to1:</label><div class="row"><input id="i_z2to1" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u">h</span><button type="button">Провери</button></div><div class="msg" aria-live="polite"></div><div class=hint>Савет: не заборави tos = 40 min.</div></div>
+<div class="ck" data-id="z2to2" data-v="10.606492753623188" data-t="0.08" data-k="p"><label for="i_z2to2">Обрт са теретом у повратку to2:</label><div class="row"><input id="i_z2to2" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u">h</span><button type="button">Провери</button></div><div class="msg" aria-live="polite"></div></div>
+
+<div class="step"><b>3. Колико обрта треба?</b></div>
+<div class="key"><b>Ново:</b> сада број обрта не испада цео. Заокружи га <b>навише</b>, јер и последњи, непун камион мора да крене.</div>
+<div class="ck" data-id="z2Zo" data-v="345" data-t="0.01" data-k="p"><label for="i_z2Zo">Укупан број обрта Zo:</label><div class="row"><input id="i_z2Zo" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u"></span><button type="button">Провери</button></div><div class="msg" aria-live="polite"></div></div>
+<div class="ck" data-id="z2Zo2" data-v="248" data-t="0.01" data-k="p"><label for="i_z2Zo2">Обрти са теретом у повратку Zo2:</label><div class="row"><input id="i_z2Zo2" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u"></span><button type="button">Провери</button></div><div class="msg" aria-live="polite"></div></div>
+<div class="ck" data-id="z2Zo1" data-v="97" data-t="0.01" data-k="p"><label for="i_z2Zo1">Обрти са празним повратком Zo1:</label><div class="row"><input id="i_z2Zo1" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u"></span><button type="button">Провери</button></div><div class="msg" aria-live="polite"></div></div>
+
+<div class="step"><b>4. Колико камиона треба?</b></div>
+<div class="ck" data-id="z2AHr" data-v="3326.982666666667" data-t="15" data-k="p"><label for="i_z2AHr">Ауто-часови рада AHr:</label><div class="row"><input id="i_z2AHr" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u">h</span><button type="button">Провери</button></div><div class="msg" aria-live="polite"></div></div>
+<div class="ck" data-id="z2Arr" data-v="3.8506743827160497" data-t="0.03" data-k="p"><label for="i_z2Arr">Ar пре заокруживања:</label><div class="row"><input id="i_z2Arr" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u"></span><button type="button">Провери</button></div><div class="msg" aria-live="polite"></div><div class=hint>Савет: у имениоцу су радни дани, а не календарски.</div></div>
+<div class="ck" data-id="z2Ar" data-v="4" data-t="0.01" data-k="p"><label for="i_z2Ar">Ar:</label><div class="row"><input id="i_z2Ar" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u">камиона</span><button type="button">Провери</button></div><div class="msg" aria-live="polite"></div></div>
+<div class="ck" data-id="z2Ai" data-v="5" data-t="0.01" data-k="p"><label for="i_z2Ai">Ai:</label><div class="row"><input id="i_z2Ai" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u">камиона</span><button type="button">Провери</button></div><div class="msg" aria-live="polite"></div></div>
+<div class="key"><b>Размисли:</b> обрт са теретом у повратку траје дуже од 9 h радног времена. Камион га зато не заврши истог дана, него наставља сутрадан. Због тога рачунамо укупне часове за цео период, а не број обрта у једном дану.</div>
+
+<div class="step"><b>5. Остали показатељи</b></div>
+<div class="ck" data-id="z2U" data-v="520000" data-t="2600.0" data-k="p"><label for="i_z2U">Транспортни рад Uuk:</label><div class="row"><input id="i_z2U" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u">tkm</span><button type="button">Провери</button></div><div class="msg" aria-live="polite"></div></div>
+<div class="ck" data-id="z2AK" data-v="34500" data-t="1" data-k="p"><label for="i_z2AK">Пређени пут AK:</label><div class="row"><input id="i_z2AK" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u">km</span><button type="button">Провери</button></div><div class="msg" aria-live="polite"></div></div>
+<div class="ck" data-id="z2rho" data-v="0.375" data-t="0.006" data-k="p"><label for="i_z2rho">ρ:</label><div class="row"><input id="i_z2rho" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u"></span><button type="button">Провери</button></div><div class="msg" aria-live="polite"></div></div>
+<div class="ck" data-id="z2d" data-v="0.45085897652206985" data-t="0.008" data-k="p"><label for="i_z2d">δ за цео период:</label><div class="row"><input id="i_z2d" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u"></span><button type="button">Провери</button></div><div class="msg" aria-live="polite"></div><div class=hint>Савет: укупно време вожње (Zo · two) подели са AHr.</div></div>
+
+<h3>Твоји резултати</h3>
+<div class="tw"><table><tr><th>Шта</th><th>Ознака</th><th>Провера</th></tr><tr><td>камиона на раду</td><td>Ar</td><td data-r="z2Ar">—</td></tr><tr><td>камиона у предузећу</td><td>Ai</td><td data-r="z2Ai">—</td></tr><tr><td>искоришћење времена у 24 h</td><td>ρ</td><td data-r="z2rho">—</td></tr><tr><td>искоришћење радног времена</td><td>δ</td><td data-r="z2d">—</td></tr><tr><td>транспортни рад</td><td>Uuk</td><td data-r="z2U">—</td></tr><tr><td>пређени пут</td><td>AK</td><td data-r="z2AK">—</td></tr></table></div></div>
+
+<div class="box"><h2>Пронађи грешку</h2>
+<p>Два ученика су решавала исти задатак. Прво одговори сам, па отвори објашњење.</p>
+<div class="exm"><b>Први ученик:</b> „Истовар палета траје 60 · 5 = 300 min = 5 h.“
+<details><summary>Шта је погрешио?</summary><p>Множио је број палета, а у задатку пише 5 min <b>по тони</b>. Тачно је 18 t · 5 min = 90 min = 1,5 h.</p></details></div>
+<div class="exm"><b>Други ученик:</b> „Сваки обрт траје 10,6 h, па је AHr = 345 · 10,6.“
+<details><summary>Шта је погрешио?</summary><p>Терета за повратак има само за 248 обрта. Осталих 97 пута камион се враћа празан, па ти обрти трају краће: 7,18 h.</p></details></div></div>
+
+<div class="box"><h2>Промени један податак</h2>
+<p>Саобраћајна брзина је <b>46 km/h</b> уместо 23 km/h. Све остало је исто.</p>
+<p class="muted">Пре рачунања погоди: хоће ли са дупло већом брзином требати дупло мање камиона?</p>
+<div class="ck" data-id="z2v_to2" data-v="8.432579710144928" data-t="0.08" data-k="v"><label for="i_z2v_to2">to2:</label><div class="row"><input id="i_z2v_to2" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u">h</span><button type="button">Провери</button></div><div class="msg" aria-live="polite"></div></div>
+<div class="ck" data-id="z2v_AHr" data-v="2576.982666666667" data-t="15" data-k="v"><label for="i_z2v_AHr">AHr:</label><div class="row"><input id="i_z2v_AHr" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u">h</span><button type="button">Провери</button></div><div class="msg" aria-live="polite"></div></div>
+<div class="ck" data-id="z2v_Ar" data-v="3" data-t="0.01" data-k="v"><label for="i_z2v_Ar">Ar:</label><div class="row"><input id="i_z2v_Ar" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u">камиона</span><button type="button">Провери</button></div><div class="msg" aria-live="polite"></div></div>
+<div class="ck" data-id="z2v_Ai" data-v="4" data-t="0.01" data-k="v"><label for="i_z2v_Ai">Ai:</label><div class="row"><input id="i_z2v_Ai" inputmode="decimal" autocomplete="off" placeholder="?"><span class="u">камиона</span><button type="button">Провери</button></div><div class="msg" aria-live="polite"></div></div>
+<details><summary>Објашњење</summary><p>Не. Брзина скраћује само вожњу, а утовар, истовар и остале дангубе трају исто. Зато се број камиона смањује са 4 на 3, а не упола.</p></details></div>
+<a class="back" href="#pocetna">← Назад на све задатке</a></main></div>
+<nav class="bnav" aria-label="Етапе"><button type="button"><b>1</b>Задатак</button><button type="button"><b>2</b>Терет</button><button type="button"><b>3</b>Обрт</button><button type="button"><b>4</b>Дан</button><button type="button"><b>5</b>Парк</button><button type="button"><b>6</b>Решење</button><button type="button"><b>7</b>Шта ако</button></nav><script>
 (function(){
 var K='t02.02-projekat-a-v-2',S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
@@ -220,6 +310,7 @@ function check(c,quiet){var i=c.querySelector('input'),m=c.querySelector('.msg')
  c.classList.remove('ok','bad');if(isNaN(x)){if(!quiet)m.textContent='Упиши број (децимале са зарезом, нпр. 3,75).';return}
  if(Math.abs(x-v)<=t){c.classList.add('ok');m.textContent='✓ Тачно!'}else{c.classList.add('bad');m.textContent='✗ Није тачно – провери рачун и јединице.'}
  S[c.dataset.id]=i.value;save();upd()}
+var views={pocetna:document.getElementById('v0'),z1:document.getElementById('v1'),z2:document.getElementById('v2')},bn=document.querySelector('.bnav');
 var st=[].slice.call(document.querySelectorAll('.stage')),nb=[].slice.call(document.querySelectorAll('.bnav button'));
 var cks=[].slice.call(document.querySelectorAll('.ck'));
 cks.forEach(function(c){var i=c.querySelector('input');if(S[c.dataset.id]!=null){i.value=S[c.dataset.id];check(c,true)}
@@ -229,12 +320,19 @@ function upd(){st.forEach(function(s,k){var p=s.querySelectorAll('.ck[data-k="p"
  v=s.querySelectorAll('.ck[data-k="v"]'),vo=s.querySelectorAll('.ck[data-k="v"].ok');
  var tot=p.length||v.length,dn=p.length?o.length:vo.length;nb[k].classList.toggle('done',tot>0&&dn===tot);
  var inf=s.querySelector('.stinfo');if(inf)inf.textContent=(p.length?'Пројекат: ':'Варијанте: ')+dn+' од '+tot+' тачно';});
- ['Ar','Ai','Uuk','AK'].forEach(function(id){var c=document.querySelector('.ck[data-id="'+id+'"]'),td=document.querySelector('[data-r="'+id+'"]');
- if(c&&td)td.textContent=c.classList.contains('ok')?'✓ '+c.querySelector('input').value:'—'})}
+ [].forEach.call(document.querySelectorAll('[data-r]'),function(td){var c=document.querySelector('.ck[data-id="'+td.dataset.r+'"]');
+ td.textContent=c&&c.classList.contains('ok')?'✓ '+c.querySelector('input').value:'—'});
+ ['z1','z2'].forEach(function(z){var v=views[z],a=v.querySelectorAll('.ck[data-k="p"]').length,o=v.querySelectorAll('.ck[data-k="p"].ok').length,
+ c=document.querySelector('.card[href="#'+z+'"]');c.querySelector('.bar i').style.width=(100*o/a)+'%';
+ c.querySelector('.cnt').textContent=o===a?'✓ Урађено':o+' од '+a+' тачно';c.classList.toggle('done',o===a);
+ if(z==='z2')v.querySelector('.stinfo').textContent='Урађено: '+o+' од '+a+' тачно'})}
 function show(k){st.forEach(function(s,j){s.classList.toggle('on',j===k)});nb.forEach(function(b,j){b.classList.toggle('on',j===k)});
- S._st=k;save();window.scrollTo(0,0)}
+ S._st=k;save();history.replaceState(null,'','#e'+(k+1));window.scrollTo(0,0)}
 nb.forEach(function(b,k){b.addEventListener('click',function(){show(k)})});
 [].forEach.call(document.querySelectorAll('.next'),function(b,k){b.addEventListener('click',function(){show(k+1)})});
-var h=location.hash.match(/^#e(\d)$/);show(h?(+h[1]-1):(S._st||0));upd();
+function route(){var h=location.hash,m=h.match(/^#e([1-7])$/),z=m||h==='#z1'?'z1':h==='#z2'?'z2':'pocetna';
+ for(var n in views)views[n].classList.toggle('on',n===z);bn.style.display=z==='z1'?'flex':'none';
+ if(z==='z1')show(m?+m[1]-1:Math.min(S._st||0,6));else window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);upd();route();
 })();
 </script></body></html>
